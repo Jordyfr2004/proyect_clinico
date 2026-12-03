@@ -3,7 +3,10 @@
 namespace App\Providers;
 
 use App\Events\CitaCambioEstado;
+use App\Events\SolicitudCreada;
 use App\Listeners\RegistrarEventoDeCita;
+use App\Listeners\RegistrarAuditoria;
+use App\Listeners\NotificarResponsable;
 use App\Models\Agenda;
 use App\Observers\AgendaObserver;
 use Brevo\Brevo;
@@ -52,6 +55,11 @@ class AppServiceProvider extends ServiceProvider
         // y cada consumidor se suscribe aquí, sin que el productor lo conozca.
         Agenda::observe(AgendaObserver::class);
         Event::listen(CitaCambioEstado::class, RegistrarEventoDeCita::class);
+
+        // Practica 3.4 - Arquitecturas reactivas y de eventos.
+        // Dos consumidores independientes reciben el mismo evento.
+        Event::listen(SolicitudCreada::class, RegistrarAuditoria::class);
+        Event::listen(SolicitudCreada::class, NotificarResponsable::class);
 
         RateLimiter::for('password-forgot', function (Request $request): array {
             $email = $request->input('email');
