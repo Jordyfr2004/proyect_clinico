@@ -27,6 +27,7 @@ class ResilienciaTest extends TestCase
         $this->getJson('/api/health')
             ->assertOk()
             ->assertHeader('X-Backend-Instance', 'backend-prueba')
+            ->assertJsonPath('status', 'ok')
             ->assertJsonPath('estado', 'ok')
             ->assertJsonPath('instancia', 'backend-prueba')
             ->assertJsonPath('servicios.base_datos.estado', 'ok')
@@ -41,6 +42,7 @@ class ResilienciaTest extends TestCase
 
         $this->getJson('/api/health')
             ->assertOk()
+            ->assertJsonPath('status', 'degradado')
             ->assertJsonPath('estado', 'degradado')
             ->assertJsonPath('servicios.base_datos.estado', 'ok')
             ->assertJsonPath('servicios.archivos.estado', 'caido');
@@ -56,6 +58,7 @@ class ResilienciaTest extends TestCase
 
         $this->getJson('/api/health')
             ->assertStatus(503)
+            ->assertJsonPath('status', 'error')
             ->assertJsonPath('estado', 'error')
             ->assertJsonPath('servicios.base_datos.estado', 'caido')
             ->assertJsonMissingPath('servicios.base_datos.error');
