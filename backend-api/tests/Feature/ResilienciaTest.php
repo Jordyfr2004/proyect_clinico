@@ -25,7 +25,7 @@ class ResilienciaTest extends TestCase
         config(['filesystems.disks.ftp.host' => null]);
 
         $this->getJson('/api/health')
-            ->assertStatus(500)
+            ->assertOk()
             ->assertHeader('X-Backend-Instance', 'backend-prueba')
             ->assertJsonPath('status', 'ok')
             ->assertJsonPath('estado', 'ok')
