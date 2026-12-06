@@ -9,6 +9,7 @@ use App\Models\User;
 use App\Services\AgendaService;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
@@ -35,6 +36,8 @@ class AgendaConcurrenciaTest extends TestCase
             $this->markTestSkipped('Define AGENDA_TEST_PGSQL_URL para ejecutar las pruebas en PostgreSQL.');
         }
 
+        $this->travelTo(Carbon::parse('2026-10-18 09:00'));
+
         $this->schema = 'agenda_test_'.bin2hex(random_bytes(8));
         $connection = array_replace(config('database.connections.pgsql'), [
             'url' => $url,
@@ -57,7 +60,9 @@ class AgendaConcurrenciaTest extends TestCase
             '2026_10_03_191429_create_accion_registradas_table.php',
             basename(self::MIGRATION),
             basename(self::PENDING_MIGRATION),
+            '2026_11_10_202239_add_nombre_reserva_to_agenda_table.php',
             '2026_12_02_000001_create_notificaciones_table.php',
+            '2026_12_02_204748_create_notificaciones_clinica_table.php',
         ] as $migration) {
             (require database_path('migrations/'.$migration))->up();
         }

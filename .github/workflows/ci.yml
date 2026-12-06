@@ -1,0 +1,68 @@
+name: CI de la API Laravel
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  laravel:
+    name: Validar y probar la API
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: backend-api
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: proyect_clinico_test
+          # Base desechable, accesible desde el runner por loopback.
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - '127.0.0.1:15432:5432'
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres -d proyect_clinico_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Configurar PHP 8.3 y Composer
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: curl, dom, fileinfo, ftp, gd, mbstring, pdo_pgsql, pdo_sqlite, pgsql, xml, xmlwriter
+          tools: composer:v2
+          coverage: none
+
+      - name: Instalar dependencias de Composer
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          composer check-platform-reqs --no-interaction
+
+      - name: Validar sintaxis PHP
+        run: git ls-files -z -- '*.php' artisan | xargs -0 -r -n 1 php -l
+
+      - name: Preparar Laravel y generar APP_KEY
+        run: |
+          umask 077
+          printf 'APP_ENV=testing\nAPP_KEY=\n' > .env
+          php artisan key:generate --force --no-interaction
+
+      - name: Ejecutar las pruebas de Laravel
+        env:
+          AGENDA_TEST_PGSQL_URL: postgresql://postgres@127.0.0.1:15432/proyect_clinico_test
+          CLINICA_TEST_PGSQL_URL: postgresql://postgres@127.0.0.1:15432/proyect_clinico_test
+        run: php artisan test --no-ansi --fail-on-skipped

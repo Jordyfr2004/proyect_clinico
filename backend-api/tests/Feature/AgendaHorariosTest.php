@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Agenda;
 use App\Models\Paciente;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -14,16 +15,20 @@ class AgendaHorariosTest extends TestCase
     {
         parent::setUp();
 
+        $this->travelTo(Carbon::parse('2026-10-04 09:00'));
+
         foreach ([
             '0001_01_01_000000_create_users_table.php',
             '2026_09_25_012937_create_pacientes_table.php',
             '2026_09_25_163636_add_username_and_role_to_users_table.php',
             '2026_10_02_191138_create_agendas_table.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
+            '2026_10_03_050424_create_egresos_table.php',
             '2026_10_03_191429_create_accion_registradas_table.php',
             '2026_10_02_043042_create_actividads_table.php',
             '2026_10_29_000001_add_agenda_id_to_actividades_table.php',
             '2026_12_02_000001_create_notificaciones_table.php',
+            '2026_12_02_231655_create_cierres_caja_table.php',
         ] as $migration) {
             (require database_path('migrations/'.$migration))->up();
         }
