@@ -1,0 +1,5 @@
+# Cargar estos valores en el proceso que ejecuta Docker Compose.
+# Generar una APP_KEY local para la demo y omitirla al compartir evidencias.
+APP_KEY=
+ANDRES_PORT_A=18041
+ANDRES_PORT_B=18042

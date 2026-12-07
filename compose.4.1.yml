@@ -1,0 +1,41 @@
+name: is803-andres-41
+
+x-api: &api
+  image: is803-andres-backend:4.1
+  build:
+    context: ./backend-api
+  init: true
+  environment: &entorno
+    APP_ENV: local
+    APP_DEBUG: 'false'
+    APP_KEY: ${APP_KEY:?Genera una clave para el laboratorio}
+    DB_CONNECTION: sqlite
+    DB_DATABASE: /app/database/laboratorio.sqlite
+    CACHE_STORE: array
+    SESSION_DRIVER: array
+    QUEUE_CONNECTION: sync
+    MAIL_MAILER: array
+    LOG_LEVEL: info
+  healthcheck:
+    test: [CMD, php, -r, 'exit(@file_get_contents("http://127.0.0.1:8000/api/health") === false ? 1 : 0);']
+    interval: 5s
+    timeout: 3s
+    start_period: 5s
+    retries: 6
+
+services:
+  api-a:
+    <<: *api
+    environment:
+      <<: *entorno
+      BACKEND_INSTANCE: andres-41-a
+    ports:
+      - '127.0.0.1:${ANDRES_PORT_A:-18041}:8000'
+
+  api-b:
+    <<: *api
+    environment:
+      <<: *entorno
+      BACKEND_INSTANCE: andres-41-b
+    ports:
+      - '127.0.0.1:${ANDRES_PORT_B:-18042}:8000'

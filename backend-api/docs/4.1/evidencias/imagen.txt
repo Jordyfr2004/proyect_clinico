@@ -1,0 +1,279 @@
+#0 building with "desktop-linux" instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.69kB done
+#1 DONE 0.0s
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.7s
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+#4 [internal] load metadata for docker.io/library/php:8.4-cli-bookworm
+#4 ...
+#5 [internal] load metadata for docker.io/library/composer:2
+#5 DONE 0.4s
+#4 [internal] load metadata for docker.io/library/php:8.4-cli-bookworm
+#4 DONE 0.7s
+#6 [internal] load .dockerignore
+#6 transferring context: 327B done
+#6 DONE 0.0s
+#7 FROM docker.io/library/composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365
+#7 resolve docker.io/library/composer:2@sha256:5b2137f112f939a92788ceb5e55f54859d9dbf467a44037cf7760bdda949f365 0.0s done
+#7 DONE 0.0s
+#8 [extensiones 1/2] FROM docker.io/library/php:8.4-cli-bookworm@sha256:93a0fed307238c5645ccff9d4b87625bd5b96fdfa987e243dab531fd6140bac8
+#8 resolve docker.io/library/php:8.4-cli-bookworm@sha256:93a0fed307238c5645ccff9d4b87625bd5b96fdfa987e243dab531fd6140bac8 0.0s done
+#8 DONE 0.0s
+#9 [extensiones 2/2] RUN apt-get update     && apt-get install -y --no-install-recommends libpq-dev libpng-dev     && docker-php-ext-install -j2 pdo_pgsql gd     && if ! php -m | grep -qx ftp; then docker-php-ext-install ftp; fi     && rm -rf /var/lib/apt/lists/*
+#9 CACHED
+#10 [php-base 4/5] COPY --from=extensiones /usr/local/etc/php/conf.d/ /usr/local/etc/php/conf.d/
+#10 CACHED
+#11 [php-base 3/5] COPY --from=extensiones /usr/local/lib/php/extensions/ /usr/local/lib/php/extensions/
+#11 CACHED
+#12 [php-base 2/5] RUN apt-get update     && apt-get install -y --no-install-recommends libpq5 libpng16-16     && rm -rf /var/lib/apt/lists/*
+#12 CACHED
+#13 [dependencias 1/4] COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+#13 CACHED
+#14 [internal] load build context
+#14 transferring context: 13.58kB 0.0s done
+#14 DONE 0.0s
+#15 [php-base 5/5] WORKDIR /app
+#15 CACHED
+#16 [runtime 1/4] COPY --chown=www-data:www-data . /app
+#16 DONE 0.1s
+#17 [dependencias 2/4] RUN apt-get update     && apt-get install -y --no-install-recommends unzip     && rm -rf /var/lib/apt/lists/*
+#17 0.459 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#17 0.730 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#17 0.770 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#17 0.807 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#17 1.351 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#17 1.388 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [388 kB]
+#17 1.851 Fetched 9427 kB in 2s (5786 kB/s)
+#17 1.851 Reading package lists...
+#17 2.136 Reading package lists...
+#17 2.424 Building dependency tree...
+#17 2.490 Reading state information...
+#17 2.548 Suggested packages:
+#17 2.548   zip
+#17 2.561 The following NEW packages will be installed:
+#17 2.561   unzip
+#17 2.645 0 upgraded, 1 newly installed, 0 to remove and 8 not upgraded.
+#17 2.645 Need to get 167 kB of archives.
+#17 2.645 After this operation, 389 kB of additional disk space will be used.
+#17 2.645 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 unzip amd64 6.0-28+deb12u1 [167 kB]
+#17 2.787 debconf: delaying package configuration, since apt-utils is not installed
+#17 2.804 Fetched 167 kB in 0s (1078 kB/s)
+#17 2.819 Selecting previously unselected package unzip.
+#17 2.819 (Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 13291 files and directories currently installed.)
+#17 2.828 Preparing to unpack .../unzip_6.0-28+deb12u1_amd64.deb ...
+#17 2.830 Unpacking unzip (6.0-28+deb12u1) ...
+#17 2.858 Setting up unzip (6.0-28+deb12u1) ...
+#17 DONE 2.9s
+#18 [dependencias 3/4] COPY composer.json composer.lock ./
+#18 DONE 0.0s
+#19 [dependencias 4/4] RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader
+#19 0.353 Installing dependencies from lock file
+#19 0.356 Verifying lock file contents can be installed on current platform.
+#19 0.658 Package operations: 81 installs, 0 updates, 0 removals
+#19 0.663   - Downloading php-http/discovery (1.20.0)
+#19 0.663   - Downloading doctrine/inflector (2.1.0)
+#19 0.664   - Downloading doctrine/lexer (3.0.1)
+#19 0.665   - Downloading dragonmantank/cron-expression (v3.6.0)
+#19 0.665   - Downloading symfony/polyfill-mbstring (v1.38.2)
+#19 0.666   - Downloading symfony/deprecation-contracts (v3.7.1)
+#19 0.666   - Downloading symfony/http-foundation (v7.4.19)
+#19 0.667   - Downloading fruitcake/php-cors (v1.4.0)
+#19 0.668   - Downloading psr/http-message (2.0)
+#19 0.669   - Downloading symfony/polyfill-php80 (v1.37.0)
+#19 0.670   - Downloading ralouphie/getallheaders (3.0.3)
+#19 0.670   - Downloading psr/http-factory (1.1.0)
+#19 0.671   - Downloading guzzlehttp/psr7 (2.13.1)
+#19 0.671   - Downloading psr/http-client (1.0.3)
+#19 0.672   - Downloading guzzlehttp/promises (2.5.3)
+#19 0.672   - Downloading guzzlehttp/guzzle (7.15.5)
+#19 0.673   - Downloading php-http/multipart-stream-builder (1.4.2)
+#19 0.673   - Downloading getbrevo/brevo-php (6.0.0)
+#19 0.674   - Downloading guzzlehttp/uri-template (v1.0.11)
+#19 0.674   - Downloading symfony/polyfill-intl-normalizer (v1.42.0)
+#19 0.674   - Downloading symfony/polyfill-intl-grapheme (v1.41.0)
+#19 0.675   - Downloading symfony/polyfill-ctype (v1.37.0)
+#19 0.675   - Downloading symfony/string (v7.4.19)
+#19 0.675   - Downloading psr/container (2.0.2)
+#19 0.676   - Downloading symfony/service-contracts (v3.7.3)
+#19 0.676   - Downloading symfony/console (v7.4.19)
+#19 0.677   - Downloading laravel/prompts (v0.3.24)
+#19 0.678   - Downloading voku/portable-ascii (2.1.1)
+#19 0.678   - Downloading phpoption/phpoption (1.10.0)
+#19 0.679   - Downloading graham-campbell/result-type (v1.2.0)
+#19 0.680   - Downloading vlucas/phpdotenv (v5.7.0)
+#19 0.680   - Downloading symfony/css-selector (v7.4.18)
+#19 0.681   - Downloading tijsverkoyen/css-to-inline-styles (v2.4.0)
+#19 0.681   - Downloading symfony/var-dumper (v7.4.18)
+#19 0.681   - Downloading symfony/polyfill-uuid (v1.37.0)
+#19 0.682   - Downloading symfony/uid (v7.4.17)
+#19 0.682   - Downloading symfony/routing (v7.4.18)
+#19 0.682   - Downloading symfony/process (v7.4.19)
+#19 0.683   - Downloading symfony/polyfill-php85 (v1.41.0)
+#19 0.683   - Downloading symfony/polyfill-php84 (v1.38.1)
+#19 0.683   - Downloading symfony/polyfill-php83 (v1.41.0)
+#19 0.684   - Downloading symfony/polyfill-intl-idn (v1.42.0)
+#19 0.684   - Downloading symfony/mime (v7.4.19)
+#19 0.685   - Downloading psr/event-dispatcher (1.0.0)
+#19 0.685   - Downloading symfony/event-dispatcher-contracts (v3.7.1)
+#19 0.685   - Downloading symfony/event-dispatcher (v7.4.17)
+#19 0.686   - Downloading psr/log (3.0.2)
+#19 0.687   - Downloading egulias/email-validator (4.0.4)
+#19 0.687   - Downloading symfony/mailer (v7.4.19)
+#19 0.687   - Downloading symfony/error-handler (v7.4.17)
+#19 0.688   - Downloading symfony/http-kernel (v7.4.19)
+#19 0.688   - Downloading symfony/finder (v7.4.19)
+#19 0.689   - Downloading ramsey/collection (2.1.1)
+#19 0.690   - Downloading brick/math (0.14.8)
+#19 0.690   - Downloading ramsey/uuid (4.9.4)
+#19 0.691   - Downloading psr/simple-cache (3.0.0)
+#19 0.691   - Downloading nunomaduro/termwind (v2.4.0)
+#19 0.692   - Downloading symfony/translation-contracts (v3.7.1)
+#19 0.692   - Downloading symfony/translation (v7.4.17)
+#19 0.693   - Downloading psr/clock (1.0.0)
+#19 0.693   - Downloading symfony/clock (v7.4.8)
+#19 0.694   - Downloading carbonphp/carbon-doctrine-types (3.2.1)
+#19 0.694   - Downloading nesbot/carbon (3.14.0)
+#19 0.695   - Downloading monolog/monolog (3.12.0)
+#19 0.696   - Downloading league/uri-interfaces (7.8.1)
+#19 0.696   - Downloading league/uri (7.8.1)
+#19 0.697   - Downloading league/mime-type-detection (1.17.0)
+#19 0.697   - Downloading league/flysystem-local (3.35.3)
+#19 0.698   - Downloading league/flysystem (3.36.0)
+#19 0.698   - Downloading nette/utils (v4.1.5)
+#19 0.699   - Downloading nette/schema (v1.3.6)
+#19 0.699   - Downloading dflydev/dot-access-data (v3.0.3)
+#19 0.700   - Downloading league/config (v1.2.0)
+#19 0.700   - Downloading league/commonmark (2.10.1)
+#19 0.700   - Downloading laravel/serializable-closure (v2.0.16)
+#19 0.701   - Downloading laravel/framework (v12.69.2)
+#19 0.701   - Downloading laravel/sanctum (v4.3.3)
+#19 0.702   - Downloading nikic/php-parser (v5.9.0)
+#19 0.703   - Downloading psy/psysh (v0.12.24)
+#19 0.703   - Downloading laravel/tinker (v2.11.1)
+#19 0.703   - Downloading league/flysystem-ftp (3.0.0)
+#19 4.448   - Installing php-http/discovery (1.20.0): Extracting archive
+#19 4.460   - Installing doctrine/inflector (2.1.0): Extracting archive
+#19 4.460   - Installing doctrine/lexer (3.0.1): Extracting archive
+#19 4.461   - Installing dragonmantank/cron-expression (v3.6.0): Extracting archive
+#19 4.462   - Installing symfony/polyfill-mbstring (v1.38.2): Extracting archive
+#19 4.463   - Installing symfony/deprecation-contracts (v3.7.1): Extracting archive
+#19 4.464   - Installing symfony/http-foundation (v7.4.19): Extracting archive
+#19 4.464   - Installing fruitcake/php-cors (v1.4.0): Extracting archive
+#19 4.466   - Installing psr/http-message (2.0): Extracting archive
+#19 4.467   - Installing symfony/polyfill-php80 (v1.37.0): Extracting archive
+#19 4.468   - Installing ralouphie/getallheaders (3.0.3): Extracting archive
+#19 4.469   - Installing psr/http-factory (1.1.0): Extracting archive
+#19 4.469   - Installing guzzlehttp/psr7 (2.13.1): Extracting archive
+#19 4.470   - Installing psr/http-client (1.0.3): Extracting archive
+#19 4.471   - Installing guzzlehttp/promises (2.5.3): Extracting archive
+#19 4.471   - Installing guzzlehttp/guzzle (7.15.5): Extracting archive
+#19 4.472   - Installing php-http/multipart-stream-builder (1.4.2): Extracting archive
+#19 4.472   - Installing getbrevo/brevo-php (6.0.0): Extracting archive
+#19 4.473   - Installing guzzlehttp/uri-template (v1.0.11): Extracting archive
+#19 4.473   - Installing symfony/polyfill-intl-normalizer (v1.42.0): Extracting archive
+#19 4.474   - Installing symfony/polyfill-intl-grapheme (v1.41.0): Extracting archive
+#19 4.474   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+#19 4.475   - Installing symfony/string (v7.4.19): Extracting archive
+#19 4.476   - Installing psr/container (2.0.2): Extracting archive
+#19 4.476   - Installing symfony/service-contracts (v3.7.3): Extracting archive
+#19 4.477   - Installing symfony/console (v7.4.19): Extracting archive
+#19 4.477   - Installing laravel/prompts (v0.3.24): Extracting archive
+#19 4.478   - Installing voku/portable-ascii (2.1.1): Extracting archive
+#19 4.478   - Installing phpoption/phpoption (1.10.0): Extracting archive
+#19 4.479   - Installing graham-campbell/result-type (v1.2.0): Extracting archive
+#19 4.479   - Installing vlucas/phpdotenv (v5.7.0): Extracting archive
+#19 4.480   - Installing symfony/css-selector (v7.4.18): Extracting archive
+#19 4.480   - Installing tijsverkoyen/css-to-inline-styles (v2.4.0): Extracting archive
+#19 4.481   - Installing symfony/var-dumper (v7.4.18): Extracting archive
+#19 4.482   - Installing symfony/polyfill-uuid (v1.37.0): Extracting archive
+#19 4.482   - Installing symfony/uid (v7.4.17): Extracting archive
+#19 4.483   - Installing symfony/routing (v7.4.18): Extracting archive
+#19 4.483   - Installing symfony/process (v7.4.19): Extracting archive
+#19 4.484   - Installing symfony/polyfill-php85 (v1.41.0): Extracting archive
+#19 4.485   - Installing symfony/polyfill-php84 (v1.38.1): Extracting archive
+#19 4.485   - Installing symfony/polyfill-php83 (v1.41.0): Extracting archive
+#19 4.486   - Installing symfony/polyfill-intl-idn (v1.42.0): Extracting archive
+#19 4.487   - Installing symfony/mime (v7.4.19): Extracting archive
+#19 4.488   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+#19 4.488   - Installing symfony/event-dispatcher-contracts (v3.7.1): Extracting archive
+#19 4.489   - Installing symfony/event-dispatcher (v7.4.17): Extracting archive
+#19 4.490   - Installing psr/log (3.0.2): Extracting archive
+#19 4.490   - Installing egulias/email-validator (4.0.4): Extracting archive
+#19 4.490   - Installing symfony/mailer (v7.4.19): Extracting archive
+#19 4.491   - Installing symfony/error-handler (v7.4.17): Extracting archive
+#19 4.491   - Installing symfony/http-kernel (v7.4.19): Extracting archive
+#19 4.492   - Installing symfony/finder (v7.4.19): Extracting archive
+#19 4.493   - Installing ramsey/collection (2.1.1): Extracting archive
+#19 4.493   - Installing brick/math (0.14.8): Extracting archive
+#19 4.494   - Installing ramsey/uuid (4.9.4): Extracting archive
+#19 4.495   - Installing psr/simple-cache (3.0.0): Extracting archive
+#19 4.495   - Installing nunomaduro/termwind (v2.4.0): Extracting archive
+#19 4.496   - Installing symfony/translation-contracts (v3.7.1): Extracting archive
+#19 4.496   - Installing symfony/translation (v7.4.17): Extracting archive
+#19 4.497   - Installing psr/clock (1.0.0): Extracting archive
+#19 4.497   - Installing symfony/clock (v7.4.8): Extracting archive
+#19 4.498   - Installing carbonphp/carbon-doctrine-types (3.2.1): Extracting archive
+#19 4.498   - Installing nesbot/carbon (3.14.0): Extracting archive
+#19 4.499   - Installing monolog/monolog (3.12.0): Extracting archive
+#19 4.499   - Installing league/uri-interfaces (7.8.1): Extracting archive
+#19 4.500   - Installing league/uri (7.8.1): Extracting archive
+#19 4.500   - Installing league/mime-type-detection (1.17.0): Extracting archive
+#19 4.501   - Installing league/flysystem-local (3.35.3): Extracting archive
+#19 4.501   - Installing league/flysystem (3.36.0): Extracting archive
+#19 4.502   - Installing nette/utils (v4.1.5): Extracting archive
+#19 4.503   - Installing nette/schema (v1.3.6): Extracting archive
+#19 4.503   - Installing dflydev/dot-access-data (v3.0.3): Extracting archive
+#19 4.504   - Installing league/config (v1.2.0): Extracting archive
+#19 4.504   - Installing league/commonmark (2.10.1): Extracting archive
+#19 4.505   - Installing laravel/serializable-closure (v2.0.16): Extracting archive
+#19 4.505   - Installing laravel/framework (v12.69.2): Extracting archive
+#19 4.506   - Installing laravel/sanctum (v4.3.3): Extracting archive
+#19 4.506   - Installing nikic/php-parser (v5.9.0): Extracting archive
+#19 4.507   - Installing psy/psysh (v0.12.24): Extracting archive
+#19 4.507   - Installing laravel/tinker (v2.11.1): Extracting archive
+#19 4.508   - Installing league/flysystem-ftp (3.0.0): Extracting archive
+#19 5.458 Generating optimized autoload files
+#19 5.895 54 packages you are using are looking for funding.
+#19 5.895 Use the `composer fund` command to find out more!
+#19 DONE 6.0s
+#20 [runtime 2/4] COPY --from=dependencias --chown=www-data:www-data /app/vendor/ /app/vendor/
+#20 DONE 1.2s
+#21 [runtime 3/4] RUN install -d -o www-data -g www-data storage/logs storage/framework/cache/data         storage/framework/sessions storage/framework/views storage/app/private bootstrap/cache     && install -o www-data -g www-data -m 0660 /dev/null database/laboratorio.sqlite
+#21 DONE 0.2s
+#22 [runtime 4/4] WORKDIR /app/public
+#22 DONE 0.0s
+#23 exporting to image
+#23 exporting layers
+#23 exporting layers 0.9s done
+#23 exporting manifest sha256:e067acbc7f465eb5e150459c4a779b74d3d145a963919b0f40bb3a6f9b86866f done
+#23 exporting config sha256:d217a361540c884c4827f01c96edc36aa9fc43d98445aefb76d923c7a1e94ae6 done
+#23 exporting attestation manifest sha256:0143564807060e28ca43226cf63a3845d64a33a33133f447ae5c4dc0a6856511 done
+#23 exporting manifest list sha256:0443e7ff6ce1a65c68dc3a5481f8aa83b3b4efc573c041c1c2ce12a30090af96 0.0s done
+#23 naming to docker.io/library/is803-andres-backend:4.1 done
+#23 unpacking to docker.io/library/is803-andres-backend:4.1
+#23 unpacking to docker.io/library/is803-andres-backend:4.1 1.5s done
+#23 DONE 2.5s

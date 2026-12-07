@@ -1,0 +1,34 @@
+#18 0.781 Your command-line PHP is using multiple ini files. Run `php --ini` to show them.
+#18 0.782
+#18 0.784 In ZipDownloader.php line 81:
+#18 0.784
+#18 0.784   The zip extension and unzip/7z commands are both missing, skipping.
+#18 0.784   Your command-line PHP is using multiple ini files. Run `php --ini` to show
+#18 0.784   them.
+#18 0.784
+#18 0.784
+#18 0.784 install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-security-blocking] [--no-blocking] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--strict-psr-autoloader] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<packages>...]
+#18 0.784
+#18 ERROR: process "/bin/sh -c composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader" did not complete successfully: exit code: 1
+------
+ > [dependencias 3/3] RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader:
+0.782
+0.784 In ZipDownloader.php line 81:
+0.784
+0.784   The zip extension and unzip/7z commands are both missing, skipping.
+0.784   Your command-line PHP is using multiple ini files. Run `php --ini` to show
+0.784   them.
+0.784
+0.784
+0.784 install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-security-blocking] [--no-blocking] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--strict-psr-autoloader] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<packages>...]
+0.784
+------
+Dockerfile:21
+--------------------
+  19 |     ENV COMPOSER_ALLOW_SUPERUSER=1
+  20 |     COPY composer.json composer.lock ./
+  21 | >>> RUN composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader
+  22 |
+  23 |     FROM php-base AS runtime
+--------------------
+ERROR: failed to build: failed to solve: process "/bin/sh -c composer install --no-dev --prefer-dist --no-interaction --no-progress --no-scripts --optimize-autoloader" did not complete successfully: exit code: 1

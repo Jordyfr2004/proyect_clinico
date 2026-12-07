@@ -1,0 +1,36 @@
+ Container is803-andres-41-api-b-1 Recreate
+ Container is803-andres-41-api-a-1 Recreate
+ Container is803-andres-41-api-a-1 Recreated
+ Container is803-andres-41-api-b-1 Recreated
+ Container is803-andres-41-api-b-1 Starting
+ Container is803-andres-41-api-a-1 Starting
+ Container is803-andres-41-api-b-1 Started
+ Container is803-andres-41-api-a-1 Started
+ Container is803-andres-41-api-a-1 Waiting
+ Container is803-andres-41-api-b-1 Waiting
+ Container is803-andres-41-api-b-1 Healthy
+ Container is803-andres-41-api-a-1 Healthy
+NAME                      IMAGE                      COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+is803-andres-41-api-a-1   is803-andres-backend:4.1   "docker-php-entrypoi…"   api-a     7 seconds ago   Up 5 seconds (healthy)   127.0.0.1:18041->8000/tcp
+is803-andres-41-api-b-1   is803-andres-backend:4.1   "docker-php-entrypoi…"   api-b     7 seconds ago   Up 5 seconds (healthy)   127.0.0.1:18042->8000/tcp
+HTTP 200 127.0.0.1:18041 {"estado":"ok","instancia":"andres-41-a","fecha":"2026-12-07T06:35:12+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":0},"archivos":{"estado":"no_configurado"}}}
+HTTP 200 127.0.0.1:18042 {"estado":"ok","instancia":"andres-41-b","fecha":"2026-12-07T06:35:12+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":0},"archivos":{"estado":"no_configurado"}}}
+api-a UID 33
+andres-41-a
+sqlite
+/app/database/laboratorio.sqlite
+api-b UID 33
+andres-41-b
+sqlite
+/app/database/laboratorio.sqlite
+Marca SQLite 5dbc433a51ae475fa471c1bcccefb2c0 en A=1, B=0
+ Container is803-andres-41-api-a-1 Stopping
+ Container is803-andres-41-api-a-1 Stopped
+A detenida, sin respuesta HTTP. curl=7
+HTTP 200 127.0.0.1:18042 {"estado":"ok","instancia":"andres-41-b","fecha":"2026-12-07T06:35:14+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":0},"archivos":{"estado":"no_configurado"}}}
+ Container is803-andres-41-api-a-1 Starting
+ Container is803-andres-41-api-a-1 Started
+ Container is803-andres-41-api-a-1 Waiting
+ Container is803-andres-41-api-a-1 Healthy
+HTTP 200 127.0.0.1:18041 {"estado":"ok","instancia":"andres-41-a","fecha":"2026-12-07T06:35:20+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":0},"archivos":{"estado":"no_configurado"}}}
+Marca SQLite 5dbc433a51ae475fa471c1bcccefb2c0 en A tras la recuperacion: 1
