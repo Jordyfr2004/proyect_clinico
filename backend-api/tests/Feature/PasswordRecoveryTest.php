@@ -13,9 +13,10 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
+use Illuminate\Log\Events\MessageLogged;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
@@ -159,11 +160,10 @@ class PasswordRecoveryTest extends TestCase
         $this->travel(61)->seconds();
         $this->responses->reset();
         $this->responses->append(new Response(401, [], '{"message":"sensitive provider details"}'));
-        Log::shouldReceive('error')->once()->with('password_reset_mail_failed', [
-            'provider' => 'brevo_api', 'http_status' => 401, 'reason' => 'invalid_api_key',
-        ]);
+        Event::fake([MessageLogged::class]);
         $this->postJson('/api/auth/forgot-password', ['email' => $this->user->email])
             ->assertStatus(503)->assertDontSee('sensitive provider details');
+        $this->assertDeliveryErrorLogged(401, 'invalid_api_key');
         $this->assertSame($id, PasswordResetCode::first()->id);
         $this->postJson('/api/auth/reset-password', $this->payload($code))->assertOk();
     }
@@ -246,13 +246,24 @@ class PasswordRecoveryTest extends TestCase
     {
         $this->responses->reset();
         $this->responses->append(new Response($status, [], $body));
-        Log::shouldReceive('error')->once()->with('password_reset_mail_failed', [
-            'provider' => 'brevo_api', 'http_status' => $status >= 400 ? $status : null, 'reason' => $reason,
-        ]);
+        Event::fake([MessageLogged::class]);
         $this->postJson('/api/auth/forgot-password', ['email' => $this->user->email])
             ->assertStatus(503)->assertDontSee('private data')->assertDontSee('test-api-key');
+        $this->assertDeliveryErrorLogged($status, $reason);
         $this->assertSame(0, PasswordResetCode::count());
         $this->assertCount(1, $this->requests);
+    }
+
+    private function assertDeliveryErrorLogged(int $status, string $reason): void
+    {
+        $errors = Event::dispatched(MessageLogged::class, fn (MessageLogged $log) =>
+            $log->level === 'error' && $log->message === 'password_reset_mail_failed'
+        );
+
+        $this->assertCount(1, $errors);
+        $this->assertSame([
+            'provider' => 'brevo_api', 'http_status' => $status >= 400 ? $status : null, 'reason' => $reason,
+        ], $errors->sole()[0]->context);
     }
 
     public function test_network_failure_is_handled_without_exposing_credentials(): void

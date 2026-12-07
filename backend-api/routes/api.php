@@ -32,8 +32,9 @@ use App\Http\Controllers\Api\Servicio\ServicioConsultorioController;
 use App\Http\Controllers\Api\Sistema\SaludController;
 
 
-// Estado de la instancia (usado por el balanceador y las pruebas de fallo)
+// Sondas de vida de Laravel y de disponibilidad de PostgreSQL.
 Route::get('/health', SaludController::class);
+Route::get('/ready', [SaludController::class, 'ready']);
 
 Route::get('/user', function (Request $request) {
     return $request->user();

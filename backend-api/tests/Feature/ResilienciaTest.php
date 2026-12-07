@@ -4,8 +4,9 @@ namespace Tests\Feature;
 
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
+use Illuminate\Log\Events\MessageLogged;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Storage;
 use League\Flysystem\UnableToCheckExistence;
 use PDOException;
 use Tests\TestCase;
@@ -16,13 +17,16 @@ class ResilienciaTest extends TestCase
     {
         parent::setUp();
 
-        // Sin FTP real: cada prueba que lo necesite lo configura o lo simula.
-        config(['app.instancia' => 'backend-prueba', 'filesystems.disks.ftp.host' => null]);
+        config(['app.instancia' => 'backend-prueba']);
     }
 
-    public function test_health_reports_instance_and_services(): void
+    public function test_health_reports_laravel_even_when_database_is_unavailable(): void
     {
-        config(['filesystems.disks.ftp.host' => null]);
+        config([
+            'database.default' => 'pgsql',
+            'database.connections.pgsql.host' => '127.0.0.1',
+            'database.connections.pgsql.port' => 1,
+        ]);
 
         $this->getJson('/api/health')
             ->assertOk()
@@ -30,38 +34,51 @@ class ResilienciaTest extends TestCase
             ->assertJsonPath('status', 'ok')
             ->assertJsonPath('estado', 'ok')
             ->assertJsonPath('instancia', 'backend-prueba')
-            ->assertJsonPath('servicios.base_datos.estado', 'ok')
-            ->assertJsonPath('servicios.archivos.estado', 'no_configurado');
+            ->assertJsonPath('instance_id', 'backend-prueba');
     }
 
-    public function test_health_is_degraded_when_file_server_is_down(): void
+    public function test_ready_returns_503_with_only_public_status_when_postgres_is_unavailable(): void
     {
-        config(['filesystems.disks.ftp.host' => '192.0.2.50']);
-        Storage::shouldReceive('disk->directoryExists')
-            ->andThrow(UnableToCheckExistence::forLocation('/'));
+        config(['database.connections.pgsql.host' => '127.0.0.1', 'database.connections.pgsql.port' => 1]);
 
-        $this->getJson('/api/health')
-            ->assertOk()
-            ->assertJsonPath('status', 'degradado')
-            ->assertJsonPath('estado', 'degradado')
-            ->assertJsonPath('servicios.base_datos.estado', 'ok')
-            ->assertJsonPath('servicios.archivos.estado', 'caido');
+        $this->getJson('/api/ready', ['X-Correlation-ID' => 'prueba-ready-01'])
+            ->assertServiceUnavailable()
+            ->assertHeader('X-Correlation-ID', 'prueba-ready-01')
+            ->assertExactJson(['status' => 'unavailable']);
     }
 
-    public function test_health_fails_when_database_is_down(): void
+    public function test_correlation_id_is_propagated_and_http_log_uses_only_safe_fields(): void
     {
-        config([
-            'filesystems.disks.ftp.host' => null,
-            'database.connections.sqlite.database' => '/ruta/que/no/existe/clinica.sqlite',
-        ]);
-        app('db')->purge('sqlite');
+        Event::fake([MessageLogged::class]);
+        Route::get('/api/_prueba/{codigo}', fn () => abort(403));
 
-        $this->getJson('/api/health')
-            ->assertStatus(503)
-            ->assertJsonPath('status', 'error')
-            ->assertJsonPath('estado', 'error')
-            ->assertJsonPath('servicios.base_datos.estado', 'caido')
-            ->assertJsonMissingPath('servicios.base_datos.error');
+        $this->getJson('/api/_prueba/segmento-privado?token=consulta-privada', [
+            'X-Correlation-ID' => 'prueba-registro-01',
+            'Authorization' => 'Bearer cabecera-privada',
+        ])->assertForbidden()->assertHeader('X-Correlation-ID', 'prueba-registro-01');
+
+        Event::assertDispatched(MessageLogged::class, function (MessageLogged $log) {
+            $campos = $log->context;
+
+            $this->assertSame('http_request', $log->message);
+            $this->assertSame(['correlation_id', 'method', 'route', 'status', 'duration_ms'], array_keys($campos));
+            $this->assertSame('prueba-registro-01', $campos['correlation_id']);
+            $this->assertSame('GET', $campos['method']);
+            $this->assertSame('/api/_prueba/{codigo}', $campos['route']);
+            $this->assertSame(403, $campos['status']);
+            $this->assertGreaterThanOrEqual(0, $campos['duration_ms']);
+
+            return true;
+        });
+    }
+
+    public function test_correlation_id_is_generated_if_missing_or_invalid(): void
+    {
+        foreach ([[], ['X-Correlation-ID' => 'id inválido!']] as $headers) {
+            $response = $this->getJson('/api/health', $headers)->assertOk();
+
+            $this->assertMatchesRegularExpression('/^[0-9a-f-]{36}$/', (string) $response->headers->get('X-Correlation-ID'));
+        }
     }
 
     public function test_request_id_is_propagated_or_generated(): void

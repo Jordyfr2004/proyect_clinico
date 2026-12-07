@@ -1,0 +1,6 @@
+﻿NAME                          IMAGE                        COMMAND                  SERVICE    CREATED         STATUS                    PORTS
+is803-practica44-api1-1       is803-practica44-api:local   "docker-php-entrypoi…"   api1       5 seconds ago   Up 4 seconds (healthy)    127.0.0.1:8001->8000/tcp
+is803-practica44-api2-1       is803-practica44-api:local   "docker-php-entrypoi…"   api2       6 seconds ago   Up 4 seconds (healthy)    127.0.0.1:8002->8000/tcp
+is803-practica44-archivos-1   is803-practica44-archivos    "python -u server.py"    archivos   4 minutes ago   Up 4 minutes (healthy)    2121/tcp, 60000-60009/tcp
+is803-practica44-nginx-1      nginx:1.28-alpine            "/docker-entrypoint.…"   nginx      4 minutes ago   Up 4 minutes              127.0.0.1:8080->8080/tcp
+is803-practica44-postgres-1   postgres:17                  "docker-entrypoint.s…"   postgres   4 minutes ago   Up 34 seconds (healthy)   5432/tcp

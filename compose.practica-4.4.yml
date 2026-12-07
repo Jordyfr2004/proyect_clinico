@@ -1,0 +1,110 @@
+name: is803-practica44
+
+x-laravel: &laravel
+  image: is803-practica44-api:local
+  build: ./backend-api
+  command: ["php", "artisan", "serve", "--host=0.0.0.0", "--port=8000", "--no-reload"]
+  environment: &laravel-env
+    APP_ENV: local
+    APP_DEBUG: "false"
+    APP_KEY: "${P44_APP_KEY:?Genera el archivo .env.practica-4.4}"
+    APP_URL: "http://127.0.0.1:8080"
+    LOG_CHANNEL: stderr
+    DB_CONNECTION: pgsql
+    DB_HOST: postgres
+    DB_PORT: "5432"
+    DB_DATABASE: clinica_p44
+    DB_USERNAME: clinica_p44
+    DB_PASSWORD: "${P44_DB_PASSWORD:?Genera el archivo .env.practica-4.4}"
+    FILESYSTEM_DISK: ftp
+    FTP_HOST: archivos
+    FTP_PORT: "2121"
+    FTP_USERNAME: clinica_p44
+    FTP_PASSWORD: "${P44_FTP_PASSWORD:?Genera el archivo .env.practica-4.4}"
+    FTP_TIMEOUT: "3"
+    MAIL_MAILER: log
+    QUEUE_CONNECTION: sync
+  networks: [aplicacion, datos]
+  dns_opt: ["timeout:1", "attempts:1"]
+  volumes:
+    - laravel_storage:/var/www/html/storage/app
+    - ./infraestructura/practica-4.3/php-upload.ini:/usr/local/etc/php/conf.d/practica-4.4-upload.ini:ro
+    - ./infraestructura/practica-4.4/router.php:/var/www/html/server.php:ro
+  healthcheck:
+    test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/up') === false ? 1 : 0);"]
+    interval: 3s
+    timeout: 3s
+    retries: 12
+
+services:
+  api1:
+    <<: *laravel
+    environment:
+      <<: *laravel-env
+      BACKEND_INSTANCE: api-1
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  api2:
+    <<: *laravel
+    environment:
+      <<: *laravel-env
+      BACKEND_INSTANCE: api-2
+    ports:
+      - "127.0.0.1:8002:8000"
+
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./infraestructura/practica-4.4/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [aplicacion]
+    depends_on: [api1, api2]
+
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: clinica_p44
+      POSTGRES_USER: clinica_p44
+      POSTGRES_PASSWORD: "${P44_DB_PASSWORD:?Genera el archivo .env.practica-4.4}"
+    networks: [datos]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  archivos:
+    build:
+      context: ./servidor_ftp
+      dockerfile: Dockerfile.practica-4.3
+    environment:
+      FTP_PORT: "2121"
+      FTP_USER: clinica_p44
+      FTP_PASSWORD: "${P44_FTP_PASSWORD:?Genera el archivo .env.practica-4.4}"
+      FTP_DIR: /srv/archivos
+      FTP_PASSIVE_PORTS: 60000-60009
+      FTP_IDLE_TIMEOUT: "30"
+    networks: [datos]
+    volumes:
+      - ftp_data:/srv/archivos
+    healthcheck:
+      test: ["CMD", "python", "-c", "from ftplib import FTP; FTP().connect('127.0.0.1', 2121, timeout=3)"]
+      interval: 3s
+      timeout: 4s
+      retries: 12
+
+networks:
+  aplicacion:
+    driver: bridge
+  datos:
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres_data:
+  ftp_data:
+  laravel_storage:

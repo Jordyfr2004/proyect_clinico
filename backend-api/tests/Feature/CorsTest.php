@@ -31,8 +31,10 @@ class CorsTest extends TestCase
     public function test_instance_headers_are_exposed_to_the_browser(): void
     {
         $respuesta = $this->getJson('/api/health', ['Origin' => 'https://clinica.vercel.app'])->assertOk();
+        $cabecerasExpuestas = (string) $respuesta->headers->get('Access-Control-Expose-Headers');
 
-        $this->assertStringContainsString('X-Backend-Instance', (string) $respuesta->headers->get('Access-Control-Expose-Headers'));
+        $this->assertStringContainsString('X-Backend-Instance', $cabecerasExpuestas);
+        $this->assertStringContainsString('X-Correlation-ID', $cabecerasExpuestas);
     }
 
     public function test_other_origins_are_not_echoed_back(): void

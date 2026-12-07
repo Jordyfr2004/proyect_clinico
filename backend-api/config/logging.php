@@ -113,6 +113,13 @@ return [
             'processors' => [PsrLogMessageProcessor::class],
         ],
 
+        'solicitudes_http' => [
+            'driver' => 'monolog',
+            'handler' => StreamHandler::class,
+            'handler_with' => ['stream' => 'php://stderr'],
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+        ],
+
         'syslog' => [
             'driver' => 'syslog',
             'level' => env('LOG_LEVEL', 'debug'),

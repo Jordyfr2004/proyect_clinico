@@ -34,7 +34,7 @@ return [
     'allowed_headers' => ['*'],
 
     // Para que la web pueda mostrar qué instancia atendió cada petición.
-    'exposed_headers' => ['X-Backend-Instance', 'X-Request-ID', 'Retry-After'],
+    'exposed_headers' => ['X-Backend-Instance', 'X-Request-ID', 'X-Correlation-ID', 'Retry-After'],
 
     'max_age' => 3600,
 
