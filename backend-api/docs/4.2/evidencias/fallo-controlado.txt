@@ -1,0 +1,11 @@
+Destino efimero: is803-andres-42-908467296b, http://127.0.0.1:62031, imagen is803-andres-backend:4.2
+sha256:f67ec20e44752d44486db734d9cc83d8bf00281a4612584a570555cbc604ca4b
+HTTP 200 {"estado":"ok","instancia":"andres-42-laboratorio","fecha":"2026-12-07T06:40:11+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":11},"archivos":{"estado":"no_configurado"}}}
+Contrato de salud incorrecto. Instancia esperada control-invalido y observada andres-42-laboratorio
+En C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\docs\4.2\desplegar.ps1: 36
+Carácter: 9
++         throw "Contrato de salud incorrecto. Instancia esperada $Inst ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Contrato de sal...-42-laboratorio:String) [], RuntimeException
+    + FullyQualifiedErrorId : Contrato de salud incorrecto. Instancia esperada control-invalido y observada andres-42-
+   laboratorio

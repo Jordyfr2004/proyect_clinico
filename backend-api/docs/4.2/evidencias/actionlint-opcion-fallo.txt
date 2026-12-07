@@ -1,0 +1,1 @@
+invalid boolean value "never" for -color: parse error

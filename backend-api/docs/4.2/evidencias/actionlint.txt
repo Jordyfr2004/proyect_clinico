@@ -1,0 +1,2 @@
+actionlint -no-color .github/workflows/andres-4.2.yml
+Exit: 0

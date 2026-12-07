@@ -1,0 +1,43 @@
+name: Andres 4.2 | CI y entrega de laboratorio
+
+on:
+  push:
+    branches: [practica-4-2-automatizacion-andres]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  laboratorio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, gd, ftp, zip
+          coverage: none
+      - name: Validar dependencias, PHP y suite
+        shell: pwsh
+        run: ./backend-api/docs/4.2/validar.ps1
+      - name: Construir imagen desde el lock
+        run: docker build -t is803-andres-backend:4.2 backend-api
+      - name: Desplegar y verificar en el runner
+        shell: pwsh
+        run: |
+          ./backend-api/docs/4.2/desplegar.ps1 |
+            Tee-Object -FilePath ./backend-api/storage/logs/andres-42-despliegue.txt
+      - name: Conservar resultados de pruebas y despliegue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: andres-42-resultados
+          path: |
+            backend-api/storage/logs/andres-42-junit.xml
+            backend-api/storage/logs/andres-42-despliegue.txt
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,26 @@
+#103 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\laravel\framework\src\Illuminate\Foundation\Testing\Concerns\MakesHttpRequests.php(411): Illuminate\Foundation\Testing\TestCase->json()
+#104 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\tests\Feature\NotificacionesPacienteTest.php(173): Illuminate\Foundation\Testing\TestCase->postJson()
+#105 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestCase.php(1667): Tests\Feature\NotificacionesPacienteTest->test_the_patient_own_actions_do_not_notify_the_patient()
+#106 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestCase.php(519): PHPUnit\Framework\TestCase->runTest()
+#107 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestRunner\TestRunner.php(87): PHPUnit\Framework\TestCase->runBare()
+#108 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestCase.php(365): PHPUnit\Framework\TestRunner->run()
+#109 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestCase->run()
+#110 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#111 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\Framework\TestSuite.php(369): PHPUnit\Framework\TestSuite->run()
+#112 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\TextUI\TestRunner.php(64): PHPUnit\Framework\TestSuite->run()
+#113 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\src\TextUI\Application.php(211): PHPUnit\TextUI\TestRunner->run()
+#114 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\phpunit\phpunit\phpunit(104): PHPUnit\TextUI\Application->run()
+#115 C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\bin\phpunit(122): include('...')
+#116 {main}
+
+----------------------------------------------------------------------------------
+
+SQLSTATE[HY000]: General error: 1 no such table: notificaciones_clinica (Connection: sqlite, Database: :memory:, SQL: insert into "notificaciones_clinica" ("evento_id", "paciente_id", "cita_id", "tipo", "titulo", "mensaje", "id", "updated_at", "created_at") values (6fc55e10-fb47-41ba-8c67-4f0a83298bb2, 01a24f38-b8fe-72c4-8977-e311766b4dd9, 01a24f38-b902-719b-89fd-60f53dac412d, solicitada, Nueva solicitud de cita, Ana Pérez solicitó una cita. Asígnale fecha y hora., 01a24f38-b903-721a-8873-28ef29397d34, 2026-10-18 14:00:00, 2026-10-18 14:00:00))
+
+C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\laravel\framework\src\Illuminate\Testing\TestResponseAssert.php:45
+C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\laravel\framework\src\Illuminate\Testing\TestResponse.php:175
+C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\vendor\laravel\framework\src\Illuminate\Testing\Concerns\AssertsStatusCodes.php:26
+C:\Users\hache\Desktop\implementacion\03_Practica_4.2_Automatizacion\backend-api\tests\Feature\NotificacionesPacienteTest.php:173
+
+ERRORS!
+Tests: 185, Assertions: 1071, Errors: 12, Failures: 9, Skipped: 23.

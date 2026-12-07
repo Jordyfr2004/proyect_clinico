@@ -164,6 +164,13 @@ class EvidenciasArchivosTest extends TestCase
         $this->postJson('/api/paciente/mis-evidencias', [
             'tipo' => 'caso_clinico',
             'archivo' => UploadedFile::fake()->image('caso.jpg'),
+        ])->assertCreated()
+            ->assertJsonPath('data.tipo', 'caso_clinico')
+            ->assertJsonPath('data.paciente_id', $this->paciente->id);
+
+        $this->postJson('/api/paciente/mis-evidencias', [
+            'tipo' => 'no_admitido',
+            'archivo' => UploadedFile::fake()->image('muestra.jpg'),
         ])->assertUnprocessable()->assertJsonValidationErrors('tipo');
     }
 }
