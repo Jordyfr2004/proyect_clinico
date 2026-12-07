@@ -13,7 +13,7 @@ flowchart LR
 
 El workflow traza tres resultados. **Integración continua** comprueba Composer, el lock, la plataforma, sintaxis PHP y la suite de Laravel. **Entrega** construye la imagen de runtime coherente con la práctica 4.1. **Despliegue de laboratorio** ejecuta esa imagen en un contenedor efímero con un puerto local asignado por Docker y comprueba código, base de datos, JSON e identidad del backend. Un despliegue continuo a un entorno permanente requeriría un destino y sus permisos. Para esta práctica el destino probado es un contenedor de laboratorio.
 
-GitHub Actions usa los mismos scripts de validación y despliegue. Al publicarse la rama individual con autorización, su evento `push` podrá activar el workflow. El job está definido para un runner Ubuntu y conserva el informe JUnit y la salida HTTP cuando se generan. Las evidencias de esta carpeta corresponden a la ejecución local. La ejecución hospedada y el destino exigido por el docente siguen pendientes.
+GitHub Actions usa los mismos scripts de validación y despliegue. El workflow escucha `push` de la rama individual y `pull_request` de esa rama hacia `master`. El job instala Composer 2 en Ubuntu y conserva el informe JUnit y la salida HTTP cuando se generan. Las evidencias de esta carpeta corresponden a la ejecución local. La ejecución hospedada requiere autorización de publicación. [Secuencia de demostración preparada](SECUENCIA_GITHUB_ACTIONS.md).
 
 ## Reproducir en local
 
