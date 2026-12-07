@@ -1,9 +1,13 @@
 param(
     [string]$Imagen = 'is803-andres-backend:4.2',
-    [string]$InstanciaEsperada = 'andres-42-laboratorio'
+    [string]$InstanciaEsperada
 )
 
 $ErrorActionPreference = 'Stop'
+if (!$PSBoundParameters.ContainsKey('InstanciaEsperada')) {
+    $InstanciaEsperada = (Get-Content -Raw -Encoding UTF8 (Join-Path $PSScriptRoot 'instancia-esperada.txt')).Trim()
+}
+if (!$InstanciaEsperada) { throw 'Falta la instancia esperada del contrato HTTP' }
 $contenedor = 'is803-andres-42-' + [Guid]::NewGuid().ToString('N').Substring(0, 10)
 $bytes = [byte[]]::new(32)
 $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
@@ -30,7 +34,7 @@ try {
     }
     if (!$respuesta) { throw 'El destino no respondio' }
     $datos = $respuesta.Content | ConvertFrom-Json
-    "HTTP $($respuesta.StatusCode) $($respuesta.Content)"
+    "GET /api/health HTTP $($respuesta.StatusCode) $($respuesta.Content)"
     if ($respuesta.StatusCode -ne 200 -or $datos.estado -ne 'ok' -or $datos.servicios.base_datos.estado -ne 'ok' -or
         $datos.instancia -ne $InstanciaEsperada -or $respuesta.Headers['X-Backend-Instance'] -ne $InstanciaEsperada) {
         throw "Contrato de salud incorrecto. Instancia esperada $InstanciaEsperada y observada $($datos.instancia)"

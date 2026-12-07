@@ -1,0 +1,4 @@
+Destino efimero: is803-andres-42-073d3063e2, http://127.0.0.1:59570, imagen is803-andres-backend:4.2
+sha256:16d0c0bdab992ea65ac71ef3fd90987313c5725a77154c6281124c0ad2a81737
+GET /api/health HTTP 200 {"estado":"ok","instancia":"andres-42-laboratorio","fecha":"2026-12-07T07:05:45+00:00","servicios":{"base_datos":{"estado":"ok","latencia_ms":15},"archivos":{"estado":"no_configurado"}}}
+Contrato de salud aprobado en el contenedor desplegado.

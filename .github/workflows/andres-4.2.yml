@@ -3,6 +3,8 @@ name: Andres 4.2 | CI y entrega de laboratorio
 on:
   push:
     branches: [practica-4-2-automatizacion-andres]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -10,6 +12,7 @@ permissions:
 
 jobs:
   laboratorio:
+    if: github.event_name != 'pull_request' || github.head_ref == 'practica-4-2-automatizacion-andres'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -21,12 +24,13 @@ jobs:
           php-version: '8.4'
           extensions: pdo_sqlite, gd, ftp, zip
           coverage: none
+          tools: composer:v2
       - name: Validar dependencias, PHP y suite
         shell: pwsh
         run: ./backend-api/docs/4.2/validar.ps1
       - name: Construir imagen desde el lock
         run: docker build -t is803-andres-backend:4.2 backend-api
-      - name: Desplegar y verificar en el runner
+      - name: Desplegar y comprobar GET /api/health
         shell: pwsh
         run: |
           ./backend-api/docs/4.2/desplegar.ps1 |
