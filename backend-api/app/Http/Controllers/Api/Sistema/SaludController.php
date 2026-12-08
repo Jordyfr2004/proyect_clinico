@@ -37,7 +37,7 @@ class SaludController extends Controller
         return response()->json([
             'estado' => $estado,
             'instancia' => config('app.instancia'),
-            'fecha' => now()->toIso8601String(),
+            'fecha_hora' => now()->toIso8601String(),
             'servicios' => [
                 'base_datos' => $baseDatos,
                 'archivos' => $archivos,
