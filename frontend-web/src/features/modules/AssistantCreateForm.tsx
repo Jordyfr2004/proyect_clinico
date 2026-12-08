@@ -4,12 +4,13 @@ import { z } from 'zod'
 import type { CreateAssistantValues } from '../assistant/assistantService'
 import { useServerFieldErrors, type ServerFieldErrors } from '../../utils/serverValidation'
 import { assistantFormFields } from '../assistant/assistantFormFields'
+import { FIELD_LIMITS, filtered, nameRule, sanitize, usernameRule } from '../../validation/fieldRules'
 
 const schema = z.object({
-  name: z.string().trim().min(1, 'El nombre es obligatorio.').max(255, 'Máximo 255 caracteres.'),
+  name: nameRule('El nombre es obligatorio.'),
   email: z.email('Ingresa un correo válido.').max(255, 'Máximo 255 caracteres.'),
-  username: z.string().trim().min(1, 'El usuario es obligatorio.').max(255, 'Máximo 255 caracteres.'),
-  password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.'),
+  username: usernameRule('El usuario es obligatorio.'),
+  password: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.').max(FIELD_LIMITS.password, 'La contraseña es demasiado larga.'),
 })
 
 const inputClassName = 'admin-input mt-2 w-full focus-visible:outline-2 focus-visible:outline-offset-2'
@@ -32,7 +33,7 @@ export function AssistantCreateForm({ onCreate, onCancel, error, fieldErrors }: 
         <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
           <div>
             <label className="text-sm font-medium text-ink-950" htmlFor="assistant-name">Nombre</label>
-            <input aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'assistant-name-error' : undefined} autoComplete="name" className={inputClassName} data-dialog-initial id="assistant-name" type="text" {...register('name')}/>
+            <input aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'assistant-name-error' : undefined} autoComplete="name" className={inputClassName} data-dialog-initial id="assistant-name" maxLength={FIELD_LIMITS.nombre} type="text" {...filtered(register('name'), sanitize.nombre)}/>
             {errors.name ? <p className="mt-1 text-sm text-red-700" id="assistant-name-error">{errors.name.message}</p> : null}
           </div>
           <div>
@@ -42,7 +43,7 @@ export function AssistantCreateForm({ onCreate, onCancel, error, fieldErrors }: 
           </div>
           <div>
             <label className="text-sm font-medium text-ink-950" htmlFor="assistant-username">Usuario</label>
-            <input aria-invalid={Boolean(errors.username)} aria-describedby={errors.username ? 'assistant-username-error' : undefined} autoComplete="username" className={inputClassName} id="assistant-username" type="text" {...register('username')}/>
+            <input aria-invalid={Boolean(errors.username)} aria-describedby={errors.username ? 'assistant-username-error' : undefined} autoComplete="username" className={inputClassName} id="assistant-username" maxLength={FIELD_LIMITS.usuario} spellCheck={false} type="text" {...filtered(register('username'), sanitize.usuario)}/>
             {errors.username ? <p className="mt-1 text-sm text-red-700" id="assistant-username-error">{errors.username.message}</p> : null}
           </div>
           <div>

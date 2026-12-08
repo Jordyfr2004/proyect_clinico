@@ -1,6 +1,7 @@
 import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { FormField } from '../../components/ui/FormField'
 import type { CreatePatientFormValues } from './createPatientSchema'
+import { FIELD_LIMITS, filtered, sanitize } from '../../validation/fieldRules'
 
 type PatientFormFieldsProps = {
   /** Prefijo de los id (`new-patient`, `edit-patient`); los errores se asocian como `<prefijo>-<campo>-error`. */
@@ -15,7 +16,7 @@ type PatientFormFieldsProps = {
 // Los campos no se deshabilitan (solo lectura) al guardar: así el foco puede ir al campo que rechace el servidor (422).
 // Si un campo tiene error, el mensaje sustituye a la ayuda.
 export function PatientFormFields({ idPrefix, register, errors, saving = false }: PatientFormFieldsProps) {
-  const field = (name: keyof CreatePatientFormValues, label: string, options: { type?: string; required?: boolean; hint?: string; maxLength?: number; inputMode?: 'tel' | 'text'; className?: string; initial?: boolean } = {}) => (
+  const field = (name: keyof CreatePatientFormValues, label: string, options: { type?: string; required?: boolean; hint?: string; maxLength?: number; inputMode?: 'tel' | 'text' | 'numeric'; className?: string; initial?: boolean; clean?: (value: string) => string } = {}) => (
     <FormField
       autoComplete="off"
       data-dialog-initial={options.initial ? '' : undefined}
@@ -29,7 +30,7 @@ export function PatientFormFields({ idPrefix, register, errors, saving = false }
       readOnly={saving}
       required={options.required}
       type={options.type ?? 'text'}
-      {...register(name)}
+      {...(options.clean ? filtered(register(name), options.clean) : register(name))}
     />
   )
   return (
@@ -37,16 +38,16 @@ export function PatientFormFields({ idPrefix, register, errors, saving = false }
       <fieldset className="patients-form-group">
         <legend className="patients-form-legend">Identificación</legend>
         <div className="patients-form-grid">
-          {field('nombres', 'Nombres', { required: true, maxLength: 255, className: 'sm:col-span-2', initial: true })}
-          {field('cedula', 'Cédula', { required: true, maxLength: 20, hint: 'No puede repetirse en otro paciente.' })}
+          {field('nombres', 'Nombres', { required: true, maxLength: FIELD_LIMITS.nombre, className: 'sm:col-span-2', initial: true, hint: 'Solo letras y espacios.', clean: sanitize.nombre })}
+          {field('cedula', 'Cédula', { required: true, maxLength: FIELD_LIMITS.cedula, inputMode: 'numeric', hint: '10 números. No puede repetirse en otro paciente.', clean: sanitize.digitos(FIELD_LIMITS.cedula) })}
           {field('fecha_nacimiento', 'Fecha de nacimiento', { type: 'date', hint: 'No puede ser una fecha futura.' })}
         </div>
       </fieldset>
       <fieldset className="patients-form-group">
         <legend className="patients-form-legend">Contacto</legend>
         <div className="patients-form-grid">
-          {field('telefono', 'Teléfono', { type: 'tel', maxLength: 20, inputMode: 'tel' })}
-          {field('direccion', 'Dirección', { maxLength: 255 })}
+          {field('telefono', 'Teléfono', { type: 'tel', maxLength: FIELD_LIMITS.telefono, inputMode: 'tel', hint: 'Solo números, de 7 a 10 dígitos.', clean: sanitize.digitos(FIELD_LIMITS.telefono) })}
+          {field('direccion', 'Dirección', { maxLength: FIELD_LIMITS.direccion })}
         </div>
       </fieldset>
     </div>

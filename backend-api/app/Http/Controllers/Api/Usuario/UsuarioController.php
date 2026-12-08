@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Paciente;
 use App\Models\User;
 use App\Services\UsuarioService;
+use App\Support\ReglasDatos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -108,8 +109,7 @@ class UsuarioController extends Controller
         $datos = $request->validate([
             'name' => [
                 'required',
-                'string',
-                'max:255',
+                ...ReglasDatos::nombre(),
             ],
             'email' => [
                 'required',
@@ -119,16 +119,16 @@ class UsuarioController extends Controller
             ],
             'username' => [
                 'required',
-                'string',
-                'max:255',
+                ...ReglasDatos::usuario(),
                 'unique:users,username',
             ],
             'password' => [
                 'required',
                 'string',
                 'min:8',
+                'max:'.ReglasDatos::PASSWORD_MAX,
             ],
-        ]);
+        ], ReglasDatos::mensajes(['name' => 'nombre', 'username' => 'usuario']));
 
         $resultado = $this
             ->usuarioService

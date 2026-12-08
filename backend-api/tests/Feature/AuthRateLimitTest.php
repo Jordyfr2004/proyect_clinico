@@ -18,14 +18,15 @@ class AuthRateLimitTest extends TestCase
         }
     }
 
-    public function test_login_is_limited_per_user_and_recovers_after_a_minute(): void
+    public function test_login_locks_the_user_after_five_failures_for_fifteen_minutes(): void
     {
         $credentials = ['username' => 'usuario', 'password' => 'incorrecta'];
 
-        for ($attempt = 0; $attempt < 5; $attempt++) {
+        for ($attempt = 0; $attempt < 4; $attempt++) {
             $this->postJson('/api/auth/login', $credentials)->assertUnprocessable();
         }
 
+        // El quinto fallo ya responde con el bloqueo.
         $blocked = $this->postJson('/api/auth/login', $credentials)
             ->assertStatus(429)
             ->assertHeader('Retry-After')
@@ -40,7 +41,11 @@ class AuthRateLimitTest extends TestCase
             'username' => 'otro', 'password' => 'incorrecta',
         ])->assertUnprocessable();
 
+        // Ya no basta con esperar un minuto: el bloqueo dura 15.
         $this->travel(61)->seconds();
+        $this->postJson('/api/auth/login', $credentials)->assertStatus(429);
+
+        $this->travel(15)->minutes();
         $this->postJson('/api/auth/login', $credentials)->assertUnprocessable();
     }
 

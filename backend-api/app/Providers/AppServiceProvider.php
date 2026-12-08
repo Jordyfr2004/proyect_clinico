@@ -90,9 +90,15 @@ class AppServiceProvider extends ServiceProvider
             $username = $request->input('username');
             $username = is_string($username) ? Str::lower(trim($username)) : '';
 
+            // Freno general por minuto. El bloqueo de 15 minutos tras 5 contraseñas
+            // incorrectas lo aplica AuthService::login (ReglasDatos::LOGIN_INTENTOS).
+            $demasiados = fn (Request $request, array $headers) => response()->json([
+                'message' => 'Demasiados intentos de inicio de sesión. Espera un momento antes de volver a intentarlo.',
+            ], 429, $headers);
+
             return [
-                Limit::perMinute(30)->by('ip:'.$request->ip()),
-                Limit::perMinute(5)->by('user:'.hash('sha256', $username).'|'.$request->ip()),
+                Limit::perMinute(30)->by('ip:'.$request->ip())->response($demasiados),
+                Limit::perMinute(10)->by('user:'.hash('sha256', $username).'|'.$request->ip())->response($demasiados),
             ];
         });
 

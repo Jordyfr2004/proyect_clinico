@@ -75,3 +75,24 @@ llamadas al API responden 200.
   `php -d extension=gd vendor/phpunit/phpunit/phpunit` (`php artisan test` no pasa el `-d` al proceso hijo).
 - Para no repetir lo de las migraciones olvidadas, sería mejor que las pruebas compartan un único
   listado de migraciones compatibles con SQLite en lugar de copiarlo en cada archivo.
+
+## 6. Validación de datos y límite de intentos de inicio de sesión
+
+Las reglas están en un solo lugar por proyecto y dicen los mismos mensajes:
+`backend-api/app/Support/ReglasDatos.php`, `frontend-web/src/validation/fieldRules.ts` y `frontend/src/validation/fieldRules.ts`.
+
+| Campo | Regla | Dónde se aplica |
+|---|---|---|
+| Usuario (login y asistente) | Solo `A-Z a-z 0-9 . _ -`, máximo 50 | Login web y API, creación de asistente |
+| Cédula | Exactamente 10 números | Pacientes (crear/editar), registro y login móvil |
+| Nombre | Solo letras, espacios, `'`, `.` y `-`; de 3 a 100 caracteres | Pacientes, registro, asistente |
+| Teléfono | Solo números, de 7 a 10 dígitos | Pacientes, registro |
+| Dirección / contraseña | Máximo 255 | Pacientes, registro, login |
+
+- En la web y en la app los campos **no dejan escribir** lo que no vale (las letras en el teléfono o la cédula se quitan al teclear, el nombre no acepta números ni símbolos) y tienen `maxLength`. El backend vuelve a validar todo, así que un cliente viejo o una llamada directa a la API también se rechaza (422 con mensaje en español).
+- La contraseña acepta caracteres especiales a propósito: prohibirlos debilitaría las claves.
+- **Límite de intentos:** 5 contraseñas incorrectas seguidas para el mismo usuario desde la misma IP bloquean ese usuario 15 minutos (429 con `Retry-After`). Desde el 3.er intento el mensaje avisa cuántos quedan. Un inicio de sesión correcto reinicia el contador. Además, el limitador por ruta corta a 30 peticiones por minuto por IP y 10 por usuario.
+- Pruebas: `tests/Feature/ValidacionDatosTest.php` y `AuthRateLimitTest.php` (backend), `src/validation/fieldRules.test.tsx` (web, 20 pruebas), `src/app/(public)/__tests__/field-validation.test.tsx` (móvil).
+- Resultado: backend 250 OK (23 omitidas, son las de PostgreSQL); web 777/777; móvil 112/116 (las 4 que fallan son de `appointments.test.tsx` y ya fallaban antes de este cambio).
+
+**A tener en cuenta al desplegar:** los pacientes que ya estén en la base con una cédula que no tenga 10 números o un teléfono con letras tendrán que corregirse la próxima vez que se editen; y un usuario cuyo nombre de usuario tenga otros caracteres (tildes, espacios, `@`) no podrá entrar hasta que se cambie. Conviene revisarlo en la base compartida antes de subir este cambio al backend de la laptop 3.

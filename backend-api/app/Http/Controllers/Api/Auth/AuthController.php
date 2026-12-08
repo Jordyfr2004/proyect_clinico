@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterPacienteRequest;
 use App\Services\AuthService;
 use App\Services\EmailVerificationService;
+use App\Support\ReglasDatos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -24,12 +25,17 @@ class AuthController extends Controller
         $datos = $request->validate([
             'username' => [
                 'required',
-                'string',
+                ...ReglasDatos::usuario(),
             ],
             'password' => [
                 'required',
                 'string',
+                'max:'.ReglasDatos::PASSWORD_MAX,
             ],
+        ], ReglasDatos::mensajes(['username' => 'usuario']) + [
+            'username.required' => 'El usuario o cédula es obligatorio.',
+            'password.required' => 'La contraseña es obligatoria.',
+            'password.max' => 'La contraseña es demasiado larga.',
         ]);
 
         $resultado = $this

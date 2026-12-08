@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Paciente;
 
+use App\Support\ReglasDatos;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StorePacienteRequest extends FormRequest
@@ -14,17 +15,19 @@ class StorePacienteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombres' => ['required', 'string', 'max:255'],
-            'cedula' => ['required', 'string', 'max:20', 'unique:pacientes,cedula'],
-            'telefono' => ['nullable', 'string', 'max:20'],
-            'direccion' => ['nullable', 'string', 'max:255'],
+            'nombres' => ['required', ...ReglasDatos::nombre()],
+            'cedula' => ['required', ...ReglasDatos::cedula(), 'unique:pacientes,cedula'],
+            'telefono' => ['nullable', ...ReglasDatos::telefono()],
+            'direccion' => ['nullable', 'string', 'max:'.ReglasDatos::DIRECCION_MAX],
             'fecha_nacimiento' => ['nullable', 'date', 'before_or_equal:today'],
         ];
     }
 
     public function messages(): array
     {
-        return [
+        return ReglasDatos::mensajes([
+            'nombres' => 'nombre', 'cedula' => 'cedula', 'telefono' => 'telefono',
+        ]) + [
             'nombres.required' => 'Los nombres del paciente son obligatorios.',
             'cedula.required' => 'La cédula del paciente es obligatoria.',
             'cedula.unique' => 'Ya existe un paciente registrado con esta cédula.',

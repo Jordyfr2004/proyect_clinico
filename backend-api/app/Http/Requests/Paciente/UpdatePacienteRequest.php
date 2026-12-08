@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Paciente;
 
 use App\Models\Paciente;
+use App\Support\ReglasDatos;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -18,23 +19,24 @@ class UpdatePacienteRequest extends FormRequest
         $paciente = Paciente::findOrFail($this->route('id'));
 
         return [
-            'nombres' => ['sometimes', 'required', 'string', 'max:255'],
+            'nombres' => ['sometimes', 'required', ...ReglasDatos::nombre()],
             'cedula' => [
                 'sometimes',
                 'required',
-                'string',
-                'max:20',
+                ...ReglasDatos::cedula(),
                 Rule::unique('pacientes', 'cedula')->ignore($paciente),
             ],
-            'telefono' => ['sometimes', 'nullable', 'string', 'max:20'],
-            'direccion' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'telefono' => ['sometimes', 'nullable', ...ReglasDatos::telefono()],
+            'direccion' => ['sometimes', 'nullable', 'string', 'max:'.ReglasDatos::DIRECCION_MAX],
             'fecha_nacimiento' => ['sometimes', 'nullable', 'date', 'before_or_equal:today'],
         ];
     }
 
     public function messages(): array
     {
-        return [
+        return ReglasDatos::mensajes([
+            'nombres' => 'nombre', 'cedula' => 'cedula', 'telefono' => 'telefono',
+        ]) + [
             'nombres.required' => 'Los nombres del paciente son obligatorios.',
             'cedula.required' => 'La cédula del paciente es obligatoria.',
             'cedula.unique' => 'Ya existe un paciente registrado con esta cédula.',

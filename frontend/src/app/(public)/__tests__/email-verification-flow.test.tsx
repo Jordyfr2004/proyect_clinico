@@ -10,7 +10,7 @@ import VerifyEmail from '../verify-email';
 
 jest.mock('@/features/auth/auth-context', () => ({ useAuth: jest.fn() }));
 jest.mock('@/features/auth/service', () => ({ resendVerificationCode: jest.fn() }));
-jest.mock('@/features/auth/validation', () => ({ validateRegistration: () => null }));
+jest.mock('@/features/auth/validation', () => ({ validateRegistration: () => null, validateLogin: () => null }));
 jest.mock('expo-router', () => ({
   router: { push: jest.fn(), replace: jest.fn(), back: jest.fn() },
   useLocalSearchParams: jest.fn(),

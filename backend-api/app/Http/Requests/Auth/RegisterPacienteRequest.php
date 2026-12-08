@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Support\ReglasDatos;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterPacienteRequest extends FormRequest
@@ -14,16 +15,16 @@ class RegisterPacienteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombres' => ['required', 'string', 'max:255'],
-            'cedula' => ['required', 'string', 'max:20'],
+            'nombres' => ['required', ...ReglasDatos::nombre()],
+            'cedula' => ['required', ...ReglasDatos::cedula()],
             'email' => [
                 'required',
                 'email',
                 'max:255',
                 'unique:users,email',
             ],
-            'telefono' => ['required', 'string', 'max:20'],
-            'direccion' => ['required', 'string', 'max:255'],
+            'telefono' => ['required', ...ReglasDatos::telefono()],
+            'direccion' => ['required', 'string', 'max:'.ReglasDatos::DIRECCION_MAX],
             'fecha_nacimiento' => [
                 'required',
                 'date',
@@ -33,6 +34,7 @@ class RegisterPacienteRequest extends FormRequest
                 'required',
                 'string',
                 'min:8',
+                'max:'.ReglasDatos::PASSWORD_MAX,
                 'confirmed',
             ],
         ];
@@ -40,7 +42,9 @@ class RegisterPacienteRequest extends FormRequest
 
     public function messages(): array
     {
-        return [
+        return ReglasDatos::mensajes([
+            'nombres' => 'nombre', 'cedula' => 'cedula', 'telefono' => 'telefono',
+        ]) + [
             'nombres.required' => 'Los nombres son obligatorios.',
             'cedula.required' => 'La cédula es obligatoria.',
             'email.required' => 'El correo electrónico es obligatorio.',

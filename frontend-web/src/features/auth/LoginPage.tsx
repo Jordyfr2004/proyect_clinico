@@ -7,6 +7,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { prefetchRoute } from '../../app/routeModules'
 import { useAuth } from './authContext'
 import { loginSchema, type LoginValues } from './loginSchema'
+import { FIELD_LIMITS, filtered, sanitize } from '../../validation/fieldRules'
 import { connectionErrorMessage } from '../../utils/requestError'
 import { LoginBrand } from './LoginVisual'
 
@@ -59,9 +60,11 @@ export function LoginPage() {
                 autoComplete="username"
                 className="login-input"
                 id="username"
+                maxLength={FIELD_LIMITS.usuario}
                 placeholder="Ingresa tu usuario o cédula"
+                spellCheck={false}
                 type="text"
-                {...register('username')}
+                {...filtered(register('username'), sanitize.usuario)}
               />
             </div>
             {errors.username ? <p className="login-error" id="username-error">{errors.username.message}</p> : null}
@@ -77,6 +80,7 @@ export function LoginPage() {
                 className="login-input login-password-input"
                 id="password"
                 placeholder="Ingresa tu contraseña"
+                maxLength={FIELD_LIMITS.password}
                 type={showPassword ? 'text' : 'password'}
                 {...register('password')}
               />

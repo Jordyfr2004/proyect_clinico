@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/patient-ui";
 import { useAuth } from "@/features/auth/auth-context";
 import { ApiError } from "@/api/errors";
+import { validateLogin } from "@/features/auth/validation";
+import { FIELD_LIMITS, sanitize } from "@/validation/fieldRules";
 
 export default function Login() {
   const { signIn } = useAuth();
@@ -20,8 +22,8 @@ export default function Login() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const submit = async () => {
-    if (!username.trim() || !password)
-      return setError("Ingresa tu cédula y contraseña.");
+    const validationError = validateLogin(username, password);
+    if (validationError) return setError(validationError);
     setBusy(true);
     setError("");
     try {
@@ -50,7 +52,8 @@ export default function Login() {
           label="Cédula"
           icon="account-outline"
           value={username}
-          onChangeText={setUsername}
+          onChangeText={(value) => setUsername(sanitize.digitos(FIELD_LIMITS.cedula)(value))}
+          maxLength={FIELD_LIMITS.cedula}
           keyboardType="number-pad"
           autoComplete="username"
           returnKeyType="next"

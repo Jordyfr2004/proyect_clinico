@@ -13,6 +13,7 @@ import { DateField } from "@/components/ui/date-field";
 import { useAuth } from "@/features/auth/auth-context";
 import type { RegisterPatientInput } from "@/features/auth/types";
 import { validateRegistration } from "@/features/auth/validation";
+import { FIELD_LIMITS, sanitize } from "@/validation/fieldRules";
 const empty: RegisterPatientInput = {
   nombres: "",
   cedula: "",
@@ -62,7 +63,8 @@ export default function Register() {
           label="Nombres completos"
           icon="account-outline"
           value={form.nombres}
-          onChangeText={field("nombres")}
+          onChangeText={(value) => field("nombres")(sanitize.nombre(value))}
+          maxLength={FIELD_LIMITS.nombre}
           autoComplete="name"
         />
         <Field
@@ -70,7 +72,8 @@ export default function Register() {
           icon="card-account-details-outline"
           keyboardType="number-pad"
           value={form.cedula}
-          onChangeText={field("cedula")}
+          onChangeText={(value) => field("cedula")(sanitize.digitos(FIELD_LIMITS.cedula)(value))}
+          maxLength={FIELD_LIMITS.cedula}
         />
         <DateField
           label="Fecha de nacimiento"
@@ -87,20 +90,23 @@ export default function Register() {
           autoComplete="email"
           value={form.email}
           onChangeText={field("email")}
+          maxLength={FIELD_LIMITS.email}
         />
         <Field
           label="Teléfono"
           icon="phone-outline"
-          keyboardType="phone-pad"
+          keyboardType="number-pad"
           autoComplete="tel"
           value={form.telefono}
-          onChangeText={field("telefono")}
+          onChangeText={(value) => field("telefono")(sanitize.digitos(FIELD_LIMITS.telefono)(value))}
+          maxLength={FIELD_LIMITS.telefono}
         />
         <Field
           label="Dirección"
           icon="map-marker-outline"
           value={form.direccion}
           onChangeText={field("direccion")}
+          maxLength={FIELD_LIMITS.direccion}
         />
       </Section>
       <Section title="Seguridad" icon="shield-lock-outline">

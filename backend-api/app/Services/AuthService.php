@@ -4,9 +4,13 @@ namespace App\Services;
 
 use App\Models\Paciente;
 use App\Models\User;
+use App\Support\ReglasDatos;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class AuthService
@@ -15,23 +19,47 @@ class AuthService
         string $username,
         string $password
     ): array {
-        return DB::transaction(function () use ($username, $password) {
-            $user = User::where(
-                'username',
-                $username
-            )->first();
+        // Bloqueo por intentos fallidos (usuario + IP). Va fuera de la transacción:
+        // con CACHE_STORE=database un rollback borraría el intento contado.
+        $clave = $this->claveIntentos($username);
 
-            if (
-                !$user ||
-                !Hash::check($password, $user->password)
-            ) {
-                throw ValidationException::withMessages([
-                    'username' => [
-                        'El usuario o la contraseña son incorrectos.',
-                    ],
-                ]);
+        if (RateLimiter::tooManyAttempts($clave, ReglasDatos::LOGIN_INTENTOS)) {
+            $this->rechazarPorBloqueo($clave);
+        }
+
+        $user = User::where(
+            'username',
+            $username
+        )->first();
+
+        if (
+            !$user ||
+            !Hash::check($password, $user->password)
+        ) {
+            RateLimiter::hit($clave, ReglasDatos::LOGIN_BLOQUEO_MINUTOS * 60);
+
+            $restantes = RateLimiter::remaining($clave, ReglasDatos::LOGIN_INTENTOS);
+
+            if ($restantes <= 0) {
+                $this->rechazarPorBloqueo($clave);
             }
 
+            $mensaje = 'El usuario o la contraseña son incorrectos.';
+
+            if ($restantes <= 2) {
+                $mensaje .= $restantes === 1
+                    ? ' Te queda 1 intento antes del bloqueo temporal.'
+                    : " Te quedan {$restantes} intentos antes del bloqueo temporal.";
+            }
+
+            throw ValidationException::withMessages([
+                'username' => [$mensaje],
+            ]);
+        }
+
+        RateLimiter::clear($clave);
+
+        return DB::transaction(function () use ($user) {
             if (!$user->activo) {
                 throw ValidationException::withMessages([
                     'username' => [
@@ -86,6 +114,31 @@ class AuthService
                     : null,
             ];
         });
+    }
+
+    private function claveIntentos(string $username): string
+    {
+        return 'login-fallido:'
+            .hash('sha256', Str::lower(trim($username)))
+            .'|'.request()->ip();
+    }
+
+    /**
+     * 429 con Retry-After, igual que el límite por minuto de la ruta,
+     * para que la web y la app móvil muestren el mensaje del servidor.
+     */
+    private function rechazarPorBloqueo(string $clave): never
+    {
+        $segundos = max(1, RateLimiter::availableIn($clave));
+        $minutos = (int) ceil($segundos / 60);
+
+        throw new ThrottleRequestsException(
+            "Demasiados intentos fallidos. Por seguridad, espera {$minutos} "
+                .($minutos === 1 ? 'minuto' : 'minutos')
+                .' antes de volver a intentarlo.',
+            null,
+            ['Retry-After' => $segundos]
+        );
     }
 
     public function logout(User $user): void
