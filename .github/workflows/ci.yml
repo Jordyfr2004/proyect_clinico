@@ -1,0 +1,62 @@
+# Integración continua del backend Laravel (práctica 4.2 IS-803, Grupo 04).
+# Se ejecuta al enviar cambios (push) y al abrir o actualizar una solicitud de
+# incorporación (pull request) que toque el backend o este flujo.
+name: CI Laravel
+
+on:
+  push:
+    paths:
+      - 'backend-api/**'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'backend-api/**'
+      - '.github/workflows/ci.yml'
+
+# El flujo solo lee el código; no necesita más permisos.
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Instalar dependencias y ejecutar pruebas
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-api   # la API está en una subcarpeta del repositorio
+
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, pdo_sqlite, sqlite3, pdo_pgsql, ftp, zip
+          coverage: none
+
+      - name: Validar composer.json
+        run: composer validate --no-check-publish
+
+      - name: Caché de Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('backend-api/composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Validación sintáctica de PHP
+        run: find app bootstrap config database routes tests -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Preparar .env de pruebas
+        # .env.example no tiene secretos; phpunit.xml fuerza SQLite en memoria.
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Ejecutar pruebas
+        run: php artisan test --testsuite=CI
