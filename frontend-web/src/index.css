@@ -48,6 +48,29 @@
 .admin-sidebar-close { display: grid; flex: none; place-items: center; width: 44px; height: 44px; margin-left: auto; border-radius: var(--ds-radius-md); color: var(--sb-text); }
 .admin-sidebar-close:hover { color: #fff; background: var(--sb-hover); }
 
+/* ── Microinteracciones del menú lateral ─────────────────────────────────────
+   Solo transform/opacity se animan (compositor); medidas y layout intactos. */
+.admin-sidebar { --sb-glow: 17 210 213; }
+.admin-brand-mark { position: relative; isolation: isolate; box-shadow: inset 0 1px rgb(255 255 255 / 22%), 0 0 0 1px rgb(var(--sb-glow) / 22%), 0 6px 16px rgb(6 25 26 / 35%), 0 0 18px rgb(var(--sb-glow) / 20%); transition: box-shadow var(--ds-duration-slow) var(--ds-ease-out); }
+.admin-brand-mark::before { content: ""; position: absolute; inset: -7px; z-index: -1; border-radius: 18px; background: radial-gradient(circle, rgb(var(--sb-glow) / 55%) 0%, rgb(56 189 248 / 22%) 45%, transparent 72%); filter: blur(8px); opacity: .5; pointer-events: none; animation: admin-brand-glow 5s ease-in-out infinite; }
+.admin-brand-mark > svg { filter: drop-shadow(0 0 4px rgb(140 245 255 / 55%)); animation: admin-brand-float 5s ease-in-out infinite; will-change: transform; }
+.admin-sidebar-brand:hover .admin-brand-mark { box-shadow: inset 0 1px rgb(255 255 255 / 26%), 0 0 0 1px rgb(var(--sb-glow) / 34%), 0 6px 16px rgb(6 25 26 / 35%), 0 0 24px rgb(var(--sb-glow) / 32%); }
+
+.admin-nav-link { transition: background-color var(--ds-duration-base) var(--ds-ease-out), color var(--ds-duration-base) var(--ds-ease-out), box-shadow var(--ds-duration-base) var(--ds-ease-out), transform var(--ds-duration-base) var(--ds-ease-out); }
+.admin-nav-link .admin-nav-icon { transition: color var(--ds-duration-base) var(--ds-ease-out), transform var(--ds-duration-base) var(--ds-ease-out), filter var(--ds-duration-base) var(--ds-ease-out); }
+.admin-nav-link:is(:hover, :focus-visible):not([aria-current="page"]) { color: #fff; background: linear-gradient(90deg, rgb(var(--sb-glow) / 12%), rgb(var(--sb-glow) / 3%)); box-shadow: inset 0 0 0 1px rgb(var(--sb-glow) / 9%), 0 0 14px rgb(var(--sb-glow) / 8%); transform: translateX(2px); }
+.admin-nav-link:is(:hover, :focus-visible) .admin-nav-icon { color: #fff; filter: drop-shadow(0 0 6px rgb(var(--sb-glow) / 70%)); transform: scale(1.08); }
+.admin-sidebar-compact .admin-nav-link:is(:hover, :focus-visible) { transform: none; }
+
+.admin-nav-link[aria-current="page"] { background: linear-gradient(100deg, rgb(14 168 171 / 32%), rgb(14 168 171 / 12%)); box-shadow: inset 0 0 0 1px rgb(var(--sb-glow) / 30%), inset 0 1px rgb(255 255 255 / 7%), 0 4px 14px rgb(4 20 21 / 30%), 0 0 16px rgb(var(--sb-glow) / 12%); }
+.admin-nav-link[aria-current="page"] .admin-nav-icon { filter: drop-shadow(0 0 5px rgb(var(--sb-glow) / 65%)); }
+.admin-nav-link[aria-current="page"]:hover { background: linear-gradient(100deg, rgb(14 168 171 / 38%), rgb(14 168 171 / 16%)); }
+.admin-nav-link[aria-current="page"]::before { box-shadow: 0 0 10px rgb(var(--sb-glow) / 80%); }
+
+.admin-sidebar-toggle { transition: background-color var(--ds-duration-base) var(--ds-ease-out), color var(--ds-duration-base) var(--ds-ease-out), box-shadow var(--ds-duration-base) var(--ds-ease-out); }
+.admin-sidebar-toggle:hover { background: linear-gradient(90deg, rgb(var(--sb-glow) / 12%), rgb(var(--sb-glow) / 4%)); box-shadow: inset 0 0 0 1px rgb(var(--sb-glow) / 14%); }
+.admin-sidebar-toggle:hover .admin-nav-icon { color: #fff; filter: drop-shadow(0 0 6px rgb(var(--sb-glow) / 60%)); }
+
 /* ── Encabezado ──────────────────────────────────────────────────────────── */
 .admin-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: var(--ds-space-3); min-height: 64px; padding: var(--ds-space-2) var(--ds-space-4); background: rgb(255 255 255 / 86%); border-bottom: 1px solid var(--ds-border); backdrop-filter: saturate(160%) blur(14px); }
 @media (min-width: 640px) { .admin-header { padding-inline: var(--ds-space-6); } }
@@ -193,7 +216,12 @@
 @keyframes admin-accent { from { opacity: .4; transform: scaleY(.45); } to { opacity: 1; transform: scaleY(1); } }
 @keyframes admin-slide { from { transform: translateX(-22px); opacity: .86; } to { transform: translateX(0); opacity: 1; } }
 @keyframes admin-dialog-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes admin-brand-float { 0%, 100% { transform: translateY(1px); } 50% { transform: translateY(-2px); } }
+@keyframes admin-brand-glow { 0%, 100% { opacity: .42; transform: scale(.94); } 50% { opacity: .68; transform: scale(1.04); } }
 @media (prefers-reduced-motion: reduce) {
+  .admin-brand-mark::before, .admin-brand-mark > svg { animation: none !important; }
+  .admin-nav-link, .admin-nav-link .admin-nav-icon, .admin-sidebar-toggle { transition: none !important; }
+  .admin-nav-link:is(:hover, :focus-visible), .admin-nav-link:is(:hover, :focus-visible) .admin-nav-icon { transform: none !important; }
   .admin-reveal, .admin-state, .admin-drawer-backdrop, .admin-drawer-panel, .admin-dialog-backdrop, .admin-dialog-panel, .admin-profile-menu, .admin-nav-link[aria-current="page"]::before, .dashboard-agenda-list ul, .dashboard-agenda > .dashboard-panel-message, .dashboard-feed, .dashboard-skeleton-line { animation: none !important; }
   .admin-shell :is(button, a, input, textarea, select) { transition: none !important; }
   .dashboard-metric, .dashboard-quick-link { transition: none; }
