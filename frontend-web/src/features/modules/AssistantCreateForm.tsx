@@ -4,7 +4,8 @@ import { z } from 'zod'
 import type { CreateAssistantValues } from '../assistant/assistantService'
 import { useServerFieldErrors, type ServerFieldErrors } from '../../utils/serverValidation'
 import { assistantFormFields } from '../assistant/assistantFormFields'
-import { FIELD_LIMITS, filtered, nameRule, sanitize, usernameRule } from '../../validation/fieldRules'
+import { FIELD_LIMITS, filtered, formatName, nameRule, sanitize, usernameRule } from '../../validation/fieldRules'
+import { formatOnChange } from '../../utils/personFormat'
 
 const schema = z.object({
   name: nameRule('El nombre es obligatorio.'),
@@ -33,7 +34,7 @@ export function AssistantCreateForm({ onCreate, onCancel, error, fieldErrors }: 
         <div className="grid gap-x-5 gap-y-5 sm:grid-cols-2">
           <div>
             <label className="text-sm font-medium text-ink-950" htmlFor="assistant-name">Nombre</label>
-            <input aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'assistant-name-error' : undefined} autoComplete="name" className={inputClassName} data-dialog-initial id="assistant-name" maxLength={FIELD_LIMITS.nombre} type="text" {...filtered(register('name'), sanitize.nombre)}/>
+            <input aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'assistant-name-error' : undefined} autoComplete="name" className={inputClassName} data-dialog-initial id="assistant-name" maxLength={FIELD_LIMITS.nombre} type="text" {...formatOnChange(register('name'), formatName)}/>
             {errors.name ? <p className="mt-1 text-sm text-red-700" id="assistant-name-error">{errors.name.message}</p> : null}
           </div>
           <div>

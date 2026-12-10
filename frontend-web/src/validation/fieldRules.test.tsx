@@ -24,22 +24,25 @@ const validPatient: CreatePatientFormValues = { nombres: 'María José Pérez-Lo
 const firstError = (result: ReturnType<typeof createPatientSchema.safeParse>, field: string) => result.success ? undefined : result.error.issues.find((issue) => issue.path[0] === field)?.message
 
 describe('reglas de los campos (mismas que el backend)', () => {
-  it('accepts valid patient data, including an empty optional phone and a 7-digit landline', () => {
+  it('accepts valid patient data, including an empty optional phone, and stores the name as "Juan Mero"', () => {
     expect(createPatientSchema.safeParse(validPatient).success).toBe(true)
     expect(createPatientSchema.safeParse({ ...validPatient, telefono: '' }).success).toBe(true)
-    expect(createPatientSchema.safeParse({ ...validPatient, telefono: '2345678' }).success).toBe(true)
+    const result = createPatientSchema.safeParse({ ...validPatient, nombres: '  maría   josé  ' })
+    expect(result.success && result.data.nombres).toBe('María José')
   })
 
   it.each([
     ['nombres', 'Ana 123', FIELD_MESSAGES.nombre],
     ['nombres', 'Ana <b>', FIELD_MESSAGES.nombre],
-    ['nombres', 'Al', FIELD_MESSAGES.nombreMin],
-    ['nombres', 'a'.repeat(101), FIELD_MESSAGES.nombreMax],
+    ['nombres', 'Al', 'Los nombres deben tener al menos 3 caracteres.'],
+    ['nombres', 'a'.repeat(101), 'Los nombres deben tener como máximo 100 caracteres.'],
     ['cedula', '131234567', FIELD_MESSAGES.cedula],
     ['cedula', '13123456789', FIELD_MESSAGES.cedula],
     ['cedula', '13123A5678', FIELD_MESSAGES.cedula],
     ['telefono', '09912abc67', FIELD_MESSAGES.telefono],
     ['telefono', '12345', FIELD_MESSAGES.telefono],
+    // El backend publicado (DatosPersona) exige exactamente 10 dígitos: un fijo de 7 se rechaza.
+    ['telefono', '2345678', FIELD_MESSAGES.telefono],
     ['telefono', '09912345678', FIELD_MESSAGES.telefono],
     ['direccion', 'a'.repeat(256), FIELD_MESSAGES.direccionMax],
   ])('rejects %s = %j', (field, value, message) => {

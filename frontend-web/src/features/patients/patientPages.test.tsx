@@ -109,7 +109,7 @@ describe('patient views', () => {
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
     fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
-    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre recibido', cedula: '0912345678', telefono: null, direccion: null, fecha_nacimiento: null }))
+    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345678', telefono: null, direccion: null, fecha_nacimiento: null }))
     expect(await screen.findByText('Paciente registrado correctamente.')).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: /Nombre recibido/ })).toBeInTheDocument()
     expect(getPatients).toHaveBeenCalledTimes(2)
@@ -130,7 +130,7 @@ describe('patient views', () => {
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     await waitFor(() => expect(createPatient).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(getPatients).toHaveBeenCalledTimes(3))
-    expect(vi.mocked(getPatients).mock.calls.map(([params]) => params?.buscar ?? '')).toEqual(['', 'Sin coincidencias', ''])
+    expect(vi.mocked(getPatients).mock.calls.map(([params]) => params?.buscar ?? '')).toEqual(['', 'Sin Coincidencias', ''])
   })
 
   it('preserves supplied optional values in the exact POST payload', async () => {
@@ -145,7 +145,7 @@ describe('patient views', () => {
     fireEvent.change(within(form).getByLabelText(/Dirección/), { target: { value: 'Dirección recibida' } })
     fireEvent.change(within(form).getByLabelText(/Fecha de nacimiento/), { target: { value: '1990-01-01' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
-    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre recibido', cedula: '0912345678', telefono: '0991234567', direccion: 'Dirección recibida', fecha_nacimiento: '1990-01-01' }))
+    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345678', telefono: '0991234567', direccion: 'Dirección recibida', fecha_nacimiento: '1990-01-01' }))
   })
 
   it.each([
@@ -195,17 +195,18 @@ describe('patient views', () => {
   })
 
   it.each([
-    ['nombre sin distinguir mayúsculas', 'mArÍa', 'patient-name'],
-    ['cédula', '0912345678', 'patient-name'],
-    ['código', 'COD-002', 'patient-code'],
-  ])('searches the backend by %s and renders its page', async (_kind, query, expectedId) => {
+    // El buscador da formato de nombre a las palabras sin números ("mArÍa" → "María"); códigos y cédulas quedan igual.
+    ['nombre sin distinguir mayúsculas', 'mArÍa', 'patient-name', 'María'],
+    ['cédula', '0912345678', 'patient-name', '0912345678'],
+    ['código', 'COD-002', 'patient-code', 'COD-002'],
+  ])('searches the backend by %s and renders its page', async (_kind, query, expectedId, sent) => {
     const first = { ...patient, id: 'patient-name', codigo_paciente: 'COD-001', nombres: 'María López' }
     const second = { ...patient, id: 'patient-code', codigo_paciente: 'COD-002', nombres: 'Ana Ruiz', cedula: '0987654321' }
     vi.mocked(getPatients).mockResolvedValueOnce(pageOf([first, second])).mockResolvedValueOnce(pageOf([expectedId === 'patient-name' ? first : second]))
     render(<MemoryRouter><PatientsPage/></MemoryRouter>)
     expect(await screen.findByRole('link', { name: /María López/ })).toBeInTheDocument()
     fireEvent.change(screen.getByRole('searchbox', { name: 'Buscar pacientes' }), { target: { value: query } })
-    await waitFor(() => expect(getPatients).toHaveBeenCalledWith({ buscar: query, page: 1 }, expect.any(AbortSignal)))
+    await waitFor(() => expect(getPatients).toHaveBeenCalledWith({ buscar: sent, page: 1 }, expect.any(AbortSignal)))
     expect(await screen.findByRole('link', { name: /Cédula:/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Cédula:/ })).toHaveAttribute('href', `/pacientes/${expectedId}/historial`)
     expect(getPatients).toHaveBeenCalledTimes(2)
@@ -352,7 +353,7 @@ describe('patient views', () => {
     expect(within(form).queryByRole('textbox', { name: /Código/ })).not.toBeInTheDocument()
     fireEvent.change(within(form).getByLabelText('Nombres'), { target: { value: 'Nombre actualizado' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar cambios' }))
-    await waitFor(() => expect(updatePatient).toHaveBeenCalledWith('patient-id', { nombres: 'Nombre actualizado' }))
+    await waitFor(() => expect(updatePatient).toHaveBeenCalledWith('patient-id', { nombres: 'Nombre Actualizado' }))
     expect(await screen.findByRole('heading', { name: 'Nombre actualizado' })).toBeInTheDocument()
     expect(getPatient).toHaveBeenCalledTimes(2)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
@@ -379,7 +380,7 @@ describe('patient views', () => {
     const confirmation = await screen.findByRole('alertdialog', { name: '¿Descartar los cambios?' })
     fireEvent.click(within(confirmation).getByRole('button', { name: 'Seguir editando' }))
     await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
-    expect(screen.getByLabelText('Nombres')).toHaveValue('Cambio pendiente')
+    expect(screen.getByLabelText('Nombres')).toHaveValue('Cambio Pendiente')
     fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }))
     fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Descartar cambios' }))
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
