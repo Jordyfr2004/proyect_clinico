@@ -1,0 +1,4399 @@
+{
+ "antes": [
+  "2026-12-03T06:16:07.338Z",
+  "2026-12-03T06:34:51.591Z",
+  "2026-12-03T06:43:58.919Z"
+ ],
+ "despues": [
+  "2026-12-03T06:21:06.403Z",
+  "2026-12-03T06:39:50.127Z",
+  "2026-12-03T06:48:55.138Z"
+ ],
+ "navegador": [
+  "159.0.8154.59"
+ ],
+ "perfiles": {
+  "escritorio": {
+   "filas": [
+    {
+     "metrica": "Portada · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 144,
+     "antesRango": [
+      132,
+      1000
+     ],
+     "despues": 136,
+     "despuesRango": [
+      124,
+      536
+     ],
+     "cambioPct": -5.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 132,
+     "antesRango": [
+      108,
+      848
+     ],
+     "despues": 136,
+     "despuesRango": [
+      108,
+      536
+     ],
+     "cambioPct": 3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 107,
+     "antesRango": [
+      63,
+      304
+     ],
+     "despues": 125,
+     "despuesRango": [
+      96,
+      532
+     ],
+     "cambioPct": 16.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      94
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      26
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3834.2,
+     "antesRango": [
+      3834.2,
+      3834.2
+     ],
+     "despues": 367.6,
+     "despuesRango": [
+      367.6,
+      367.6
+     ],
+     "cambioPct": -90.4,
+     "veredicto": "mejora significativa"
+    },
+    {
+     "metrica": "Portada · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 189.9,
+     "antesRango": [
+      189.9,
+      189.9
+     ],
+     "despues": 189.6,
+     "despuesRango": [
+      189.6,
+      189.6
+     ],
+     "cambioPct": -0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 20.7,
+     "despuesRango": [
+      20.7,
+      20.7
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3621.8,
+     "antesRango": [
+      3621.8,
+      3621.8
+     ],
+     "despues": 155.7,
+     "despuesRango": [
+      155.7,
+      155.7
+     ],
+     "cambioPct": -95.7,
+     "veredicto": "mejora significativa"
+    },
+    {
+     "metrica": "Portada · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7,
+     "antesRango": [
+      7,
+      7
+     ],
+     "despues": 8,
+     "despuesRango": [
+      8,
+      8
+     ],
+     "cambioPct": 14.3,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Portada · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 64,
+     "antesRango": [
+      64,
+      96
+     ],
+     "despues": 64,
+     "despuesRango": [
+      48,
+      72
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 64,
+     "antesRango": [
+      48,
+      96
+     ],
+     "despues": 56,
+     "despuesRango": [
+      48,
+      68
+     ],
+     "cambioPct": -12.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 80,
+     "antesRango": [
+      30,
+      90
+     ],
+     "despues": 50,
+     "despuesRango": [
+      29,
+      85
+     ],
+     "cambioPct": -37.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1.2,
+     "despuesRango": [
+      1.2,
+      1.2
+     ],
+     "cambioPct": 20,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.3,
+     "antesRango": [
+      0.3,
+      0.3
+     ],
+     "despues": 0.5,
+     "despuesRango": [
+      0.5,
+      0.5
+     ],
+     "cambioPct": 66.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7,
+     "antesRango": [
+      7,
+      7
+     ],
+     "despues": 8,
+     "despuesRango": [
+      8,
+      8
+     ],
+     "cambioPct": 14.3,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Portada · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 128,
+     "antesRango": [
+      108,
+      620
+     ],
+     "despues": 124,
+     "despuesRango": [
+      108,
+      656
+     ],
+     "cambioPct": -3.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 112,
+     "antesRango": [
+      92,
+      596
+     ],
+     "despues": 104,
+     "despuesRango": [
+      92,
+      636
+     ],
+     "cambioPct": -7.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 128,
+     "antesRango": [
+      69,
+      186
+     ],
+     "despues": 94,
+     "despuesRango": [
+      69,
+      137
+     ],
+     "cambioPct": -26.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 395,
+     "antesRango": [
+      395,
+      395
+     ],
+     "despues": 394.5,
+     "despuesRango": [
+      394.5,
+      394.5
+     ],
+     "cambioPct": -0.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 189.9,
+     "antesRango": [
+      189.9,
+      189.9
+     ],
+     "despues": 189.6,
+     "despuesRango": [
+      189.6,
+      189.6
+     ],
+     "cambioPct": -0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 20.7,
+     "despuesRango": [
+      20.7,
+      20.7
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 182.6,
+     "antesRango": [
+      182.6,
+      182.6
+     ],
+     "despues": 182.6,
+     "despuesRango": [
+      182.6,
+      182.6
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 6,
+     "antesRango": [
+      6,
+      6
+     ],
+     "despues": 7,
+     "despuesRango": [
+      7,
+      7
+     ],
+     "cambioPct": 16.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Acceso · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 64,
+     "antesRango": [
+      56,
+      80
+     ],
+     "despues": 72,
+     "despuesRango": [
+      64,
+      84
+     ],
+     "cambioPct": 12.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 56,
+     "antesRango": [
+      48,
+      64
+     ],
+     "despues": 52,
+     "despuesRango": [
+      48,
+      68
+     ],
+     "cambioPct": -7.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 33,
+     "antesRango": [
+      26,
+      76
+     ],
+     "despues": 35,
+     "despuesRango": [
+      29,
+      86
+     ],
+     "cambioPct": 6.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.9,
+     "antesRango": [
+      0.9,
+      0.9
+     ],
+     "despues": 1.1,
+     "despuesRango": [
+      1.1,
+      1.1
+     ],
+     "cambioPct": 22.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.3,
+     "antesRango": [
+      0.3,
+      0.3
+     ],
+     "despues": 0.5,
+     "despuesRango": [
+      0.5,
+      0.5
+     ],
+     "cambioPct": 66.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.1,
+     "antesRango": [
+      0.1,
+      0.1
+     ],
+     "despues": 0.1,
+     "despuesRango": [
+      0.1,
+      0.1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 6,
+     "antesRango": [
+      6,
+      6
+     ],
+     "despues": 7,
+     "despuesRango": [
+      7,
+      7
+     ],
+     "cambioPct": 16.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Acceso · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 996,
+     "antesRango": [
+      836,
+      1140
+     ],
+     "despues": 972,
+     "despuesRango": [
+      828,
+      1080
+     ],
+     "cambioPct": -2.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 80,
+     "antesRango": [
+      72,
+      88
+     ],
+     "despues": 76,
+     "despuesRango": [
+      68,
+      88
+     ],
+     "cambioPct": -5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1161,
+     "antesRango": [
+      998,
+      1295
+     ],
+     "despues": 1132,
+     "despuesRango": [
+      939,
+      1254
+     ],
+     "cambioPct": -2.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 228.8,
+     "antesRango": [
+      228.8,
+      228.8
+     ],
+     "despues": 237.7,
+     "despuesRango": [
+      237.7,
+      237.7
+     ],
+     "cambioPct": 3.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 201.7,
+     "antesRango": [
+      201.7,
+      201.7
+     ],
+     "despues": 209.4,
+     "despuesRango": [
+      209.4,
+      209.4
+     ],
+     "cambioPct": 3.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 22,
+     "despuesRango": [
+      22,
+      22
+     ],
+     "cambioPct": 4.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 25,
+     "antesRango": [
+      25,
+      25
+     ],
+     "despues": 33,
+     "despuesRango": [
+      33,
+      33
+     ],
+     "cambioPct": 32,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 648,
+     "antesRango": [
+      616,
+      896
+     ],
+     "despues": 640,
+     "despuesRango": [
+      612,
+      772
+     ],
+     "cambioPct": -1.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 48,
+     "antesRango": [
+      36,
+      48
+     ],
+     "despues": 48,
+     "despuesRango": [
+      36,
+      52
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 865,
+     "antesRango": [
+      699,
+      961
+     ],
+     "despues": 703,
+     "despuesRango": [
+      637,
+      844
+     ],
+     "cambioPct": -18.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7.1,
+     "antesRango": [
+      7.1,
+      7.1
+     ],
+     "despues": 8.5,
+     "despuesRango": [
+      8.5,
+      8.5
+     ],
+     "cambioPct": 19.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2.1,
+     "antesRango": [
+      2.1,
+      2.1
+     ],
+     "despues": 3.3,
+     "despuesRango": [
+      3.3,
+      3.3
+     ],
+     "cambioPct": 57.1,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.3,
+     "despuesRango": [
+      0.3,
+      0.3
+     ],
+     "cambioPct": 50,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 20,
+     "antesRango": [
+      20,
+      20
+     ],
+     "despues": 28,
+     "despuesRango": [
+      28,
+      28
+     ],
+     "cambioPct": 40,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1504,
+     "antesRango": [
+      1360,
+      1596
+     ],
+     "despues": 1460,
+     "despuesRango": [
+      1380,
+      1592
+     ],
+     "cambioPct": -2.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 76,
+     "antesRango": [
+      68,
+      92
+     ],
+     "despues": 76,
+     "despuesRango": [
+      68,
+      88
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1499,
+     "antesRango": [
+      1396,
+      1630
+     ],
+     "despues": 1478,
+     "despuesRango": [
+      1380,
+      1627
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 244.6,
+     "antesRango": [
+      244.6,
+      244.6
+     ],
+     "despues": 252.9,
+     "despuesRango": [
+      252.9,
+      252.9
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 212.4,
+     "antesRango": [
+      212.4,
+      212.4
+     ],
+     "despues": 219.6,
+     "despuesRango": [
+      219.6,
+      219.6
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 28.7,
+     "antesRango": [
+      28.7,
+      28.7
+     ],
+     "despues": 29.8,
+     "despuesRango": [
+      29.8,
+      29.8
+     ],
+     "cambioPct": 3.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      32
+     ],
+     "despues": 39,
+     "despuesRango": [
+      39,
+      39
+     ],
+     "cambioPct": 21.9,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3,
+     "antesRango": [
+      3,
+      3
+     ],
+     "despues": 3,
+     "despuesRango": [
+      3,
+      3
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1088,
+     "antesRango": [
+      1068,
+      1200
+     ],
+     "despues": 1104,
+     "despuesRango": [
+      1048,
+      1300
+     ],
+     "cambioPct": 1.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 48,
+     "antesRango": [
+      36,
+      52
+     ],
+     "despues": 48,
+     "despuesRango": [
+      44,
+      56
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1142,
+     "antesRango": [
+      1105,
+      1249
+     ],
+     "despues": 1126,
+     "despuesRango": [
+      1082,
+      1367
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 6.4,
+     "antesRango": [
+      6.4,
+      6.4
+     ],
+     "despues": 7.6,
+     "despuesRango": [
+      7.6,
+      7.6
+     ],
+     "cambioPct": 18.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3.7,
+     "antesRango": [
+      3.7,
+      3.7
+     ],
+     "despues": 4.7,
+     "despuesRango": [
+      4.7,
+      4.7
+     ],
+     "cambioPct": 27,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.5,
+     "antesRango": [
+      0.5,
+      0.5
+     ],
+     "despues": 0.7,
+     "despuesRango": [
+      0.7,
+      0.7
+     ],
+     "cambioPct": 40,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 29,
+     "antesRango": [
+      29,
+      29
+     ],
+     "despues": 36,
+     "despuesRango": [
+      36,
+      36
+     ],
+     "cambioPct": 24.1,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3,
+     "antesRango": [
+      3,
+      3
+     ],
+     "despues": 3,
+     "despuesRango": [
+      3,
+      3
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · agenda · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 239,
+     "antesRango": [
+      201,
+      267
+     ],
+     "despues": 235,
+     "despuesRango": [
+      183,
+      287
+     ],
+     "cambioPct": -1.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · agenda · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · pacientes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 336,
+     "antesRango": [
+      297,
+      359
+     ],
+     "despues": 350,
+     "despuesRango": [
+      305,
+      427
+     ],
+     "cambioPct": 4.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · pacientes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · expediente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 885,
+     "antesRango": [
+      797,
+      1005
+     ],
+     "despues": 869,
+     "despuesRango": [
+      811,
+      1001
+     ],
+     "cambioPct": -1.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · expediente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · resumen · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 640,
+     "antesRango": [
+      484,
+      699
+     ],
+     "despues": 650,
+     "despuesRango": [
+      491,
+      798
+     ],
+     "cambioPct": 1.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · resumen · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · caja · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 345,
+     "antesRango": [
+      299,
+      401
+     ],
+     "despues": 313,
+     "despuesRango": [
+      253,
+      354
+     ],
+     "cambioPct": -9.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · caja · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · reportes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 505,
+     "antesRango": [
+      387,
+      749
+     ],
+     "despues": 456,
+     "despuesRango": [
+      333,
+      588
+     ],
+     "cambioPct": -9.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · reportes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 4,
+     "antesRango": [
+      4,
+      4
+     ],
+     "despues": 4,
+     "despuesRango": [
+      4,
+      4
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · dashboard · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 34,
+     "antesRango": [
+      15,
+      55
+     ],
+     "despues": 13,
+     "despuesRango": [
+      7,
+      63
+     ],
+     "cambioPct": -61.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · dashboard · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · agenda · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 22,
+     "antesRango": [
+      14,
+      74
+     ],
+     "despues": 18,
+     "despuesRango": [
+      10,
+      65
+     ],
+     "cambioPct": -18.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · agenda · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · pacientes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 59,
+     "antesRango": [
+      14,
+      114
+     ],
+     "despues": 64,
+     "despuesRango": [
+      11,
+      102
+     ],
+     "cambioPct": 8.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · pacientes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · expediente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 349,
+     "antesRango": [
+      282,
+      466
+     ],
+     "despues": 352,
+     "despuesRango": [
+      317,
+      451
+     ],
+     "cambioPct": 0.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · expediente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · resumen · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 51,
+     "antesRango": [
+      11,
+      62
+     ],
+     "despues": 16,
+     "despuesRango": [
+      8,
+      62
+     ],
+     "cambioPct": -68.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · resumen · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · caja · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 14,
+     "antesRango": [
+      4,
+      53
+     ],
+     "despues": 14,
+     "despuesRango": [
+      9,
+      64
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · caja · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · reportes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 36,
+     "antesRango": [
+      11,
+      64
+     ],
+     "despues": 53,
+     "despuesRango": [
+      15,
+      66
+     ],
+     "cambioPct": 47.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · reportes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · dashboard · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 47,
+     "antesRango": [
+      12,
+      64
+     ],
+     "despues": 51,
+     "despuesRango": [
+      13,
+      68
+     ],
+     "cambioPct": 8.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · dashboard · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Semana",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      48
+     ],
+     "despues": 32,
+     "despuesRango": [
+      32,
+      64
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Día",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      48
+     ],
+     "despues": 32,
+     "despuesRango": [
+      32,
+      32
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Mes",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      32
+     ],
+     "despues": 32,
+     "despuesRango": [
+      32,
+      32
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · paleta-apertura-ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 13,
+     "antesRango": [
+      11,
+      16
+     ],
+     "despues": 13,
+     "despuesRango": [
+      11,
+      15
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · paleta-evento-max",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      24,
+      64
+     ],
+     "despues": 64,
+     "despuesRango": [
+      24,
+      112
+     ],
+     "cambioPct": 100,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso → Dashboard · ms",
+     "n": [
+      3,
+      3
+     ],
+     "antes": 1174,
+     "antesRango": [
+      1164,
+      1352
+     ],
+     "despues": 1149,
+     "despuesRango": [
+      1146,
+      1229
+     ],
+     "cambioPct": -2.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso → Dashboard · llamadas API",
+     "n": [
+      3,
+      3
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    }
+   ],
+   "apiDuplicadasAntes": [],
+   "apiDuplicadasDespues": []
+  },
+  "movil": {
+   "filas": [
+    {
+     "metrica": "Portada · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 18812,
+     "antesRango": [
+      18740,
+      18876
+     ],
+     "despues": 2264,
+     "despuesRango": [
+      2228,
+      2284
+     ],
+     "cambioPct": -88,
+     "veredicto": "mejora significativa"
+    },
+    {
+     "metrica": "Portada · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1760,
+     "antesRango": [
+      1748,
+      1896
+     ],
+     "despues": 1764,
+     "despuesRango": [
+      1728,
+      1784
+     ],
+     "cambioPct": 0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1759,
+     "antesRango": [
+      1623,
+      1948
+     ],
+     "despues": 1648,
+     "despuesRango": [
+      1595,
+      1781
+     ],
+     "cambioPct": -6.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 80,
+     "antesRango": [
+      71,
+      149
+     ],
+     "despues": 72,
+     "despuesRango": [
+      64,
+      82
+     ],
+     "cambioPct": -10,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1966,
+     "antesRango": [
+      1966,
+      1966
+     ],
+     "despues": 367.6,
+     "despuesRango": [
+      367.6,
+      367.6
+     ],
+     "cambioPct": -81.3,
+     "veredicto": "mejora significativa"
+    },
+    {
+     "metrica": "Portada · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 189.9,
+     "antesRango": [
+      189.9,
+      189.9
+     ],
+     "despues": 189.6,
+     "despuesRango": [
+      189.6,
+      189.6
+     ],
+     "cambioPct": -0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 20.7,
+     "despuesRango": [
+      20.7,
+      20.7
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1753.5,
+     "antesRango": [
+      1753.5,
+      1753.5
+     ],
+     "despues": 155.7,
+     "despuesRango": [
+      155.7,
+      155.7
+     ],
+     "cambioPct": -91.1,
+     "veredicto": "mejora significativa"
+    },
+    {
+     "metrica": "Portada · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7,
+     "antesRango": [
+      7,
+      7
+     ],
+     "despues": 8,
+     "despuesRango": [
+      8,
+      8
+     ],
+     "cambioPct": 14.3,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Portada · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 652,
+     "antesRango": [
+      636,
+      680
+     ],
+     "despues": 648,
+     "despuesRango": [
+      628,
+      680
+     ],
+     "cambioPct": -0.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 512,
+     "antesRango": [
+      492,
+      532
+     ],
+     "despues": 512,
+     "despuesRango": [
+      480,
+      516
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 532,
+     "antesRango": [
+      477,
+      570
+     ],
+     "despues": 501,
+     "despuesRango": [
+      462,
+      546
+     ],
+     "cambioPct": -5.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1.2,
+     "despuesRango": [
+      1.2,
+      1.2
+     ],
+     "cambioPct": 20,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.3,
+     "antesRango": [
+      0.3,
+      0.3
+     ],
+     "despues": 0.5,
+     "despuesRango": [
+      0.5,
+      0.5
+     ],
+     "cambioPct": 66.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Portada · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7,
+     "antesRango": [
+      7,
+      7
+     ],
+     "despues": 8,
+     "despuesRango": [
+      8,
+      8
+     ],
+     "cambioPct": 14.3,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Portada · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1676,
+     "antesRango": [
+      1660,
+      1752
+     ],
+     "despues": 1692,
+     "despuesRango": [
+      1660,
+      1708
+     ],
+     "cambioPct": 1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1676,
+     "antesRango": [
+      1660,
+      1752
+     ],
+     "despues": 1692,
+     "despuesRango": [
+      1660,
+      1708
+     ],
+     "cambioPct": 1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1724,
+     "antesRango": [
+      1593,
+      1805
+     ],
+     "despues": 1710,
+     "despuesRango": [
+      1644,
+      1752
+     ],
+     "cambioPct": -0.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 74,
+     "antesRango": [
+      67,
+      142
+     ],
+     "despues": 87,
+     "despuesRango": [
+      73,
+      99
+     ],
+     "cambioPct": 17.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 212.5,
+     "antesRango": [
+      212.5,
+      212.5
+     ],
+     "despues": 211.9,
+     "despuesRango": [
+      211.9,
+      211.9
+     ],
+     "cambioPct": -0.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 189.9,
+     "antesRango": [
+      189.9,
+      189.9
+     ],
+     "despues": 189.6,
+     "despuesRango": [
+      189.6,
+      189.6
+     ],
+     "cambioPct": -0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 20.7,
+     "despuesRango": [
+      20.7,
+      20.7
+     ],
+     "cambioPct": -1.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 6,
+     "despuesRango": [
+      6,
+      6
+     ],
+     "cambioPct": 20,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Acceso · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 464,
+     "antesRango": [
+      440,
+      496
+     ],
+     "despues": 480,
+     "despuesRango": [
+      456,
+      500
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 464,
+     "antesRango": [
+      440,
+      496
+     ],
+     "despues": 480,
+     "despuesRango": [
+      456,
+      500
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 475,
+     "antesRango": [
+      452,
+      509
+     ],
+     "despues": 493,
+     "despuesRango": [
+      462,
+      527
+     ],
+     "cambioPct": 3.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.8,
+     "antesRango": [
+      0.8,
+      0.8
+     ],
+     "despues": 0.9,
+     "despuesRango": [
+      0.9,
+      0.9
+     ],
+     "cambioPct": 12.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.3,
+     "antesRango": [
+      0.3,
+      0.3
+     ],
+     "despues": 0.5,
+     "despuesRango": [
+      0.5,
+      0.5
+     ],
+     "cambioPct": 66.7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.2,
+     "despuesRango": [
+      0.2,
+      0.2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 6,
+     "despuesRango": [
+      6,
+      6
+     ],
+     "cambioPct": 20,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Acceso · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2680,
+     "antesRango": [
+      2612,
+      3076
+     ],
+     "despues": 2872,
+     "despuesRango": [
+      2796,
+      3008
+     ],
+     "cambioPct": 7.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1624,
+     "antesRango": [
+      1560,
+      1688
+     ],
+     "despues": 1620,
+     "despuesRango": [
+      1580,
+      1660
+     ],
+     "cambioPct": -0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2755,
+     "antesRango": [
+      2681,
+      3117
+     ],
+     "despues": 2949,
+     "despuesRango": [
+      2916,
+      3144
+     ],
+     "cambioPct": 7,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 80,
+     "antesRango": [
+      66,
+      117
+     ],
+     "despues": 72,
+     "despuesRango": [
+      67,
+      116
+     ],
+     "cambioPct": -10,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 228.8,
+     "antesRango": [
+      228.8,
+      228.8
+     ],
+     "despues": 237.7,
+     "despuesRango": [
+      237.7,
+      237.7
+     ],
+     "cambioPct": 3.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 201.7,
+     "antesRango": [
+      201.7,
+      201.7
+     ],
+     "despues": 209.4,
+     "despuesRango": [
+      209.4,
+      209.4
+     ],
+     "cambioPct": 3.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 21,
+     "antesRango": [
+      21,
+      21
+     ],
+     "despues": 22,
+     "despuesRango": [
+      22,
+      22
+     ],
+     "cambioPct": 4.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 25,
+     "antesRango": [
+      25,
+      25
+     ],
+     "despues": 33,
+     "despuesRango": [
+      33,
+      33
+     ],
+     "cambioPct": 32,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1320,
+     "antesRango": [
+      1288,
+      1480
+     ],
+     "despues": 1496,
+     "despuesRango": [
+      1464,
+      1500
+     ],
+     "cambioPct": 13.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 480,
+     "antesRango": [
+      452,
+      484
+     ],
+     "despues": 484,
+     "despuesRango": [
+      464,
+      500
+     ],
+     "cambioPct": 0.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1303,
+     "antesRango": [
+      1273,
+      1456
+     ],
+     "despues": 1532,
+     "despuesRango": [
+      1467,
+      1586
+     ],
+     "cambioPct": 17.6,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      18
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 7.1,
+     "antesRango": [
+      7.1,
+      7.1
+     ],
+     "despues": 8.5,
+     "despuesRango": [
+      8.5,
+      8.5
+     ],
+     "cambioPct": 19.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2.1,
+     "antesRango": [
+      2.1,
+      2.1
+     ],
+     "despues": 3.3,
+     "despuesRango": [
+      3.3,
+      3.3
+     ],
+     "cambioPct": 57.1,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.2,
+     "antesRango": [
+      0.2,
+      0.2
+     ],
+     "despues": 0.3,
+     "despuesRango": [
+      0.3,
+      0.3
+     ],
+     "cambioPct": 50,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 20,
+     "antesRango": [
+      20,
+      20
+     ],
+     "despues": 28,
+     "despuesRango": [
+      28,
+      28
+     ],
+     "cambioPct": 40,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Dashboard (recarga) · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3428,
+     "antesRango": [
+      3412,
+      3580
+     ],
+     "despues": 3484,
+     "despuesRango": [
+      3420,
+      3516
+     ],
+     "cambioPct": 1.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1608,
+     "antesRango": [
+      1580,
+      1712
+     ],
+     "despues": 1616,
+     "despuesRango": [
+      1588,
+      1624
+     ],
+     "cambioPct": 0.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3449,
+     "antesRango": [
+      3401,
+      3585
+     ],
+     "despues": 3468,
+     "despuesRango": [
+      3406,
+      3527
+     ],
+     "cambioPct": 0.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 74,
+     "antesRango": [
+      69,
+      174
+     ],
+     "despues": 71,
+     "despuesRango": [
+      66,
+      86
+     ],
+     "cambioPct": -4.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 244.6,
+     "antesRango": [
+      244.6,
+      244.6
+     ],
+     "despues": 252.9,
+     "despuesRango": [
+      252.9,
+      252.9
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 212.4,
+     "antesRango": [
+      212.4,
+      212.4
+     ],
+     "despues": 219.6,
+     "despuesRango": [
+      219.6,
+      219.6
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 28.7,
+     "antesRango": [
+      28.7,
+      28.7
+     ],
+     "despues": 29.8,
+     "despuesRango": [
+      29.8,
+      29.8
+     ],
+     "cambioPct": 3.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      32
+     ],
+     "despues": 39,
+     "despuesRango": [
+      39,
+      39
+     ],
+     "cambioPct": 21.9,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · fria · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3,
+     "antesRango": [
+      3,
+      3
+     ],
+     "despues": 3,
+     "despuesRango": [
+      3,
+      3
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · LCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1948,
+     "antesRango": [
+      1880,
+      2064
+     ],
+     "despues": 1948,
+     "despuesRango": [
+      1916,
+      2004
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · FCP ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 464,
+     "antesRango": [
+      460,
+      496
+     ],
+     "despues": 480,
+     "despuesRango": [
+      452,
+      496
+     ],
+     "cambioPct": 3.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1950,
+     "antesRango": [
+      1915,
+      2069
+     ],
+     "despues": 1967,
+     "despuesRango": [
+      1919,
+      2050
+     ],
+     "cambioPct": 0.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · TBT ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · transferencia kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 6.4,
+     "antesRango": [
+      6.4,
+      6.4
+     ],
+     "despues": 7.6,
+     "despuesRango": [
+      7.6,
+      7.6
+     ],
+     "cambioPct": 18.7,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · JS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3.7,
+     "antesRango": [
+      3.7,
+      3.7
+     ],
+     "despues": 4.7,
+     "despuesRango": [
+      4.7,
+      4.7
+     ],
+     "cambioPct": 27,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · CSS kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0.5,
+     "antesRango": [
+      0.5,
+      0.5
+     ],
+     "despues": 0.7,
+     "despuesRango": [
+      0.7,
+      0.7
+     ],
+     "cambioPct": 40,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · imágenes kB",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · peticiones",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 29,
+     "antesRango": [
+      29,
+      29
+     ],
+     "despues": 36,
+     "despuesRango": [
+      36,
+      36
+     ],
+     "cambioPct": 24.1,
+     "veredicto": "empeora (significativo)"
+    },
+    {
+     "metrica": "Expediente (recarga) · caliente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 3,
+     "antesRango": [
+      3,
+      3
+     ],
+     "despues": 3,
+     "despuesRango": [
+      3,
+      3
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · agenda · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 917,
+     "antesRango": [
+      853,
+      954
+     ],
+     "despues": 834,
+     "despuesRango": [
+      802,
+      935
+     ],
+     "cambioPct": -9.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · agenda · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · pacientes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 999,
+     "antesRango": [
+      926,
+      1033
+     ],
+     "despues": 1007,
+     "despuesRango": [
+      914,
+      1054
+     ],
+     "cambioPct": 0.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · pacientes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · expediente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1197,
+     "antesRango": [
+      1160,
+      1236
+     ],
+     "despues": 1197,
+     "despuesRango": [
+      1145,
+      1385
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · expediente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · resumen · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1114,
+     "antesRango": [
+      1074,
+      1211
+     ],
+     "despues": 1239,
+     "despuesRango": [
+      1120,
+      1366
+     ],
+     "cambioPct": 11.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · resumen · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · caja · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 769,
+     "antesRango": [
+      714,
+      816
+     ],
+     "despues": 737,
+     "despuesRango": [
+      725,
+      814
+     ],
+     "cambioPct": -4.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · caja · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · reportes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 748,
+     "antesRango": [
+      663,
+      898
+     ],
+     "despues": 781,
+     "despuesRango": [
+      646,
+      883
+     ],
+     "cambioPct": 4.4,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · reportes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 4,
+     "antesRango": [
+      4,
+      4
+     ],
+     "despues": 4,
+     "despuesRango": [
+      4,
+      4
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · dashboard · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 81,
+     "antesRango": [
+      65,
+      127
+     ],
+     "despues": 83,
+     "despuesRango": [
+      66,
+      131
+     ],
+     "cambioPct": 2.5,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación primera vez · dashboard · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · agenda · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 109,
+     "antesRango": [
+      67,
+      130
+     ],
+     "despues": 119,
+     "despuesRango": [
+      68,
+      135
+     ],
+     "cambioPct": 9.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · agenda · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · pacientes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 77,
+     "antesRango": [
+      64,
+      116
+     ],
+     "despues": 113,
+     "despuesRango": [
+      65,
+      133
+     ],
+     "cambioPct": 46.8,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · pacientes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · expediente · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 430,
+     "antesRango": [
+      396,
+      531
+     ],
+     "despues": 431,
+     "despuesRango": [
+      417,
+      476
+     ],
+     "cambioPct": 0.2,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · expediente · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 2,
+     "antesRango": [
+      2,
+      2
+     ],
+     "despues": 2,
+     "despuesRango": [
+      2,
+      2
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · resumen · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 76,
+     "antesRango": [
+      63,
+      127
+     ],
+     "despues": 97,
+     "despuesRango": [
+      71,
+      133
+     ],
+     "cambioPct": 27.6,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · resumen · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 1,
+     "antesRango": [
+      1,
+      1
+     ],
+     "despues": 1,
+     "despuesRango": [
+      1,
+      1
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · caja · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 72,
+     "antesRango": [
+      65,
+      134
+     ],
+     "despues": 83,
+     "despuesRango": [
+      64,
+      144
+     ],
+     "cambioPct": 15.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · caja · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · reportes · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 113,
+     "antesRango": [
+      79,
+      133
+     ],
+     "despues": 81,
+     "despuesRango": [
+      66,
+      132
+     ],
+     "cambioPct": -28.3,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · reportes · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · dashboard · listo ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 98,
+     "antesRango": [
+      65,
+      131
+     ],
+     "despues": 104,
+     "despuesRango": [
+      66,
+      130
+     ],
+     "cambioPct": 6.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Navegación segunda vez · dashboard · llamadas API",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 0,
+     "antesRango": [
+      0,
+      0
+     ],
+     "despues": 0,
+     "despuesRango": [
+      0,
+      0
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Semana",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 96,
+     "antesRango": [
+      80,
+      128
+     ],
+     "despues": 96,
+     "despuesRango": [
+      72,
+      144
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Día",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      32,
+      48
+     ],
+     "despues": 48,
+     "despuesRango": [
+      32,
+      48
+     ],
+     "cambioPct": 50,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · agenda-Mes",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 32,
+     "antesRango": [
+      24,
+      48
+     ],
+     "despues": 32,
+     "despuesRango": [
+      24,
+      40
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · paleta-apertura-ms",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 54,
+     "antesRango": [
+      47,
+      61
+     ],
+     "despues": 53,
+     "despuesRango": [
+      42,
+      63
+     ],
+     "cambioPct": -1.9,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Interacción · paleta-evento-max",
+     "n": [
+      9,
+      9
+     ],
+     "antes": 48,
+     "antesRango": [
+      48,
+      64
+     ],
+     "despues": 48,
+     "despuesRango": [
+      48,
+      56
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso → Dashboard · ms",
+     "n": [
+      3,
+      3
+     ],
+     "antes": 1520,
+     "antesRango": [
+      1345,
+      1645
+     ],
+     "despues": 1351,
+     "despuesRango": [
+      1288,
+      1474
+     ],
+     "cambioPct": -11.1,
+     "veredicto": "dentro del margen"
+    },
+    {
+     "metrica": "Acceso → Dashboard · llamadas API",
+     "n": [
+      3,
+      3
+     ],
+     "antes": 5,
+     "antesRango": [
+      5,
+      5
+     ],
+     "despues": 5,
+     "despuesRango": [
+      5,
+      5
+     ],
+     "cambioPct": 0,
+     "veredicto": "dentro del margen"
+    }
+   ],
+   "apiDuplicadasAntes": [],
+   "apiDuplicadasDespues": []
+  }
+ }
+}

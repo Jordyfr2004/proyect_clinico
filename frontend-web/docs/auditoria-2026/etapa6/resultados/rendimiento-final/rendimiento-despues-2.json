@@ -1,0 +1,7233 @@
+{
+ "etiqueta": "despues-2",
+ "fecha": "2026-12-03T06:21:06.403Z",
+ "base": "http://127.0.0.1:4181",
+ "navegador": "159.0.8154.59",
+ "repeticiones": 3,
+ "perfiles": {
+  "escritorio": [
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 108,
+      "msHastaImagenes": 420,
+      "fcp": 636,
+      "lcp": 656,
+      "cls": 0,
+      "ttfb": 3,
+      "dcl": 79,
+      "load": 80,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 4,
+      "nodos": 210,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 182.6,
+       "totalKB": 394.5,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/images/auth/dental-login-visual.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 34,
+      "msHastaImagenes": 345,
+      "fcp": 68,
+      "lcp": 84,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 16,
+      "load": 16,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.9,
+      "nodos": 412,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.1,
+       "totalKB": 1.1,
+       "desdeCache": 5,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/images/auth/dental-login-visual.webp"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 96,
+      "msHastaImagenes": 408,
+      "fcp": 196,
+      "lcp": 196,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 48,
+      "load": 49,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 3.9,
+      "nodos": 291,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/favicon.svg",
+        "/images/public-home/doctora-consulta.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 34,
+      "msHastaImagenes": 345,
+      "fcp": 56,
+      "lcp": 72,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 15,
+      "load": 15,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.8,
+      "nodos": 574,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 1189,
+      "msHastaImagenes": 1499,
+      "fcp": 88,
+      "lcp": 1008,
+      "cls": 0.0001,
+      "ttfb": 2,
+      "dcl": 58,
+      "load": 58,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 527,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 297,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 109,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 239,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 469,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 253,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 247,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 85,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 183,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 83,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 86,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 767,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 676,
+      "msHastaImagenes": 986,
+      "fcp": 40,
+      "lcp": 640,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 17,
+      "load": 17,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 9.5,
+      "nodos": 1046,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 129,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 139,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 139,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 146,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 137,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 275,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 1494,
+      "msHastaImagenes": 1803,
+      "fcp": 76,
+      "lcp": 1512,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 50,
+      "load": 51,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.6,
+      "nodos": 655,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 246,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 105,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 240,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 98,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 243,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 103,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 730,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1107,
+      "msHastaImagenes": 1416,
+      "fcp": 48,
+      "lcp": 1100,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 17,
+      "load": 17,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.6,
+      "nodos": 1302,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 132,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 136,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 135,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 403,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 183,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 16,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /agenda?estado=pendiente",
+           "ms": 158,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/dashboard",
+           "ms": 77,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 76,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 147,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 305,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 333,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 147,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 247,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 101,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 394,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 863,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 101,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 231,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 95,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 240,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 98,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 572,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/favicon.svg",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 491,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 98,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 227,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 124,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 83,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 195,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 196,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 203,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 75,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 73,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 75,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 528,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 310,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 73,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 75,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 234,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 310,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 333,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 4,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 223,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 208,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 206,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 80,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 80,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 80,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 270,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 280,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 13,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 95,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 12,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 15,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 334,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 137,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 132,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 269,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 12,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 132,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 132,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 51,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 47,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 52,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 48,
+      "agenda-Día": 32,
+      "agenda-Mes": 32,
+      "paleta-apertura-ms": 12,
+      "paleta-evento-max": 64
+     },
+     "heapMBTrasCiclos": [
+      5.9,
+      6.3,
+      7.8
+     ]
+    },
+    "login": {
+     "msHastaDashboard": 1229,
+     "tareasLargas": 0,
+     "tbt": 0,
+     "red": {
+      "peticiones": 29,
+      "api": 5,
+      "preflight": 5,
+      "apiDuplicadas": [],
+      "apiDetalle": [
+       {
+        "url": "POST /auth/login",
+        "ms": 386,
+        "status": 200
+       },
+       {
+        "url": "OPTIONS /auth/login",
+        "ms": 95,
+        "status": 204
+       },
+       {
+        "url": "GET /agenda?mes=12&anio=2026",
+        "ms": 225,
+        "status": 200
+       },
+       {
+        "url": "GET /agenda?estado=pendiente",
+        "ms": 373,
+        "status": 200
+       },
+       {
+        "url": "GET /reportes/dashboard",
+        "ms": 212,
+        "status": 200
+       },
+       {
+        "url": "GET /actividades?mes=12&anio=2026",
+        "ms": 319,
+        "status": 200
+       },
+       {
+        "url": "OPTIONS /agenda?mes=12&anio=2026",
+        "ms": 79,
+        "status": 204
+       },
+       {
+        "url": "OPTIONS /agenda?estado=pendiente",
+        "ms": 75,
+        "status": 204
+       },
+       {
+        "url": "OPTIONS /reportes/dashboard",
+        "ms": 74,
+        "status": 204
+       },
+       {
+        "url": "OPTIONS /actividades?mes=12&anio=2026",
+        "ms": 158,
+        "status": 204
+       }
+      ],
+      "msConApiEnCurso": 759,
+      "jsKB": 19.8,
+      "cssKB": 1.3,
+      "imgKB": 182.6,
+      "totalKB": 208.4,
+      "desdeCache": 0,
+      "estaticos": [
+       "/images/auth/dental-login-visual.webp",
+       "/assets/DashboardPage-VhNA0kzm.js",
+       "/assets/calendar-plus-DMORccbC.js",
+       "/assets/clipboard-plus-C9Utd_k8.js",
+       "/assets/user-plus-Dewwmh-6.js",
+       "/assets/displayFormat-C3ajGCwZ.js",
+       "/assets/activityService-BnVLnr6e.js",
+       "/assets/StatusBadge-DQZn-rpX.js",
+       "/assets/PatientRecordLink-DPEth7Vz.js",
+       "/assets/external-link-C26Mh_cR.js",
+       "/assets/appointmentStatus-LEwY4fL4.js",
+       "/assets/agendaService-mml7sKfM.js",
+       "/assets/iso-CTwjkL_d.js",
+       "/assets/patientService-CbD5SGQy.js",
+       "/assets/pagination-BRYtHe6f.js",
+       "/assets/reportService-mFOFmkcS.js",
+       "/favicon.svg",
+       "/assets/CommandPalette-C5H7jXXf.js",
+       "/assets/CommandPalette-Dsld1Xb4.css"
+      ]
+     }
+    }
+   },
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 76,
+      "msHastaImagenes": 385,
+      "fcp": 104,
+      "lcp": 120,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 55,
+      "load": 55,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 4,
+      "nodos": 210,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 182.6,
+       "totalKB": 394.5,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/images/auth/dental-login-visual.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 35,
+      "msHastaImagenes": 345,
+      "fcp": 48,
+      "lcp": 64,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 11,
+      "load": 11,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.9,
+      "nodos": 412,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.1,
+       "totalKB": 1.1,
+       "desdeCache": 5,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/auth/dental-login-visual.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 156,
+      "msHastaImagenes": 465,
+      "fcp": 112,
+      "lcp": 128,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 50,
+      "load": 50,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 291,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/favicon.svg",
+        "/images/public-home/doctora-consulta.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 29,
+      "msHastaImagenes": 338,
+      "fcp": 48,
+      "lcp": 48,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 14,
+      "load": 14,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.2,
+      "nodos": 574,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 939,
+      "msHastaImagenes": 1248,
+      "fcp": 76,
+      "lcp": 828,
+      "cls": 0.0001,
+      "ttfb": 2,
+      "dcl": 49,
+      "load": 50,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.2,
+      "nodos": 527,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 217,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 91,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 218,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 306,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 208,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 210,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 78,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 155,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 74,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 75,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 523,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 680,
+      "msHastaImagenes": 989,
+      "fcp": 48,
+      "lcp": 648,
+      "cls": 0.006,
+      "ttfb": 2,
+      "dcl": 24,
+      "load": 24,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 9.7,
+      "nodos": 1046,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 136,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 132,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 128,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 133,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 124,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 269,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 1380,
+      "msHastaImagenes": 1689,
+      "fcp": 76,
+      "lcp": 1380,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 48,
+      "load": 49,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.6,
+      "nodos": 655,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 220,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 94,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 227,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 94,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 227,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 94,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 674,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1191,
+      "msHastaImagenes": 1500,
+      "fcp": 44,
+      "lcp": 1180,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 17,
+      "load": 17,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.6,
+      "nodos": 1302,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 241,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 131,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 139,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 511,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 185,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 16,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /agenda?estado=pendiente",
+           "ms": 78,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/dashboard",
+           "ms": 79,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 159,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 132,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 291,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 363,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 132,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 237,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 90,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 369,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 865,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 90,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 218,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 89,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 257,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 103,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 565,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/favicon.svg",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 721,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 103,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 260,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 146,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 97,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 356,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 224,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 320,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 88,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 87,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 178,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 719,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 343,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 87,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 178,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 232,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 409,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 471,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 4,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 230,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 387,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 219,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 87,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 87,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 86,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 300,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 102,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 387,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 62,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 102,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 102,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 64,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 64,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 402,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 144,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 140,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 284,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 49,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 140,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 140,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 9,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 66,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 20,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 32,
+      "agenda-Día": 32,
+      "agenda-Mes": 32,
+      "paleta-apertura-ms": 13,
+      "paleta-evento-max": 48
+     },
+     "heapMBTrasCiclos": [
+      6,
+      6.3,
+      7.8
+     ]
+    }
+   },
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 136,
+      "msHastaImagenes": 446,
+      "fcp": 120,
+      "lcp": 136,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 55,
+      "load": 56,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 4,
+      "nodos": 210,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 182.6,
+       "totalKB": 394.5,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/auth/dental-login-visual.webp",
+        "/favicon.svg"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 83,
+      "msHastaImagenes": 391,
+      "fcp": 64,
+      "lcp": 80,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 12,
+      "load": 12,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.4,
+      "nodos": 412,
+      "red": {
+       "peticiones": 7,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.1,
+       "totalKB": 1.1,
+       "desdeCache": 5,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/images/auth/dental-login-visual.webp"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 154,
+      "msHastaImagenes": 463,
+      "fcp": 120,
+      "lcp": 136,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 49,
+      "load": 49,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 291,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 77,
+      "msHastaImagenes": 386,
+      "fcp": 64,
+      "lcp": 64,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 15,
+      "load": 15,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 574,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 1254,
+      "msHastaImagenes": 1563,
+      "fcp": 76,
+      "lcp": 996,
+      "cls": 0.006,
+      "ttfb": 2,
+      "dcl": 48,
+      "load": 48,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 527,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 218,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 94,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 321,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 214,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 374,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 623,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 88,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 85,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 84,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 86,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 841,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 752,
+      "msHastaImagenes": 1062,
+      "fcp": 36,
+      "lcp": 620,
+      "cls": 0.006,
+      "ttfb": 2,
+      "dcl": 16,
+      "load": 17,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 9.7,
+      "nodos": 1046,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 126,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 123,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 249,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 128,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 246,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 375,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 1474,
+      "msHastaImagenes": 1785,
+      "fcp": 68,
+      "lcp": 1456,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 49,
+      "load": 49,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 5.6,
+      "nodos": 655,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 213,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 89,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 275,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 110,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 249,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 99,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 737,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1104,
+      "msHastaImagenes": 1413,
+      "fcp": 48,
+      "lcp": 1068,
+      "cls": 0,
+      "ttfb": 2,
+      "dcl": 18,
+      "load": 18,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.7,
+      "nodos": 1302,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 125,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 130,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 136,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 391,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 183,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 16,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /agenda?estado=pendiente",
+           "ms": 147,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/dashboard",
+           "ms": 74,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 231,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 141,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 373,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 321,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 141,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 253,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 105,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 394,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 929,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 105,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 223,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 91,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 272,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 123,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 601,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/favicon.svg",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 798,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 123,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 259,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 138,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 93,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 281,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 281,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 444,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 95,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 97,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 827,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 348,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 1,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 97,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 95,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 242,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 97,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 339,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 588,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 4,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 422,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 529,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 408,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 95,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 330,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 93,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 498,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 114,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 529,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 47,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 114,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 114,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 45,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 28,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 317,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 139,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 137,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 276,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 62,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 137,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 137,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 14,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 55,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 50,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 32,
+      "agenda-Día": 32,
+      "agenda-Mes": 32,
+      "paleta-apertura-ms": 13,
+      "paleta-evento-max": 112
+     },
+     "heapMBTrasCiclos": [
+      6,
+      6.3,
+      7.8
+     ]
+    }
+   }
+  ],
+  "movil": [
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 1752,
+      "msHastaImagenes": 2079,
+      "fcp": 1700,
+      "lcp": 1700,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1562,
+      "load": 1562,
+      "tareasLargas": 2,
+      "msTareasLargas": 195,
+      "tbt": 95,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 208,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 0,
+       "totalKB": 211.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 514,
+      "msHastaImagenes": 847,
+      "fcp": 480,
+      "lcp": 480,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 416,
+      "load": 416,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 408,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0,
+       "totalKB": 0.9,
+       "desdeCache": 4,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 1626,
+      "msHastaImagenes": 2242,
+      "fcp": 1772,
+      "lcp": 2256,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1537,
+      "load": 1537,
+      "tareasLargas": 1,
+      "msTareasLargas": 128,
+      "tbt": 78,
+      "eventoMaxMs": 0,
+      "heapMB": 4.1,
+      "nodos": 287,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/favicon.svg",
+        "/images/public-home/doctora-consulta.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 488,
+      "msHastaImagenes": 822,
+      "fcp": 496,
+      "lcp": 644,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 413,
+      "load": 413,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.2,
+      "nodos": 566,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 2945,
+      "msHastaImagenes": 3280,
+      "fcp": 1620,
+      "lcp": 2872,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1549,
+      "load": 1550,
+      "tareasLargas": 1,
+      "msTareasLargas": 122,
+      "tbt": 72,
+      "eventoMaxMs": 0,
+      "heapMB": 5.9,
+      "nodos": 525,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 331,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 94,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 80,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 163,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 79,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 243,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 347,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 248,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 262,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 90,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 679,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1532,
+      "msHastaImagenes": 1870,
+      "fcp": 500,
+      "lcp": 1500,
+      "cls": 0.0123,
+      "ttfb": 151,
+      "dcl": 420,
+      "load": 421,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 10,
+      "nodos": 1042,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 173,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 162,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 200,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 183,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 166,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 374,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 3464,
+      "msHastaImagenes": 3808,
+      "fcp": 1624,
+      "lcp": 3476,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1533,
+      "load": 1534,
+      "tareasLargas": 2,
+      "msTareasLargas": 171,
+      "tbt": 71,
+      "eventoMaxMs": 0,
+      "heapMB": 5.6,
+      "nodos": 653,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 263,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 101,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 289,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 107,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 278,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 113,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 830,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 2016,
+      "msHastaImagenes": 2355,
+      "fcp": 496,
+      "lcp": 1980,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 422,
+      "load": 423,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.7,
+      "nodos": 1298,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 178,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 165,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 173,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 515,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 802,
+        "tareasLargas": 1,
+        "tbt": 33,
+        "red": {
+         "peticiones": 14,
+         "api": 1,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 97,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 160,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 258,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 966,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 160,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 289,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 94,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 449,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 1180,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 94,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 274,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 94,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 278,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 100,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 646,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 1120,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 100,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 78,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 305,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 183,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 83,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 82,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 367,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 268,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 267,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 92,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 772,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 814,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 11,
+         "api": 1,
+         "preflight": 2,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 92,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 279,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 94,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 371,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 883,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 94,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 84,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 83,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 257,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 487,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 255,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 81,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 291,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 99,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 582,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 80,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 99,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 99,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 99,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 133,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 426,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 182,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 159,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 341,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 97,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 159,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 159,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 124,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 120,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 79,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 128,
+      "agenda-Día": 48,
+      "agenda-Mes": 32,
+      "paleta-apertura-ms": 53,
+      "paleta-evento-max": 48
+     },
+     "heapMBTrasCiclos": [
+      5.9,
+      6.2,
+      7.9
+     ]
+    },
+    "login": {
+     "msHastaDashboard": 1474,
+     "tareasLargas": 1,
+     "tbt": 22,
+     "red": {
+      "peticiones": 29,
+      "api": 5,
+      "preflight": 5,
+      "apiDuplicadas": [],
+      "apiDetalle": [
+       {
+        "url": "OPTIONS /auth/login",
+        "ms": 103,
+        "status": 204
+       },
+       {
+        "url": "POST /auth/login",
+        "ms": 430,
+        "status": 200
+       },
+       {
+        "url": "OPTIONS /agenda?mes=12&anio=2026",
+        "ms": 85,
+        "status": 204
+       },
+       {
+        "url": "OPTIONS /agenda?estado=pendiente",
+        "ms": 85,
+        "status": 204
+       },
+       {
+        "url": "OPTIONS /reportes/dashboard",
+        "ms": 84,
+        "status": 204
+       },
+       {
+        "url": "GET /agenda?mes=12&anio=2026",
+        "ms": 265,
+        "status": 200
+       },
+       {
+        "url": "GET /agenda?estado=pendiente",
+        "ms": 383,
+        "status": 200
+       },
+       {
+        "url": "GET /reportes/dashboard",
+        "ms": 534,
+        "status": 200
+       },
+       {
+        "url": "GET /actividades?mes=12&anio=2026",
+        "ms": 262,
+        "status": 200
+       },
+       {
+        "url": "OPTIONS /actividades?mes=12&anio=2026",
+        "ms": 81,
+        "status": 204
+       }
+      ],
+      "msConApiEnCurso": 966,
+      "jsKB": 19.8,
+      "cssKB": 1.3,
+      "imgKB": 0,
+      "totalKB": 26.5,
+      "desdeCache": 0,
+      "estaticos": [
+       "/favicon.svg",
+       "/assets/DashboardPage-VhNA0kzm.js",
+       "/assets/calendar-plus-DMORccbC.js",
+       "/assets/clipboard-plus-C9Utd_k8.js",
+       "/assets/user-plus-Dewwmh-6.js",
+       "/assets/displayFormat-C3ajGCwZ.js",
+       "/assets/activityService-BnVLnr6e.js",
+       "/assets/StatusBadge-DQZn-rpX.js",
+       "/assets/PatientRecordLink-DPEth7Vz.js",
+       "/assets/external-link-C26Mh_cR.js",
+       "/assets/appointmentStatus-LEwY4fL4.js",
+       "/assets/agendaService-mml7sKfM.js",
+       "/assets/iso-CTwjkL_d.js",
+       "/assets/patientService-CbD5SGQy.js",
+       "/assets/pagination-BRYtHe6f.js",
+       "/assets/reportService-mFOFmkcS.js",
+       "/favicon.svg",
+       "/assets/CommandPalette-C5H7jXXf.js",
+       "/assets/CommandPalette-Dsld1Xb4.css"
+      ]
+     }
+    }
+   },
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 1694,
+      "msHastaImagenes": 2022,
+      "fcp": 1692,
+      "lcp": 1692,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1550,
+      "load": 1550,
+      "tareasLargas": 1,
+      "msTareasLargas": 137,
+      "tbt": 87,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 208,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 0,
+       "totalKB": 211.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 493,
+      "msHastaImagenes": 824,
+      "fcp": 456,
+      "lcp": 456,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 395,
+      "load": 395,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 408,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0,
+       "totalKB": 0.9,
+       "desdeCache": 4,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 1595,
+      "msHastaImagenes": 2230,
+      "fcp": 1728,
+      "lcp": 2244,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1513,
+      "load": 1513,
+      "tareasLargas": 1,
+      "msTareasLargas": 118,
+      "tbt": 68,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 287,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/favicon.svg",
+        "/images/public-home/doctora-consulta.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 535,
+      "msHastaImagenes": 866,
+      "fcp": 500,
+      "lcp": 648,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 420,
+      "load": 420,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.2,
+      "nodos": 566,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 3144,
+      "msHastaImagenes": 3476,
+      "fcp": 1656,
+      "lcp": 3008,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1560,
+      "load": 1561,
+      "tareasLargas": 1,
+      "msTareasLargas": 123,
+      "tbt": 73,
+      "eventoMaxMs": 0,
+      "heapMB": 5.9,
+      "nodos": 525,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 377,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 107,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 95,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 93,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 93,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 463,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 262,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 274,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 305,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 105,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 840,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1550,
+      "msHastaImagenes": 1884,
+      "fcp": 492,
+      "lcp": 1496,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 419,
+      "load": 420,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 9.9,
+      "nodos": 1042,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 176,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 156,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 187,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 170,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 184,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 364,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 3527,
+      "msHastaImagenes": 3865,
+      "fcp": 1624,
+      "lcp": 3492,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1563,
+      "load": 1564,
+      "tareasLargas": 1,
+      "msTareasLargas": 121,
+      "tbt": 71,
+      "eventoMaxMs": 0,
+      "heapMB": 5.6,
+      "nodos": 653,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 277,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 96,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 266,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 98,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 275,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 102,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 819,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 2020,
+      "msHastaImagenes": 2352,
+      "fcp": 496,
+      "lcp": 2000,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 422,
+      "load": 422,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.7,
+      "nodos": 1298,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 183,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 170,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 180,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 533,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 838,
+        "tareasLargas": 1,
+        "tbt": 42,
+        "red": {
+         "peticiones": 14,
+         "api": 1,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 78,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 171,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 249,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 1007,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 171,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 319,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 112,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 490,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 1385,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 112,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 402,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 113,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 273,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 110,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 786,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 1239,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 110,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 97,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 359,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 171,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 84,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 173,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 261,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 348,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 259,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 83,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 817,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 736,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 11,
+         "api": 1,
+         "preflight": 2,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 83,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 274,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 93,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 357,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 781,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 93,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 105,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 103,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 338,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 317,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 366,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 121,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 429,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 168,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 569,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 131,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 168,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 168,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 125,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 113,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 431,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 158,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 179,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 337,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 116,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 179,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 179,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 66,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 128,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 115,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 72,
+      "agenda-Día": 32,
+      "agenda-Mes": 24,
+      "paleta-apertura-ms": 42,
+      "paleta-evento-max": 48
+     },
+     "heapMBTrasCiclos": [
+      5.8,
+      6.2,
+      7.9
+     ]
+    }
+   },
+   {
+    "acceso": {
+     "fria": {
+      "msHastaListo": 1741,
+      "msHastaImagenes": 2072,
+      "fcp": 1692,
+      "lcp": 1692,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1561,
+      "load": 1561,
+      "tareasLargas": 1,
+      "msTareasLargas": 149,
+      "tbt": 99,
+      "eventoMaxMs": 0,
+      "heapMB": 4.2,
+      "nodos": 208,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 0,
+       "totalKB": 211.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 500,
+      "msHastaImagenes": 825,
+      "fcp": 464,
+      "lcp": 464,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 397,
+      "load": 397,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.3,
+      "nodos": 408,
+      "red": {
+       "peticiones": 6,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0,
+       "totalKB": 0.9,
+       "desdeCache": 4,
+       "estaticos": [
+        "/acceso",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "inicioPublico": {
+     "fria": {
+      "msHastaListo": 1648,
+      "msHastaImagenes": 2251,
+      "fcp": 1784,
+      "lcp": 2268,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1548,
+      "load": 1548,
+      "tareasLargas": 1,
+      "msTareasLargas": 131,
+      "tbt": 81,
+      "eventoMaxMs": 0,
+      "heapMB": 4.1,
+      "nodos": 287,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 189.6,
+       "cssKB": 20.7,
+       "imgKB": 155.7,
+       "totalKB": 367.6,
+       "desdeCache": 0,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/favicon.svg",
+        "/images/public-home/doctora-consulta.webp"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 462,
+      "msHastaImagenes": 789,
+      "fcp": 480,
+      "lcp": 628,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 396,
+      "load": 397,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 6.2,
+      "nodos": 566,
+      "red": {
+       "peticiones": 8,
+       "api": 0,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [],
+       "msConApiEnCurso": 0,
+       "jsKB": 0.5,
+       "cssKB": 0.2,
+       "imgKB": 0.2,
+       "totalKB": 1.2,
+       "desdeCache": 6,
+       "estaticos": [
+        "/inicio",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/images/public-home/doctora-hero.webp",
+        "/images/public-home/doctora-consulta.webp",
+        "/favicon.svg"
+       ]
+      }
+     }
+    },
+    "dashboardRecarga": {
+     "fria": {
+      "msHastaListo": 2954,
+      "msHastaImagenes": 3284,
+      "fcp": 1620,
+      "lcp": 2840,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1559,
+      "load": 1560,
+      "tareasLargas": 1,
+      "msTareasLargas": 139,
+      "tbt": 89,
+      "eventoMaxMs": 0,
+      "heapMB": 5.9,
+      "nodos": 525,
+      "red": {
+       "peticiones": 33,
+       "api": 5,
+       "preflight": 5,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 272,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 96,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?mes=12&anio=2026",
+         "ms": 85,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /agenda?estado=pendiente",
+         "ms": 85,
+         "status": 204
+        },
+        {
+         "url": "OPTIONS /reportes/dashboard",
+         "ms": 84,
+         "status": 204
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 396,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 273,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 257,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 271,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /actividades?mes=12&anio=2026",
+         "ms": 95,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 668,
+       "jsKB": 209.4,
+       "cssKB": 22,
+       "imgKB": 0,
+       "totalKB": 237.7,
+       "desdeCache": 0,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 1523,
+      "msHastaImagenes": 1849,
+      "fcp": 484,
+      "lcp": 1468,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 412,
+      "load": 412,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 9.9,
+      "nodos": 1042,
+      "red": {
+       "peticiones": 28,
+       "api": 5,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 169,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?mes=12&anio=2026",
+         "ms": 170,
+         "status": 200
+        },
+        {
+         "url": "GET /agenda?estado=pendiente",
+         "ms": 201,
+         "status": 200
+        },
+        {
+         "url": "GET /reportes/dashboard",
+         "ms": 184,
+         "status": 200
+        },
+        {
+         "url": "GET /actividades?mes=12&anio=2026",
+         "ms": 183,
+         "status": 200
+        }
+       ],
+       "msConApiEnCurso": 371,
+       "jsKB": 3.3,
+       "cssKB": 0.3,
+       "imgKB": 0,
+       "totalKB": 8.5,
+       "desdeCache": 21,
+       "estaticos": [
+        "/",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/DashboardPage-VhNA0kzm.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/displayFormat-C3ajGCwZ.js",
+        "/assets/activityService-BnVLnr6e.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/PatientRecordLink-DPEth7Vz.js",
+        "/assets/external-link-C26Mh_cR.js",
+        "/assets/appointmentStatus-LEwY4fL4.js",
+        "/assets/agendaService-mml7sKfM.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/reportService-mFOFmkcS.js",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/CommandPalette-Dsld1Xb4.css"
+       ]
+      }
+     }
+    },
+    "expedienteRecarga": {
+     "fria": {
+      "msHastaListo": 3406,
+      "msHastaImagenes": 3733,
+      "fcp": 1616,
+      "lcp": 3420,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 1543,
+      "load": 1543,
+      "tareasLargas": 1,
+      "msTareasLargas": 123,
+      "tbt": 73,
+      "eventoMaxMs": 0,
+      "heapMB": 5.5,
+      "nodos": 653,
+      "red": {
+       "peticiones": 39,
+       "api": 3,
+       "preflight": 3,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 287,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /user",
+         "ms": 93,
+         "status": 204
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 264,
+         "status": 200
+        },
+        {
+         "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 95,
+         "status": 204
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 263,
+         "status": 404
+        },
+        {
+         "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 94,
+         "status": 204
+        }
+       ],
+       "msConApiEnCurso": 814,
+       "jsKB": 219.6,
+       "cssKB": 29.8,
+       "imgKB": 0,
+       "totalKB": 252.9,
+       "desdeCache": 0,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     },
+     "caliente": {
+      "msHastaListo": 2010,
+      "msHastaImagenes": 2335,
+      "fcp": 452,
+      "lcp": 1924,
+      "cls": 0,
+      "ttfb": 151,
+      "dcl": 401,
+      "load": 401,
+      "tareasLargas": 0,
+      "msTareasLargas": 0,
+      "tbt": 0,
+      "eventoMaxMs": 0,
+      "heapMB": 8.7,
+      "nodos": 1298,
+      "red": {
+       "peticiones": 36,
+       "api": 3,
+       "preflight": 0,
+       "apiDuplicadas": [],
+       "apiDetalle": [
+        {
+         "url": "GET /user",
+         "ms": 182,
+         "status": 200
+        },
+        {
+         "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 172,
+         "status": 200
+        },
+        {
+         "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+         "ms": 180,
+         "status": 404
+        }
+       ],
+       "msConApiEnCurso": 533,
+       "jsKB": 4.7,
+       "cssKB": 0.7,
+       "imgKB": 0,
+       "totalKB": 7.6,
+       "desdeCache": 31,
+       "estaticos": [
+        "/pacientes/01a238cf-474d-707b-81c3-8130ff973f09/historial",
+        "/assets/index-I4WVGSXM.js",
+        "/assets/jsx-runtime-CrUJnZ3-.js",
+        "/assets/buttonStyles-BNT2RGfJ.js",
+        "/assets/index-CHpFSF8V.css",
+        "/favicon.svg",
+        "/assets/PatientWorkspace-GXUxdfEk.js",
+        "/assets/ErrorState-CKMEahuF.js",
+        "/assets/Notice-zQ0lvu3A.js",
+        "/assets/circle-check-B1ZgenGp.js",
+        "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+        "/assets/patientLoadError-l4LtWtOH.js",
+        "/assets/iso-CTwjkL_d.js",
+        "/assets/FormField-DoxT-ZO1.js",
+        "/assets/serverValidation-Dd7DoBO4.js",
+        "/assets/images-CR1wrXpe.js",
+        "/assets/pencil-dZzDViS-.js",
+        "/assets/printer-DnhHarIT.js",
+        "/assets/StatusBadge-DQZn-rpX.js",
+        "/assets/patientDisplay-C7QRpzQn.js",
+        "/assets/patientService-CbD5SGQy.js",
+        "/assets/pagination-BRYtHe6f.js",
+        "/assets/patients-DVd3tPCR.css",
+        "/assets/CommandPalette-C5H7jXXf.js",
+        "/assets/calendar-plus-DMORccbC.js",
+        "/assets/clipboard-plus-C9Utd_k8.js",
+        "/assets/user-plus-Dewwmh-6.js",
+        "/assets/CommandPalette-Dsld1Xb4.css",
+        "/assets/ClinicalHistorySection-CZWQVIN8.js",
+        "/assets/historyDisplay-L1TNKuF-.js",
+        "/assets/heart-pulse-BOQ6Wful.js",
+        "/assets/clinicalHistoryService-B4X5DJGP.js",
+        "/assets/clinical-DaagK5Av.css"
+       ]
+      }
+     }
+    },
+    "sesion": {
+     "navegacion": {
+      "primera": {
+       "agenda": {
+        "msHastaListo": 831,
+        "tareasLargas": 1,
+        "tbt": 12,
+        "red": {
+         "peticiones": 14,
+         "api": 1,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /actividades?mes=12&anio=2026",
+           "ms": 81,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 175,
+           "status": 200
+          }
+         ],
+         "msConApiEnCurso": 256,
+         "jsKB": 22.2,
+         "cssKB": 4.3,
+         "imgKB": 0,
+         "totalKB": 27.8,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/AgendaPage-D-EO0yCe.js",
+          "/assets/calendar-check-2-CquaFZ6H.js",
+          "/assets/refresh-cw-CpnQqtbH.js",
+          "/assets/agenda-BZclgGcW.js",
+          "/assets/clock-3-DmkKWVQY.js",
+          "/assets/agenda-GOIaXWGz.css",
+          "/assets/chevron-left-DPa_kSQQ.js",
+          "/assets/ellipsis-vertical-BjZtEqQw.js",
+          "/assets/pencil-dZzDViS-.js",
+          "/assets/trash-C6YsbSev.js",
+          "/assets/ErrorState-CKMEahuF.js"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 938,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 17,
+         "api": 2,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /agenda?mes=12&anio=2026",
+           "ms": 175,
+           "status": 200
+          },
+          {
+           "url": "GET /pacientes?page=1",
+           "ms": 301,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 90,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 476,
+         "jsKB": 14,
+         "cssKB": 2.7,
+         "imgKB": 0,
+         "totalKB": 25.3,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientsPage-9S5Far4P.js",
+          "/assets/plus-C0b7x0UO.js",
+          "/assets/EmptyState-DBiDZ1Qt.js",
+          "/assets/Notice-zQ0lvu3A.js",
+          "/assets/circle-check-B1ZgenGp.js",
+          "/assets/SearchField-B0EAMtfr.js",
+          "/assets/patientLoadError-l4LtWtOH.js",
+          "/assets/FormField-DoxT-ZO1.js",
+          "/assets/serverValidation-Dd7DoBO4.js",
+          "/assets/odontogramUnsavedChanges-Cy8mwY2c.js",
+          "/assets/patientDisplay-C7QRpzQn.js",
+          "/assets/plural-BI52Ye1g.js",
+          "/assets/patients-DVd3tPCR.css"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 1251,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 14,
+         "api": 2,
+         "preflight": 3,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /pacientes?page=1",
+           "ms": 90,
+           "status": 204
+          },
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 261,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 91,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 358,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 96,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 709,
+         "jsKB": 12.2,
+         "cssKB": 5,
+         "imgKB": 0,
+         "totalKB": 18.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientWorkspace-GXUxdfEk.js",
+          "/assets/images-CR1wrXpe.js",
+          "/assets/printer-DnhHarIT.js",
+          "/assets/ClinicalHistorySection-CZWQVIN8.js",
+          "/assets/historyDisplay-L1TNKuF-.js",
+          "/assets/heart-pulse-BOQ6Wful.js",
+          "/assets/clinicalHistoryService-B4X5DJGP.js",
+          "/assets/clinical-DaagK5Av.css"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 1181,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 18,
+         "api": 5,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 96,
+           "status": 204
+          },
+          {
+           "url": "GET /agenda?tipo=cita_medica",
+           "ms": 311,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /agenda?tipo=cita_medica",
+           "ms": 78,
+           "status": 204
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 176,
+           "status": 404
+          },
+          {
+           "url": "OPTIONS /actividades?codigo_paciente=052",
+           "ms": 79,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 79,
+           "status": 204
+          },
+          {
+           "url": "GET /actividades?codigo_paciente=052",
+           "ms": 270,
+           "status": 200
+          },
+          {
+           "url": "GET /evidencias-clinicas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 364,
+           "status": 200
+          },
+          {
+           "url": "GET /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 268,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 88,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 772,
+         "jsKB": 9.5,
+         "cssKB": 1.5,
+         "imgKB": 0,
+         "totalKB": 26.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/PatientSummarySection-DyZbm2KO.js",
+          "/assets/rotate-ccw-clock-DZ8ImLAj.js",
+          "/assets/syringe-Gmm_Ccg9.js",
+          "/assets/evidenceService-BawHoXlr.js",
+          "/assets/patientAppointments-CkdiRu8L.js",
+          "/assets/patientSummary-BhUUYNlN.js",
+          "/assets/PatientSummarySection-BDrFx4Qq.css"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 728,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 11,
+         "api": 1,
+         "preflight": 2,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /odontogramas/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 88,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 296,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 105,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 383,
+         "jsKB": 11.3,
+         "cssKB": 2.1,
+         "imgKB": 0,
+         "totalKB": 13.9,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/CashPage-DG0YAvFx.js",
+          "/assets/download-DZ2Jp8uE.js",
+          "/assets/search-x-CxIukKxr.js",
+          "/assets/IncrementalList-DxN-s_xx.js",
+          "/assets/csvExport-C6oEEPAG.js",
+          "/assets/CashPage-CdvGVlJk.css"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 646,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 12,
+         "api": 4,
+         "preflight": 5,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/caja?periodo=dia&fecha=2026-12-03",
+           "ms": 105,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/clinicos",
+           "ms": 79,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/clinicos",
+           "ms": 255,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/economicos",
+           "ms": 319,
+           "status": 200
+          },
+          {
+           "url": "GET /reportes/ingresos",
+           "ms": 254,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/economicos",
+           "ms": 157,
+           "status": 204
+          },
+          {
+           "url": "OPTIONS /reportes/ingresos",
+           "ms": 78,
+           "status": 204
+          },
+          {
+           "url": "GET /reportes/financieros?anio=2026",
+           "ms": 304,
+           "status": 200
+          },
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 443,
+         "jsKB": 6.9,
+         "cssKB": 2.6,
+         "imgKB": 0,
+         "totalKB": 12.5,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/assets/ReportsPage-DSnliaw6.js",
+          "/assets/ReportsPage-Dz3hHFd8.css"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 83,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 1,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "OPTIONS /reportes/financieros?anio=2026",
+           "ms": 95,
+           "status": 204
+          }
+         ],
+         "msConApiEnCurso": 95,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.1,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       }
+      },
+      "segunda": {
+       "agenda": {
+        "msHastaListo": 131,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "pacientes": {
+        "msHastaListo": 65,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "expediente": {
+        "msHastaListo": 476,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 4,
+         "api": 2,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /pacientes/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 173,
+           "status": 200
+          },
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 171,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 344,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 1.4,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "resumen": {
+        "msHastaListo": 71,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 1,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [
+          {
+           "url": "GET /historiales-clinicos/paciente/01a238cf-474d-707b-81c3-8130ff973f09",
+           "ms": 171,
+           "status": 404
+          }
+         ],
+         "msConApiEnCurso": 171,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.6,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg"
+         ]
+        }
+       },
+       "caja": {
+        "msHastaListo": 112,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "reportes": {
+        "msHastaListo": 75,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       },
+       "dashboard": {
+        "msHastaListo": 104,
+        "tareasLargas": 0,
+        "tbt": 0,
+        "red": {
+         "peticiones": 2,
+         "api": 0,
+         "preflight": 0,
+         "apiDuplicadas": [],
+         "apiDetalle": [],
+         "msConApiEnCurso": 0,
+         "jsKB": 0,
+         "cssKB": 0,
+         "imgKB": 0,
+         "totalKB": 0.2,
+         "desdeCache": 0,
+         "estaticos": [
+          "/favicon.svg",
+          "/favicon.svg"
+         ]
+        }
+       }
+      }
+     },
+     "interacciones": {
+      "agenda-Semana": 136,
+      "agenda-Día": 48,
+      "agenda-Mes": 32,
+      "paleta-apertura-ms": 60,
+      "paleta-evento-max": 48
+     },
+     "heapMBTrasCiclos": [
+      5.8,
+      6.2,
+      7.8
+     ]
+    }
+   }
+  ]
+ },
+ "resumen": {
+  "escritorio": {
+   "acceso.fria": {
+    "msHastaListo": 108,
+    "msHastaImagenes": 420,
+    "fcp": 120,
+    "lcp": 136,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 4,
+    "peticiones": 7,
+    "jsKB": 189.6,
+    "cssKB": 20.7,
+    "imgKB": 182.6,
+    "totalKB": 394.5,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "acceso.caliente": {
+    "msHastaListo": 35,
+    "msHastaImagenes": 345,
+    "fcp": 64,
+    "lcp": 80,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 5.9,
+    "peticiones": 7,
+    "jsKB": 0.5,
+    "cssKB": 0.2,
+    "imgKB": 0.1,
+    "totalKB": 1.1,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "inicioPublico.fria": {
+    "msHastaListo": 154,
+    "msHastaImagenes": 463,
+    "fcp": 120,
+    "lcp": 136,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 4.2,
+    "peticiones": 8,
+    "jsKB": 189.6,
+    "cssKB": 20.7,
+    "imgKB": 155.7,
+    "totalKB": 367.6,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "inicioPublico.caliente": {
+    "msHastaListo": 34,
+    "msHastaImagenes": 345,
+    "fcp": 56,
+    "lcp": 64,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 6.2,
+    "peticiones": 8,
+    "jsKB": 0.5,
+    "cssKB": 0.2,
+    "imgKB": 0.2,
+    "totalKB": 1.2,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "dashboardRecarga.fria": {
+    "msHastaListo": 1189,
+    "msHastaImagenes": 1499,
+    "fcp": 76,
+    "lcp": 996,
+    "cls": 0.0001,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 6.3,
+    "peticiones": 33,
+    "jsKB": 209.4,
+    "cssKB": 22,
+    "imgKB": 0,
+    "totalKB": 237.7,
+    "msConApiEnCurso": 767,
+    "api": 5
+   },
+   "dashboardRecarga.caliente": {
+    "msHastaListo": 680,
+    "msHastaImagenes": 989,
+    "fcp": 40,
+    "lcp": 640,
+    "cls": 0.006,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 9.7,
+    "peticiones": 28,
+    "jsKB": 3.3,
+    "cssKB": 0.3,
+    "imgKB": 0,
+    "totalKB": 8.5,
+    "msConApiEnCurso": 275,
+    "api": 5
+   },
+   "expedienteRecarga.fria": {
+    "msHastaListo": 1474,
+    "msHastaImagenes": 1785,
+    "fcp": 76,
+    "lcp": 1456,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 5.6,
+    "peticiones": 39,
+    "jsKB": 219.6,
+    "cssKB": 29.8,
+    "imgKB": 0,
+    "totalKB": 252.9,
+    "msConApiEnCurso": 730,
+    "api": 3
+   },
+   "expedienteRecarga.caliente": {
+    "msHastaListo": 1107,
+    "msHastaImagenes": 1416,
+    "fcp": 48,
+    "lcp": 1100,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 8.6,
+    "peticiones": 36,
+    "jsKB": 4.7,
+    "cssKB": 0.7,
+    "imgKB": 0,
+    "totalKB": 7.6,
+    "msConApiEnCurso": 403,
+    "api": 3
+   },
+   "nav.primera.agenda": {
+    "msHastaListo": 183,
+    "msConApiEnCurso": 305,
+    "api": 1,
+    "jsKB": 22.2,
+    "tbt": 0
+   },
+   "nav.primera.pacientes": {
+    "msHastaListo": 333,
+    "msConApiEnCurso": 394,
+    "api": 2,
+    "jsKB": 14,
+    "tbt": 0
+   },
+   "nav.primera.expediente": {
+    "msHastaListo": 865,
+    "msConApiEnCurso": 572,
+    "api": 2,
+    "jsKB": 12.2,
+    "tbt": 0
+   },
+   "nav.primera.resumen": {
+    "msHastaListo": 721,
+    "msConApiEnCurso": 719,
+    "api": 5,
+    "jsKB": 9.5,
+    "tbt": 0
+   },
+   "nav.primera.caja": {
+    "msHastaListo": 343,
+    "msConApiEnCurso": 339,
+    "api": 1,
+    "jsKB": 11.3,
+    "tbt": 0
+   },
+   "nav.primera.reportes": {
+    "msHastaListo": 471,
+    "msConApiEnCurso": 387,
+    "api": 4,
+    "jsKB": 6.9,
+    "tbt": 0
+   },
+   "nav.primera.dashboard": {
+    "msHastaListo": 47,
+    "msConApiEnCurso": 102,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.agenda": {
+    "msHastaListo": 45,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.pacientes": {
+    "msHastaListo": 28,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.expediente": {
+    "msHastaListo": 334,
+    "msConApiEnCurso": 276,
+    "api": 2,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.resumen": {
+    "msHastaListo": 49,
+    "msConApiEnCurso": 137,
+    "api": 1,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.caja": {
+    "msHastaListo": 14,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.reportes": {
+    "msHastaListo": 55,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.dashboard": {
+    "msHastaListo": 50,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "interacciones": {
+    "agenda-Semana": 32,
+    "agenda-Día": 32,
+    "agenda-Mes": 32,
+    "paleta-apertura-ms": 13,
+    "paleta-evento-max": 64
+   },
+   "heapMB": [
+    [
+     5.9,
+     6.3,
+     7.8
+    ],
+    [
+     6,
+     6.3,
+     7.8
+    ],
+    [
+     6,
+     6.3,
+     7.8
+    ]
+   ],
+   "login": {
+    "msHastaDashboard": 1229,
+    "api": 5,
+    "msConApiEnCurso": 759,
+    "tbt": 0
+   },
+   "apiDuplicadas": []
+  },
+  "movil": {
+   "acceso.fria": {
+    "msHastaListo": 1741,
+    "msHastaImagenes": 2072,
+    "fcp": 1692,
+    "lcp": 1692,
+    "cls": 0,
+    "tareasLargas": 1,
+    "tbt": 95,
+    "heapMB": 4.2,
+    "peticiones": 6,
+    "jsKB": 189.6,
+    "cssKB": 20.7,
+    "imgKB": 0,
+    "totalKB": 211.9,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "acceso.caliente": {
+    "msHastaListo": 500,
+    "msHastaImagenes": 825,
+    "fcp": 464,
+    "lcp": 464,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 6.3,
+    "peticiones": 6,
+    "jsKB": 0.5,
+    "cssKB": 0.2,
+    "imgKB": 0,
+    "totalKB": 0.9,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "inicioPublico.fria": {
+    "msHastaListo": 1626,
+    "msHastaImagenes": 2242,
+    "fcp": 1772,
+    "lcp": 2256,
+    "cls": 0,
+    "tareasLargas": 1,
+    "tbt": 78,
+    "heapMB": 4.1,
+    "peticiones": 8,
+    "jsKB": 189.6,
+    "cssKB": 20.7,
+    "imgKB": 155.7,
+    "totalKB": 367.6,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "inicioPublico.caliente": {
+    "msHastaListo": 488,
+    "msHastaImagenes": 822,
+    "fcp": 496,
+    "lcp": 644,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 6.2,
+    "peticiones": 8,
+    "jsKB": 0.5,
+    "cssKB": 0.2,
+    "imgKB": 0.2,
+    "totalKB": 1.2,
+    "msConApiEnCurso": 0,
+    "api": 0
+   },
+   "dashboardRecarga.fria": {
+    "msHastaListo": 2954,
+    "msHastaImagenes": 3284,
+    "fcp": 1620,
+    "lcp": 2872,
+    "cls": 0,
+    "tareasLargas": 1,
+    "tbt": 73,
+    "heapMB": 5.9,
+    "peticiones": 33,
+    "jsKB": 209.4,
+    "cssKB": 22,
+    "imgKB": 0,
+    "totalKB": 237.7,
+    "msConApiEnCurso": 679,
+    "api": 5
+   },
+   "dashboardRecarga.caliente": {
+    "msHastaListo": 1532,
+    "msHastaImagenes": 1870,
+    "fcp": 492,
+    "lcp": 1496,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 9.9,
+    "peticiones": 28,
+    "jsKB": 3.3,
+    "cssKB": 0.3,
+    "imgKB": 0,
+    "totalKB": 8.5,
+    "msConApiEnCurso": 371,
+    "api": 5
+   },
+   "expedienteRecarga.fria": {
+    "msHastaListo": 3464,
+    "msHastaImagenes": 3808,
+    "fcp": 1624,
+    "lcp": 3476,
+    "cls": 0,
+    "tareasLargas": 1,
+    "tbt": 71,
+    "heapMB": 5.6,
+    "peticiones": 39,
+    "jsKB": 219.6,
+    "cssKB": 29.8,
+    "imgKB": 0,
+    "totalKB": 252.9,
+    "msConApiEnCurso": 819,
+    "api": 3
+   },
+   "expedienteRecarga.caliente": {
+    "msHastaListo": 2016,
+    "msHastaImagenes": 2352,
+    "fcp": 496,
+    "lcp": 1980,
+    "cls": 0,
+    "tareasLargas": 0,
+    "tbt": 0,
+    "heapMB": 8.7,
+    "peticiones": 36,
+    "jsKB": 4.7,
+    "cssKB": 0.7,
+    "imgKB": 0,
+    "totalKB": 7.6,
+    "msConApiEnCurso": 533,
+    "api": 3
+   },
+   "nav.primera.agenda": {
+    "msHastaListo": 831,
+    "msConApiEnCurso": 256,
+    "api": 1,
+    "jsKB": 22.2,
+    "tbt": 33
+   },
+   "nav.primera.pacientes": {
+    "msHastaListo": 966,
+    "msConApiEnCurso": 476,
+    "api": 2,
+    "jsKB": 14,
+    "tbt": 0
+   },
+   "nav.primera.expediente": {
+    "msHastaListo": 1251,
+    "msConApiEnCurso": 709,
+    "api": 2,
+    "jsKB": 12.2,
+    "tbt": 0
+   },
+   "nav.primera.resumen": {
+    "msHastaListo": 1181,
+    "msConApiEnCurso": 772,
+    "api": 5,
+    "jsKB": 9.5,
+    "tbt": 0
+   },
+   "nav.primera.caja": {
+    "msHastaListo": 736,
+    "msConApiEnCurso": 371,
+    "api": 1,
+    "jsKB": 11.3,
+    "tbt": 0
+   },
+   "nav.primera.reportes": {
+    "msHastaListo": 781,
+    "msConApiEnCurso": 569,
+    "api": 4,
+    "jsKB": 6.9,
+    "tbt": 0
+   },
+   "nav.primera.dashboard": {
+    "msHastaListo": 83,
+    "msConApiEnCurso": 99,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.agenda": {
+    "msHastaListo": 125,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.pacientes": {
+    "msHastaListo": 113,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.expediente": {
+    "msHastaListo": 431,
+    "msConApiEnCurso": 341,
+    "api": 2,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.resumen": {
+    "msHastaListo": 97,
+    "msConApiEnCurso": 171,
+    "api": 1,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.caja": {
+    "msHastaListo": 112,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.reportes": {
+    "msHastaListo": 120,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "nav.segunda.dashboard": {
+    "msHastaListo": 104,
+    "msConApiEnCurso": 0,
+    "api": 0,
+    "jsKB": 0,
+    "tbt": 0
+   },
+   "interacciones": {
+    "agenda-Semana": 128,
+    "agenda-Día": 48,
+    "agenda-Mes": 32,
+    "paleta-apertura-ms": 53,
+    "paleta-evento-max": 48
+   },
+   "heapMB": [
+    [
+     5.9,
+     6.2,
+     7.9
+    ],
+    [
+     5.8,
+     6.2,
+     7.9
+    ],
+    [
+     5.8,
+     6.2,
+     7.8
+    ]
+   ],
+   "login": {
+    "msHastaDashboard": 1474,
+    "api": 5,
+    "msConApiEnCurso": 966,
+    "tbt": 22
+   },
+   "apiDuplicadas": []
+  }
+ }
+}

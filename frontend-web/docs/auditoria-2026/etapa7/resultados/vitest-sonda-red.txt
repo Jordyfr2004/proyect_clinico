@@ -1,0 +1,92 @@
+# Sonda de red de Vitest (Etapa 7.2): peticiones reales durante la suite completa (744/744). Columnas: tipo, URL, archivo › prueba
+XHR GET	http://127.0.0.1:9/api/notificaciones	stage7SkipLink.test.tsx › Etapa 7 · enlace de salto al contenido (WCAG 2.4.1) > es el primer elemento enfocable y lleva el foco al contenido principal sin navegar
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppLayout.test.tsx › menú de perfil > separates account details from the existing photo controls for the doctor
+XHR GET	http://127.0.0.1:9/api/notificaciones	stage3Layout.test.tsx › navegación agrupada (Etapa 3) > groups the doctor modules by task without changing routes
+XHR GET	http://127.0.0.1:9/api/notificaciones	UnsavedNavigationGuard.test.tsx › keeps the current session and editor when voluntary logout is declined
+XHR GET	http://127.0.0.1:9/api/notificaciones	stage3Layout.test.tsx › navegación agrupada (Etapa 3) > keeps group names for assistive technology when the sidebar is collapsed
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppLayout.test.tsx › menú de perfil > shows the assistant role and an honest fallback when no email exists
+XHR GET	http://127.0.0.1:9/api/notificaciones	stage3Layout.test.tsx › encabezado (Etapa 3) > shows the section and the module title of the current route
+XHR GET	http://127.0.0.1:9/api/notificaciones	stage3Layout.test.tsx › encabezado (Etapa 3) > does not repeat the role when the account name is the role itself
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > unmounts the previous account patient workspace when the session identity changes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > unmounts the previous account patient workspace when the session identity changes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > loads the real history section through the existing patient route for the doctor
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > allows the assistant to consult patient evidence without write actions
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > redirects authenticated users away from password recovery
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > redirects authenticated users away from password recovery
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > shows the real dashboard sections without claiming there are no records before loading
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > shows the real dashboard sections without claiming there are no records before loading
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > offers medical appointment access from the dashboard only to doctora when authorized
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > offers medical appointment access from the dashboard only to doctora when authorized
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > offers medical appointment access from the dashboard only to asistente when authorized
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > starts the confirmed assistant consultation only on the authorized route
+XHR GET	http://127.0.0.1:9/api/notificaciones	AuthContext.test.tsx › AuthProvider > moves from login to the protected area after a successful response
+XHR GET	http://127.0.0.1:9/api/agenda?mes=12&anio=2026	AuthContext.test.tsx › AuthProvider > moves from login to the protected area after a successful response
+XHR GET	http://127.0.0.1:9/api/agenda?estado=pendiente	AuthContext.test.tsx › AuthProvider > moves from login to the protected area after a successful response
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AuthContext.test.tsx › AuthProvider > moves from login to the protected area after a successful response
+XHR GET	http://127.0.0.1:9/api/actividades?mes=12&anio=2026&per_page=5	AuthContext.test.tsx › AuthProvider > moves from login to the protected area after a successful response
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > consults patients and offers creation after the backend contract is aligned
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › FUN-04 · sesión expirada > shows the expired-session message on /acceso and returns to the previous route after signing in again
+XHR GET	http://127.0.0.1:9/api/notificaciones	AuthContext.test.tsx › AuthProvider > returns to the public presentation after logout even if the server request fails
+XHR GET	http://127.0.0.1:9/api/agenda?mes=12&anio=2026	AuthContext.test.tsx › AuthProvider > returns to the public presentation after logout even if the server request fails
+XHR GET	http://127.0.0.1:9/api/agenda?estado=pendiente	AuthContext.test.tsx › AuthProvider > returns to the public presentation after logout even if the server request fails
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AuthContext.test.tsx › AuthProvider > returns to the public presentation after logout even if the server request fails
+XHR GET	http://127.0.0.1:9/api/actividades?mes=12&anio=2026&per_page=5	AuthContext.test.tsx › AuthProvider > returns to the public presentation after logout even if the server request fails
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › FUN-04 · sesión expirada > shows the expired-session message on /acceso and returns to the previous route after signing in again
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › FUN-04 · sesión expirada > respects permissions: a different role without access lands on the Dashboard
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > shows a dismissible notice after a forbidden response without blocking the current page
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > shows a dismissible notice after a forbidden response without blocking the current page
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › FUN-04 · sesión expirada > respects permissions: a different role without access lands on the Dashboard
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > opens and closes the mobile navigation with Escape
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > opens and closes the mobile navigation with Escape
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › FUN-04 · sesión expirada > treats a stored token rejected with 401 on reload as an expired session
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > keeps Tab and Shift+Tab inside the visible mobile drawer
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > keeps Tab and Shift+Tab inside the visible mobile drawer
+XHR GET	http://127.0.0.1:9/api/notificaciones	sessionExpiry.test.tsx › A11Y-01 · etiqueta en el nombre del menú de perfil > includes the visible name and role in the accessible name
+XHR GET	http://127.0.0.1:9/api/agenda?mes=12&anio=2026	sessionExpiry.test.tsx › A11Y-01 · etiqueta en el nombre del menú de perfil > includes the visible name and role in the accessible name
+XHR GET	http://127.0.0.1:9/api/agenda?estado=pendiente	sessionExpiry.test.tsx › A11Y-01 · etiqueta en el nombre del menú de perfil > includes the visible name and role in the accessible name
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	sessionExpiry.test.tsx › A11Y-01 · etiqueta en el nombre del menú de perfil > includes the visible name and role in the accessible name
+XHR GET	http://127.0.0.1:9/api/actividades?mes=12&anio=2026&per_page=5	sessionExpiry.test.tsx › A11Y-01 · etiqueta en el nombre del menú de perfil > includes the visible name and role in the accessible name
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > opens header menu and photo dialog, restoring focus with Escape, X and Volver
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > opens header menu and photo dialog, restoring focus with Escape, X and Volver
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > closes the header menu on outside click and signs out from its option
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > closes the header menu on outside click and signs out from its option
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > keeps the sidebar and mobile drawer free of a duplicate account menu
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > keeps the sidebar and mobile drawer free of a duplicate account menu
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > synchronizes the large photo and header avatar after upload and confirmed deletion
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > synchronizes the large photo and header avatar after upload and confirmed deletion
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > traps keyboard focus and prevents closing the photo dialog during an upload
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > traps keyboard focus and prevents closing the photo dialog during an upload
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > returns old profile links to the dashboard instead of mounting a separate page
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > returns old profile links to the dashboard instead of mounting a separate page
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > collapses the desktop sidebar and expands it temporarily on hover and focus
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > collapses the desktop sidebar and expands it temporarily on hover and focus
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > shows confirmed navigation and real identity for doctora
+XHR GET	http://127.0.0.1:9/api/reportes/dashboard	AppRouter.test.tsx › AppRouter > shows confirmed navigation and real identity for doctora
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > shows confirmed navigation and real identity for asistente
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /usuarios
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /pacientes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /agenda
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /agenda
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /citas-medicas
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /citas-medicas
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /actividades
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /actividades
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /caja
+XHR GET	http://127.0.0.1:9/api/reportes/cierres?page=1&per_page=20	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /caja
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /caja
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /configuracion
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /configuracion
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /reportes
+XHR GET	http://127.0.0.1:9/api/reportes/clinicos	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /reportes
+XHR GET	http://127.0.0.1:9/api/reportes/economicos	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /reportes
+XHR GET	http://127.0.0.1:9/api/reportes/financieros?anio=2026	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /reportes
+XHR GET	http://127.0.0.1:9/api/reportes/ingresos	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /reportes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /reportes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /servicios
+XHR GET	http://127.0.0.1:9/api/categorias-servicios	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /servicios
+XHR GET	http://127.0.0.1:9/api/servicios-consultorio	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /servicios
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /servicios
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /usuarios
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /pacientes
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for doctora at /pacientes/patient-id/resumen
+XHR GET	http://127.0.0.1:9/api/notificaciones	AppRouter.test.tsx › AppRouter > applies confirmed access for asistente at /pacientes/patient-id/historial

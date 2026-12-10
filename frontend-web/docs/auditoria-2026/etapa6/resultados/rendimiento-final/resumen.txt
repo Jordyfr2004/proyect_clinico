@@ -1,0 +1,14 @@
+antes-1 exit 0
+despues-1 exit 0
+antes-2 exit 0
+despues-2 exit 0
+antes-3 exit 0
+despues-3 exit 0
+comparar exit 1
+antes-4 exit 0
+despues-4 exit 0
+antes-5 exit 0
+despues-5 exit 0
+limpia exit 1
+# Nota: «comparar exit 1» y «limpia exit 1» fueron un error de rutas del guion (lista separada por comas sin convertir en Git Bash).
+# Ambas comparaciones se repitieron a mano con rutas C:/… → exit 0 (comparacion.txt y comparacion-limpia.txt).

@@ -1,0 +1,15 @@
+webkit etapa7-compatibilidad exit 0 408s :: 129/129 comprobaciones aprobadas → <usuario>/
+msedge etapa7-compatibilidad exit 0 375s :: 129/129 comprobaciones aprobadas → <usuario>/
+firefox etapa7-compatibilidad exit 0 387s :: 129/129 comprobaciones aprobadas → <usuario>/
+firefox etapa7-accesibilidad exit 0 101s :: 22/22 comprobaciones aprobadas → <usuario>/
+chrome etapa7-accesibilidad exit 0 94s :: 22/22 comprobaciones aprobadas → <usuario>/
+FIN
+webkit etapa7-accesibilidad exit 0 97s :: 22/22 comprobaciones aprobadas → <usuario>/
+FIN3
+msedge etapa7-accesibilidad exit 0 92s :: 24/24 comprobaciones aprobadas → <usuario>/
+firefox etapa7-adversos exit 1 16s :: 
+webkit etapa7-adversos exit 1 32s :: 
+FIN4
+firefox etapa7-adversos exit 0 46s :: 28/28 comprobaciones aprobadas → <usuario>/
+webkit etapa7-adversos exit 0 52s :: 28/28 comprobaciones aprobadas → <usuario>/
+FIN5

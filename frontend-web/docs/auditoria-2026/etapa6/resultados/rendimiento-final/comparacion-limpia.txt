@@ -1,0 +1,244 @@
+
+### escritorio
+
+| Métrica | Antes (mediana [mín–máx]) | Después | Cambio | Veredicto |
+|---|---|---|---|---|
+| Portada · fria · LCP ms | 144 [132–1000] | 136 [124–536] | -5.6 % | dentro del margen |
+| Portada · fria · FCP ms | 132 [108–848] | 136 [108–536] | +3 % | dentro del margen |
+| Portada · fria · listo ms | 107 [63–304] | 125 [96–532] | +16.8 % | dentro del margen |
+| Portada · fria · TBT ms | 0 [0–94] | 0 [0–26] | 0 % | dentro del margen |
+| Portada · fria · transferencia kB | 3834.2 [3834.2–3834.2] | 367.6 [367.6–367.6] | -90.4 % | mejora significativa |
+| Portada · fria · JS kB | 189.9 [189.9–189.9] | 189.6 [189.6–189.6] | -0.2 % | dentro del margen |
+| Portada · fria · CSS kB | 21 [21–21] | 20.7 [20.7–20.7] | -1.4 % | dentro del margen |
+| Portada · fria · imágenes kB | 3621.8 [3621.8–3621.8] | 155.7 [155.7–155.7] | -95.7 % | mejora significativa |
+| Portada · fria · peticiones | 7 [7–7] | 8 [8–8] | +14.3 % | empeora (significativo) |
+| Portada · fria · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Portada · caliente · LCP ms | 64 [64–96] | 64 [48–72] | 0 % | dentro del margen |
+| Portada · caliente · FCP ms | 64 [48–96] | 56 [48–68] | -12.5 % | dentro del margen |
+| Portada · caliente · listo ms | 80 [30–90] | 50 [29–85] | -37.5 % | dentro del margen |
+| Portada · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Portada · caliente · transferencia kB | 1 [1–1] | 1.2 [1.2–1.2] | +20 % | dentro del margen |
+| Portada · caliente · JS kB | 0.3 [0.3–0.3] | 0.5 [0.5–0.5] | +66.7 % | dentro del margen |
+| Portada · caliente · CSS kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Portada · caliente · imágenes kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Portada · caliente · peticiones | 7 [7–7] | 8 [8–8] | +14.3 % | empeora (significativo) |
+| Portada · caliente · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · fria · LCP ms | 128 [108–620] | 124 [108–656] | -3.1 % | dentro del margen |
+| Acceso · fria · FCP ms | 112 [92–596] | 104 [92–636] | -7.1 % | dentro del margen |
+| Acceso · fria · listo ms | 128 [69–186] | 94 [69–137] | -26.6 % | dentro del margen |
+| Acceso · fria · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · fria · transferencia kB | 395 [395–395] | 394.5 [394.5–394.5] | -0.1 % | dentro del margen |
+| Acceso · fria · JS kB | 189.9 [189.9–189.9] | 189.6 [189.6–189.6] | -0.2 % | dentro del margen |
+| Acceso · fria · CSS kB | 21 [21–21] | 20.7 [20.7–20.7] | -1.4 % | dentro del margen |
+| Acceso · fria · imágenes kB | 182.6 [182.6–182.6] | 182.6 [182.6–182.6] | 0 % | dentro del margen |
+| Acceso · fria · peticiones | 6 [6–6] | 7 [7–7] | +16.7 % | empeora (significativo) |
+| Acceso · fria · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · caliente · LCP ms | 64 [56–80] | 72 [64–84] | +12.5 % | dentro del margen |
+| Acceso · caliente · FCP ms | 56 [48–64] | 52 [48–68] | -7.1 % | dentro del margen |
+| Acceso · caliente · listo ms | 33 [26–76] | 35 [29–86] | +6.1 % | dentro del margen |
+| Acceso · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · caliente · transferencia kB | 0.9 [0.9–0.9] | 1.1 [1.1–1.1] | +22.2 % | dentro del margen |
+| Acceso · caliente · JS kB | 0.3 [0.3–0.3] | 0.5 [0.5–0.5] | +66.7 % | dentro del margen |
+| Acceso · caliente · CSS kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Acceso · caliente · imágenes kB | 0.1 [0.1–0.1] | 0.1 [0.1–0.1] | 0 % | dentro del margen |
+| Acceso · caliente · peticiones | 6 [6–6] | 7 [7–7] | +16.7 % | empeora (significativo) |
+| Acceso · caliente · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · fria · LCP ms | 996 [836–1140] | 972 [828–1080] | -2.4 % | dentro del margen |
+| Dashboard (recarga) · fria · FCP ms | 80 [72–88] | 76 [68–88] | -5 % | dentro del margen |
+| Dashboard (recarga) · fria · listo ms | 1161 [998–1295] | 1132 [939–1254] | -2.5 % | dentro del margen |
+| Dashboard (recarga) · fria · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · fria · transferencia kB | 228.8 [228.8–228.8] | 237.7 [237.7–237.7] | +3.9 % | dentro del margen |
+| Dashboard (recarga) · fria · JS kB | 201.7 [201.7–201.7] | 209.4 [209.4–209.4] | +3.8 % | dentro del margen |
+| Dashboard (recarga) · fria · CSS kB | 21 [21–21] | 22 [22–22] | +4.8 % | dentro del margen |
+| Dashboard (recarga) · fria · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · fria · peticiones | 25 [25–25] | 33 [33–33] | +32 % | empeora (significativo) |
+| Dashboard (recarga) · fria · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · LCP ms | 648 [616–896] | 640 [612–772] | -1.2 % | dentro del margen |
+| Dashboard (recarga) · caliente · FCP ms | 48 [36–48] | 48 [36–52] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · listo ms | 865 [699–961] | 703 [637–844] | -18.7 % | dentro del margen |
+| Dashboard (recarga) · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · transferencia kB | 7.1 [7.1–7.1] | 8.5 [8.5–8.5] | +19.7 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · JS kB | 2.1 [2.1–2.1] | 3.3 [3.3–3.3] | +57.1 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · CSS kB | 0.2 [0.2–0.2] | 0.3 [0.3–0.3] | +50 % | dentro del margen |
+| Dashboard (recarga) · caliente · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · peticiones | 20 [20–20] | 28 [28–28] | +40 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · LCP ms | 1504 [1360–1596] | 1460 [1380–1592] | -2.9 % | dentro del margen |
+| Expediente (recarga) · fria · FCP ms | 76 [68–92] | 76 [68–88] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · listo ms | 1499 [1396–1630] | 1478 [1380–1627] | -1.4 % | dentro del margen |
+| Expediente (recarga) · fria · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · transferencia kB | 244.6 [244.6–244.6] | 252.9 [252.9–252.9] | +3.4 % | dentro del margen |
+| Expediente (recarga) · fria · JS kB | 212.4 [212.4–212.4] | 219.6 [219.6–219.6] | +3.4 % | dentro del margen |
+| Expediente (recarga) · fria · CSS kB | 28.7 [28.7–28.7] | 29.8 [29.8–29.8] | +3.8 % | dentro del margen |
+| Expediente (recarga) · fria · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · peticiones | 32 [32–32] | 39 [39–39] | +21.9 % | empeora (significativo) |
+| Expediente (recarga) · fria · llamadas API | 3 [3–3] | 3 [3–3] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · LCP ms | 1088 [1068–1200] | 1104 [1048–1300] | +1.5 % | dentro del margen |
+| Expediente (recarga) · caliente · FCP ms | 48 [36–52] | 48 [44–56] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · listo ms | 1142 [1105–1249] | 1126 [1082–1367] | -1.4 % | dentro del margen |
+| Expediente (recarga) · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · transferencia kB | 6.4 [6.4–6.4] | 7.6 [7.6–7.6] | +18.7 % | empeora (significativo) |
+| Expediente (recarga) · caliente · JS kB | 3.7 [3.7–3.7] | 4.7 [4.7–4.7] | +27 % | empeora (significativo) |
+| Expediente (recarga) · caliente · CSS kB | 0.5 [0.5–0.5] | 0.7 [0.7–0.7] | +40 % | dentro del margen |
+| Expediente (recarga) · caliente · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · peticiones | 29 [29–29] | 36 [36–36] | +24.1 % | empeora (significativo) |
+| Expediente (recarga) · caliente · llamadas API | 3 [3–3] | 3 [3–3] | 0 % | dentro del margen |
+| Navegación primera vez · agenda · listo ms | 239 [201–267] | 235 [183–287] | -1.7 % | dentro del margen |
+| Navegación primera vez · agenda · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación primera vez · pacientes · listo ms | 336 [297–359] | 350 [305–427] | +4.2 % | dentro del margen |
+| Navegación primera vez · pacientes · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación primera vez · expediente · listo ms | 885 [797–1005] | 869 [811–1001] | -1.8 % | dentro del margen |
+| Navegación primera vez · expediente · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación primera vez · resumen · listo ms | 640 [484–699] | 650 [491–798] | +1.6 % | dentro del margen |
+| Navegación primera vez · resumen · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Navegación primera vez · caja · listo ms | 345 [299–401] | 313 [253–354] | -9.3 % | dentro del margen |
+| Navegación primera vez · caja · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación primera vez · reportes · listo ms | 505 [387–749] | 456 [333–588] | -9.7 % | dentro del margen |
+| Navegación primera vez · reportes · llamadas API | 4 [4–4] | 4 [4–4] | 0 % | dentro del margen |
+| Navegación primera vez · dashboard · listo ms | 34 [15–55] | 13 [7–63] | -61.8 % | dentro del margen |
+| Navegación primera vez · dashboard · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · agenda · listo ms | 22 [14–74] | 18 [10–65] | -18.2 % | dentro del margen |
+| Navegación segunda vez · agenda · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · pacientes · listo ms | 59 [14–114] | 64 [11–102] | +8.5 % | dentro del margen |
+| Navegación segunda vez · pacientes · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · expediente · listo ms | 349 [282–466] | 352 [317–451] | +0.9 % | dentro del margen |
+| Navegación segunda vez · expediente · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación segunda vez · resumen · listo ms | 51 [11–62] | 16 [8–62] | -68.6 % | dentro del margen |
+| Navegación segunda vez · resumen · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación segunda vez · caja · listo ms | 14 [4–53] | 14 [9–64] | 0 % | dentro del margen |
+| Navegación segunda vez · caja · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · reportes · listo ms | 36 [11–64] | 53 [15–66] | +47.2 % | dentro del margen |
+| Navegación segunda vez · reportes · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · dashboard · listo ms | 47 [12–64] | 51 [13–68] | +8.5 % | dentro del margen |
+| Navegación segunda vez · dashboard · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Interacción · agenda-Semana | 32 [32–48] | 32 [32–64] | 0 % | dentro del margen |
+| Interacción · agenda-Día | 32 [32–48] | 32 [32–32] | 0 % | dentro del margen |
+| Interacción · agenda-Mes | 32 [32–32] | 32 [32–32] | 0 % | dentro del margen |
+| Interacción · paleta-apertura-ms | 13 [11–16] | 13 [11–15] | 0 % | dentro del margen |
+| Interacción · paleta-evento-max | 32 [24–64] | 64 [24–112] | +100 % | dentro del margen |
+| Acceso → Dashboard · ms | 1174 [1164–1352] | 1149 [1146–1229] | -2.1 % | dentro del margen |
+| Acceso → Dashboard · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+
+Peticiones API duplicadas en la primera navegación: antes [], después []
+
+### movil
+
+| Métrica | Antes (mediana [mín–máx]) | Después | Cambio | Veredicto |
+|---|---|---|---|---|
+| Portada · fria · LCP ms | 18812 [18740–18876] | 2264 [2228–2284] | -88 % | mejora significativa |
+| Portada · fria · FCP ms | 1760 [1748–1896] | 1764 [1728–1784] | +0.2 % | dentro del margen |
+| Portada · fria · listo ms | 1759 [1623–1948] | 1648 [1595–1781] | -6.3 % | dentro del margen |
+| Portada · fria · TBT ms | 80 [71–149] | 72 [64–82] | -10 % | dentro del margen |
+| Portada · fria · transferencia kB | 1966 [1966–1966] | 367.6 [367.6–367.6] | -81.3 % | mejora significativa |
+| Portada · fria · JS kB | 189.9 [189.9–189.9] | 189.6 [189.6–189.6] | -0.2 % | dentro del margen |
+| Portada · fria · CSS kB | 21 [21–21] | 20.7 [20.7–20.7] | -1.4 % | dentro del margen |
+| Portada · fria · imágenes kB | 1753.5 [1753.5–1753.5] | 155.7 [155.7–155.7] | -91.1 % | mejora significativa |
+| Portada · fria · peticiones | 7 [7–7] | 8 [8–8] | +14.3 % | empeora (significativo) |
+| Portada · fria · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Portada · caliente · LCP ms | 652 [636–680] | 648 [628–680] | -0.6 % | dentro del margen |
+| Portada · caliente · FCP ms | 512 [492–532] | 512 [480–516] | 0 % | dentro del margen |
+| Portada · caliente · listo ms | 532 [477–570] | 501 [462–546] | -5.8 % | dentro del margen |
+| Portada · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Portada · caliente · transferencia kB | 1 [1–1] | 1.2 [1.2–1.2] | +20 % | dentro del margen |
+| Portada · caliente · JS kB | 0.3 [0.3–0.3] | 0.5 [0.5–0.5] | +66.7 % | dentro del margen |
+| Portada · caliente · CSS kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Portada · caliente · imágenes kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Portada · caliente · peticiones | 7 [7–7] | 8 [8–8] | +14.3 % | empeora (significativo) |
+| Portada · caliente · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · fria · LCP ms | 1676 [1660–1752] | 1692 [1660–1708] | +1 % | dentro del margen |
+| Acceso · fria · FCP ms | 1676 [1660–1752] | 1692 [1660–1708] | +1 % | dentro del margen |
+| Acceso · fria · listo ms | 1724 [1593–1805] | 1710 [1644–1752] | -0.8 % | dentro del margen |
+| Acceso · fria · TBT ms | 74 [67–142] | 87 [73–99] | +17.6 % | dentro del margen |
+| Acceso · fria · transferencia kB | 212.5 [212.5–212.5] | 211.9 [211.9–211.9] | -0.3 % | dentro del margen |
+| Acceso · fria · JS kB | 189.9 [189.9–189.9] | 189.6 [189.6–189.6] | -0.2 % | dentro del margen |
+| Acceso · fria · CSS kB | 21 [21–21] | 20.7 [20.7–20.7] | -1.4 % | dentro del margen |
+| Acceso · fria · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · fria · peticiones | 5 [5–5] | 6 [6–6] | +20 % | empeora (significativo) |
+| Acceso · fria · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · caliente · LCP ms | 464 [440–496] | 480 [456–500] | +3.4 % | dentro del margen |
+| Acceso · caliente · FCP ms | 464 [440–496] | 480 [456–500] | +3.4 % | dentro del margen |
+| Acceso · caliente · listo ms | 475 [452–509] | 493 [462–527] | +3.8 % | dentro del margen |
+| Acceso · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · caliente · transferencia kB | 0.8 [0.8–0.8] | 0.9 [0.9–0.9] | +12.5 % | dentro del margen |
+| Acceso · caliente · JS kB | 0.3 [0.3–0.3] | 0.5 [0.5–0.5] | +66.7 % | dentro del margen |
+| Acceso · caliente · CSS kB | 0.2 [0.2–0.2] | 0.2 [0.2–0.2] | 0 % | dentro del margen |
+| Acceso · caliente · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Acceso · caliente · peticiones | 5 [5–5] | 6 [6–6] | +20 % | empeora (significativo) |
+| Acceso · caliente · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · fria · LCP ms | 2680 [2612–3076] | 2872 [2796–3008] | +7.2 % | dentro del margen |
+| Dashboard (recarga) · fria · FCP ms | 1624 [1560–1688] | 1620 [1580–1660] | -0.2 % | dentro del margen |
+| Dashboard (recarga) · fria · listo ms | 2755 [2681–3117] | 2949 [2916–3144] | +7 % | dentro del margen |
+| Dashboard (recarga) · fria · TBT ms | 80 [66–117] | 72 [67–116] | -10 % | dentro del margen |
+| Dashboard (recarga) · fria · transferencia kB | 228.8 [228.8–228.8] | 237.7 [237.7–237.7] | +3.9 % | dentro del margen |
+| Dashboard (recarga) · fria · JS kB | 201.7 [201.7–201.7] | 209.4 [209.4–209.4] | +3.8 % | dentro del margen |
+| Dashboard (recarga) · fria · CSS kB | 21 [21–21] | 22 [22–22] | +4.8 % | dentro del margen |
+| Dashboard (recarga) · fria · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · fria · peticiones | 25 [25–25] | 33 [33–33] | +32 % | empeora (significativo) |
+| Dashboard (recarga) · fria · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · LCP ms | 1320 [1288–1480] | 1496 [1464–1500] | +13.3 % | dentro del margen |
+| Dashboard (recarga) · caliente · FCP ms | 480 [452–484] | 484 [464–500] | +0.8 % | dentro del margen |
+| Dashboard (recarga) · caliente · listo ms | 1303 [1273–1456] | 1532 [1467–1586] | +17.6 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · TBT ms | 0 [0–18] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · transferencia kB | 7.1 [7.1–7.1] | 8.5 [8.5–8.5] | +19.7 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · JS kB | 2.1 [2.1–2.1] | 3.3 [3.3–3.3] | +57.1 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · CSS kB | 0.2 [0.2–0.2] | 0.3 [0.3–0.3] | +50 % | dentro del margen |
+| Dashboard (recarga) · caliente · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Dashboard (recarga) · caliente · peticiones | 20 [20–20] | 28 [28–28] | +40 % | empeora (significativo) |
+| Dashboard (recarga) · caliente · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · LCP ms | 3428 [3412–3580] | 3484 [3420–3516] | +1.6 % | dentro del margen |
+| Expediente (recarga) · fria · FCP ms | 1608 [1580–1712] | 1616 [1588–1624] | +0.5 % | dentro del margen |
+| Expediente (recarga) · fria · listo ms | 3449 [3401–3585] | 3468 [3406–3527] | +0.6 % | dentro del margen |
+| Expediente (recarga) · fria · TBT ms | 74 [69–174] | 71 [66–86] | -4.1 % | dentro del margen |
+| Expediente (recarga) · fria · transferencia kB | 244.6 [244.6–244.6] | 252.9 [252.9–252.9] | +3.4 % | dentro del margen |
+| Expediente (recarga) · fria · JS kB | 212.4 [212.4–212.4] | 219.6 [219.6–219.6] | +3.4 % | dentro del margen |
+| Expediente (recarga) · fria · CSS kB | 28.7 [28.7–28.7] | 29.8 [29.8–29.8] | +3.8 % | dentro del margen |
+| Expediente (recarga) · fria · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · fria · peticiones | 32 [32–32] | 39 [39–39] | +21.9 % | empeora (significativo) |
+| Expediente (recarga) · fria · llamadas API | 3 [3–3] | 3 [3–3] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · LCP ms | 1948 [1880–2064] | 1948 [1916–2004] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · FCP ms | 464 [460–496] | 480 [452–496] | +3.4 % | dentro del margen |
+| Expediente (recarga) · caliente · listo ms | 1950 [1915–2069] | 1967 [1919–2050] | +0.9 % | dentro del margen |
+| Expediente (recarga) · caliente · TBT ms | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · transferencia kB | 6.4 [6.4–6.4] | 7.6 [7.6–7.6] | +18.7 % | empeora (significativo) |
+| Expediente (recarga) · caliente · JS kB | 3.7 [3.7–3.7] | 4.7 [4.7–4.7] | +27 % | empeora (significativo) |
+| Expediente (recarga) · caliente · CSS kB | 0.5 [0.5–0.5] | 0.7 [0.7–0.7] | +40 % | dentro del margen |
+| Expediente (recarga) · caliente · imágenes kB | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Expediente (recarga) · caliente · peticiones | 29 [29–29] | 36 [36–36] | +24.1 % | empeora (significativo) |
+| Expediente (recarga) · caliente · llamadas API | 3 [3–3] | 3 [3–3] | 0 % | dentro del margen |
+| Navegación primera vez · agenda · listo ms | 917 [853–954] | 834 [802–935] | -9.1 % | dentro del margen |
+| Navegación primera vez · agenda · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación primera vez · pacientes · listo ms | 999 [926–1033] | 1007 [914–1054] | +0.8 % | dentro del margen |
+| Navegación primera vez · pacientes · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación primera vez · expediente · listo ms | 1197 [1160–1236] | 1197 [1145–1385] | 0 % | dentro del margen |
+| Navegación primera vez · expediente · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación primera vez · resumen · listo ms | 1114 [1074–1211] | 1239 [1120–1366] | +11.2 % | dentro del margen |
+| Navegación primera vez · resumen · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+| Navegación primera vez · caja · listo ms | 769 [714–816] | 737 [725–814] | -4.2 % | dentro del margen |
+| Navegación primera vez · caja · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación primera vez · reportes · listo ms | 748 [663–898] | 781 [646–883] | +4.4 % | dentro del margen |
+| Navegación primera vez · reportes · llamadas API | 4 [4–4] | 4 [4–4] | 0 % | dentro del margen |
+| Navegación primera vez · dashboard · listo ms | 81 [65–127] | 83 [66–131] | +2.5 % | dentro del margen |
+| Navegación primera vez · dashboard · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · agenda · listo ms | 109 [67–130] | 119 [68–135] | +9.2 % | dentro del margen |
+| Navegación segunda vez · agenda · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · pacientes · listo ms | 77 [64–116] | 113 [65–133] | +46.8 % | dentro del margen |
+| Navegación segunda vez · pacientes · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · expediente · listo ms | 430 [396–531] | 431 [417–476] | +0.2 % | dentro del margen |
+| Navegación segunda vez · expediente · llamadas API | 2 [2–2] | 2 [2–2] | 0 % | dentro del margen |
+| Navegación segunda vez · resumen · listo ms | 76 [63–127] | 97 [71–133] | +27.6 % | dentro del margen |
+| Navegación segunda vez · resumen · llamadas API | 1 [1–1] | 1 [1–1] | 0 % | dentro del margen |
+| Navegación segunda vez · caja · listo ms | 72 [65–134] | 83 [64–144] | +15.3 % | dentro del margen |
+| Navegación segunda vez · caja · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · reportes · listo ms | 113 [79–133] | 81 [66–132] | -28.3 % | dentro del margen |
+| Navegación segunda vez · reportes · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Navegación segunda vez · dashboard · listo ms | 98 [65–131] | 104 [66–130] | +6.1 % | dentro del margen |
+| Navegación segunda vez · dashboard · llamadas API | 0 [0–0] | 0 [0–0] | 0 % | dentro del margen |
+| Interacción · agenda-Semana | 96 [80–128] | 96 [72–144] | 0 % | dentro del margen |
+| Interacción · agenda-Día | 32 [32–48] | 48 [32–48] | +50 % | dentro del margen |
+| Interacción · agenda-Mes | 32 [24–48] | 32 [24–40] | 0 % | dentro del margen |
+| Interacción · paleta-apertura-ms | 54 [47–61] | 53 [42–63] | -1.9 % | dentro del margen |
+| Interacción · paleta-evento-max | 48 [48–64] | 48 [48–56] | 0 % | dentro del margen |
+| Acceso → Dashboard · ms | 1520 [1345–1645] | 1351 [1288–1474] | -11.1 % | dentro del margen |
+| Acceso → Dashboard · llamadas API | 5 [5–5] | 5 [5–5] | 0 % | dentro del margen |
+
+Peticiones API duplicadas en la primera navegación: antes [], después []

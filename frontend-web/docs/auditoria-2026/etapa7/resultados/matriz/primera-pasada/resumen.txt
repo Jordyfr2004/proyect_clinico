@@ -1,0 +1,8 @@
+chrome etapa7-compatibilidad exit 0 365s :: 129/129 comprobaciones aprobadas → <usuario>/
+msedge etapa7-compatibilidad exit 1 363s :: BARRERA DE RED: 60 intento(s) a destinos no locale
+msedge etapa7-adversos exit 0 44s :: 28/28 comprobaciones aprobadas → <usuario>/
+firefox etapa7-compatibilidad exit 1 32s :: 
+firefox etapa7-accesibilidad exit 1 101s :: 21/22 comprobaciones aprobadas → <usuario>/
+webkit etapa7-compatibilidad exit 1 179s :: 
+webkit etapa7-accesibilidad exit 0 115s :: 18/18 comprobaciones aprobadas → <usuario>/
+FIN

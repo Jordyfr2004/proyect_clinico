@@ -1,0 +1,1574 @@
+{
+  "fecha": "2026-12-03T05:24:43.815Z",
+  "base": "http://127.0.0.1:4181",
+  "api": "http://127.0.0.1:8010/api",
+  "total": 129,
+  "aprobadas": 129,
+  "results": [
+    {
+      "name": "navegador msedge (chromium) 158.0.4370.45",
+      "ok": true
+    },
+    {
+      "name": "doctora: inicio de sesión por la interfaz y Dashboard",
+      "ok": true
+    },
+    {
+      "name": "doctora 375px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 375px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 768px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1024px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1280px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1440px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /caja: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/caja"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /servicios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/servicios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /reportes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/reportes"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "doctora 1920px /configuracion: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/configuracion"
+        }
+      }
+    },
+    {
+      "name": "doctora horizontal 812×375: todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "doctora zoom 200 % (640 px): todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "doctora zoom 400 % (320 px): todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "doctora 1440px: Agenda día, semana y mes",
+      "ok": true
+    },
+    {
+      "name": "doctora 1440px: Ctrl + K abre el buscador y lleva al expediente",
+      "ok": true
+    },
+    {
+      "name": "doctora 1440px: expediente con 3 secciones navegables",
+      "ok": true,
+      "detail": [
+        "Historial clínico",
+        "Diagnósticos",
+        "Evidencias clínicas"
+      ]
+    },
+    {
+      "name": "doctora 1440px: resumen clínico",
+      "ok": true
+    },
+    {
+      "name": "doctora 1440px: vista de impresión",
+      "ok": true
+    },
+    {
+      "name": "doctora 1440px: CSV de Caja descargado (BOM, «;», sin fórmulas sin escapar)",
+      "ok": true,
+      "detail": "caja-anio-2026.csv"
+    },
+    {
+      "name": "doctora 1440px: CSV de Reportes descargado",
+      "ok": true,
+      "detail": "reporte-economico-global.csv"
+    },
+    {
+      "name": "doctora 375px: Agenda día, semana y mes",
+      "ok": true
+    },
+    {
+      "name": "doctora 375px: Ctrl + K abre el buscador y lleva al expediente",
+      "ok": true
+    },
+    {
+      "name": "doctora 375px: expediente con 3 secciones navegables",
+      "ok": true,
+      "detail": [
+        "Historial clínico",
+        "Diagnósticos",
+        "Evidencias clínicas"
+      ]
+    },
+    {
+      "name": "doctora 375px: resumen clínico",
+      "ok": true
+    },
+    {
+      "name": "doctora 375px: vista de impresión",
+      "ok": true
+    },
+    {
+      "name": "doctora 375px: CSV de Caja descargado (BOM, «;», sin fórmulas sin escapar)",
+      "ok": true,
+      "detail": "caja-anio-2026.csv"
+    },
+    {
+      "name": "doctora 375px: CSV de Reportes descargado",
+      "ok": true,
+      "detail": "reporte-economico-global.csv"
+    },
+    {
+      "name": "doctora: con movimiento reducido no quedan animaciones largas en curso",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "doctora: cierre de sesión (sin token ni contenido protegido)",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "doctora: sin errores JS, 5xx ni diálogos nativos",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "asistente: inicio de sesión por la interfaz y Dashboard",
+      "ok": true
+    },
+    {
+      "name": "asistente 375px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 375px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 375px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 375px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 375px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 375px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 768px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 1024px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 1280px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 1440px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /agenda: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/agenda"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /citas-medicas: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/citas-medicas"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /pacientes: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/pacientes"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /actividades: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/actividades"
+        }
+      }
+    },
+    {
+      "name": "asistente 1920px /usuarios: visible, axe 0, sin desbordamiento ni textos recortados",
+      "ok": true,
+      "detail": {
+        "axe": [],
+        "layout": {
+          "overflow": false,
+          "clipped": [],
+          "path": "/usuarios"
+        }
+      }
+    },
+    {
+      "name": "asistente horizontal 812×375: todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "asistente zoom 200 % (640 px): todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "asistente zoom 400 % (320 px): todas las rutas sin desbordamiento horizontal",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "asistente 1440px: Ctrl + K abre el buscador y lleva al expediente",
+      "ok": true
+    },
+    {
+      "name": "asistente 1440px: expediente con 3 secciones navegables",
+      "ok": true,
+      "detail": [
+        "Historial clínico",
+        "Diagnósticos",
+        "Evidencias clínicas"
+      ]
+    },
+    {
+      "name": "asistente 375px: Ctrl + K abre el buscador y lleva al expediente",
+      "ok": true
+    },
+    {
+      "name": "asistente 375px: expediente con 3 secciones navegables",
+      "ok": true,
+      "detail": [
+        "Historial clínico",
+        "Diagnósticos",
+        "Evidencias clínicas"
+      ]
+    },
+    {
+      "name": "asistente: con movimiento reducido no quedan animaciones largas en curso",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "asistente: cierre de sesión (sin token ni contenido protegido)",
+      "ok": true,
+      "detail": "/"
+    },
+    {
+      "name": "asistente: sin errores JS, 5xx ni diálogos nativos",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "barreraRed": {
+    "proxy": "http://127.0.0.1:9",
+    "intentosBloqueados": [
+      {
+        "url": "edge://downloads-hub/",
+        "kind": "document"
+      },
+      {
+        "url": "edge://downloads-hub/downloads-hub-app.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/downloads-header.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/edge-hub-header.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-button.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-text-input.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/edge-hub-toolbar.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-message-bar.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/downloads-list.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-text.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/download-group.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/download-item.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-link.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-progress-bar.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/downloads-modal-dialog.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-menu-list.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://downloads-hub/mai-menu-item.css",
+        "kind": "stylesheet"
+      },
+      {
+        "url": "edge://fileicon/?path=%3Cusuario%3E%5CAppData%5CLocal%5CTemp%5Cplaywright-artifacts-MlRlA3%5C9b53e5fb-b41b-42b8-ad09-941e1987d88e",
+        "kind": "image"
+      },
+      {
+        "url": "edge://resources/js/edge-color-change-listener.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://downloads-hub/hub.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/chunk-KUQL5BKG.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/js/edge-error-reporting.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/js/edge_color_change_listener_browser_proxy-2FITRY4R.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/js/edge_color_change_listener.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo/public/js/bindings.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo_browser_proxy.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/js/load_time_data.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/js/assert.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/edge_downloads.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo/public/mojom/base/string16.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/url/mojom/url.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo/public/mojom/base/big_buffer.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo/public/mojom/base/string16.mojom-converters.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/mojo/public/mojom/base/string16_converter.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/url/mojom/url.mojom-converters.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://resources/mojo/url/mojom/url_converter.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://downloads-hub/edge_downloads_btr.mojom-webui.js",
+        "kind": "script"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://fileicon/?path=%3Cusuario%3E%5CAppData%5CLocal%5CTemp%5Cplaywright-artifacts-MlRlA3%5C99f0c230-3421-4ae8-ab12-224846cd0088",
+        "kind": "image"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://fileicon/?path=%3Cusuario%3E%5CAppData%5CLocal%5CTemp%5Cplaywright-artifacts-MlRlA3%5Cd62d1797-278b-470a-a4c5-04e79ca6aa68",
+        "kind": "image"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://fileicon/?path=%3Cusuario%3E%5CAppData%5CLocal%5CTemp%5Cplaywright-artifacts-MlRlA3%5Cf9b138d8-5e72-4e0d-95e1-b14aeeb337ab",
+        "kind": "image"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      },
+      {
+        "url": "edge://downloads-hub/icons.svg",
+        "kind": "other"
+      }
+    ]
+  }
+}
