@@ -1,3 +1,5 @@
+
+import { Platform } from "react-native";
 import {
   ArrowLeft,
   Bell,
@@ -53,9 +55,9 @@ import {
 } from "lucide-react-native";
 
 /*
- * Íconos Lucide, los mismos del frontend web (lucide-react). Los nombres son los que
- * la app ya usaba, para no tocar cada pantalla; cada uno apunta al ícono que la web
- * usa para lo mismo (p. ej. Stethoscope para servicios y citas médicas).
+ * Íconos Lucide, los mismos del frontend web (lucide-react).
+ * Se conservan los nombres originales para mantener
+ * la compatibilidad con todas las pantallas.
  */
 const icons = {
   "account-check-outline": UserCheck,
@@ -128,14 +130,26 @@ export function Icon({
   strokeWidth?: number;
 }) {
   const Glyph = icons[name];
+
+  // Accesibilidad compatible con Web, Android e iOS.
+  const accessibilityProps =
+    Platform.OS === "web"
+      ? {
+          "aria-hidden": true,
+        }
+      : {
+          accessible: false,
+          accessibilityElementsHidden: true,
+          importantForAccessibility:
+            "no-hide-descendants" as const,
+        };
+
   return (
     <Glyph
       size={size}
       color={color}
       strokeWidth={strokeWidth}
-      accessible={false}
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
+      {...accessibilityProps}
     />
   );
 }
