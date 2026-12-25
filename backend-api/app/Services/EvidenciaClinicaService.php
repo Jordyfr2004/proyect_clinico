@@ -157,15 +157,13 @@ class EvidenciaClinicaService
                  * quien sube la evidencia es la doctora.
                  */
                 if ($user->role === 'doctora') {
-                    $tipoTexto = $evidencia->tipo === 'rx'
-                        ? 'una radiografía'
-                        : 'un caso clínico';
+                    $tipoTexto = $this->tipoTexto($evidencia->tipo);
 
                     AuditoriaService::registrarAccion(
                         $user,
                         'evidencias_clinicas',
                         'crear',
-                        "Registraste {$tipoTexto} para el paciente {$paciente->codigo_paciente}."
+                        "Registraste {$tipoTexto} para el paciente {$paciente->codigo_paciente} (evidencia {$evidencia->id})."
                     );
                 }
 
@@ -206,22 +204,24 @@ class EvidenciaClinicaService
                 return null;
             }
 
-            $evidencia->update($datos);
+            $evidencia->fill($datos);
+            if (!$evidencia->isDirty()) {
+                return $evidencia;
+            }
+            $evidencia->save();
 
             $paciente = Paciente::findOrFail(
                 $evidencia->paciente_id
             );
 
             if ($user->role === 'doctora') {
-                $tipoTexto = $evidencia->tipo === 'rx'
-                    ? 'una radiografía'
-                    : 'un caso clínico';
+                $tipoTexto = $this->tipoTexto($evidencia->tipo);
 
                 AuditoriaService::registrarAccion(
                     $user,
                     'evidencias_clinicas',
                     'actualizar',
-                    "Actualizaste {$tipoTexto} del paciente {$paciente->codigo_paciente}."
+                    "Actualizaste {$tipoTexto} del paciente {$paciente->codigo_paciente} (evidencia {$evidencia->id})."
                 );
             }
 
@@ -260,7 +260,7 @@ class EvidenciaClinicaService
                     $user,
                     'evidencias_clinicas',
                     'eliminar',
-                    "Eliminaste {$tipoTexto} del paciente {$codigoPaciente}."
+                    "Eliminaste {$tipoTexto} del paciente {$codigoPaciente} (evidencia {$evidencia->id})."
                 );
             }
         });

@@ -7,7 +7,6 @@ use App\Services\AgendaService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Rules\HorarioDeAtencion;
-use App\Support\DatosPersona;
 
 class AgendaController extends Controller
 {
@@ -24,6 +23,7 @@ class AgendaController extends Controller
             'mes' => ['nullable', 'integer', 'between:1,12'],
             'anio' => ['nullable', 'integer', 'between:2000,2100'],
             'tipo' => ['nullable', 'in:personal,cita_medica'],
+            'paciente_id' => ['nullable', 'uuid'],
             'estado' => ['nullable', 'in:pendiente,programada,completada,cancelada'],
         ], [
             'fecha.date_format' => 'La fecha debe tener el formato AAAA-MM-DD.',
@@ -34,6 +34,10 @@ class AgendaController extends Controller
             'tipo.in' => 'El tipo debe ser personal o cita_medica.',
             'estado.in' => 'El estado no es válido.',
         ]);
+
+        if (!empty($filtros['paciente_id']) && $request->user()->role !== 'doctora') {
+            abort(403);
+        }
 
         $registros = $this->agendaService->listar(
             $filtros,
@@ -53,6 +57,7 @@ class AgendaController extends Controller
     {
         $filtros = $request->validate([
             'vista' => ['nullable', 'in:por_atender,completada,cancelada'],
+            'vencidas' => ['sometimes', 'in:1'],
             'mes' => ['nullable', 'integer', 'between:1,12', 'required_with:anio'],
             'anio' => ['nullable', 'integer', 'between:2000,2100', 'required_with:mes'],
             'fecha' => ['nullable', 'date_format:Y-m-d'],
@@ -145,11 +150,6 @@ class AgendaController extends Controller
     public function crearCitaMedica(
         Request $request
     ): JsonResponse {
-        // Reserva sin registro: el nombre se guarda como "Juan Mero".
-        if ($request->has('nombre_reserva')) {
-            $request->merge(['nombre_reserva' => DatosPersona::formatearNombre($request->input('nombre_reserva'))]);
-        }
-
         $datos = $request->validate([
             'codigo_paciente' => [
                 'nullable',
@@ -160,7 +160,8 @@ class AgendaController extends Controller
             ],
             'nombre_reserva' => [
                 'nullable',
-                ...DatosPersona::reglasNombre(),
+                'string',
+                'max:255',
                 'required_without:codigo_paciente',
                 'prohibits:codigo_paciente',
             ],
@@ -187,7 +188,7 @@ class AgendaController extends Controller
                 'uuid',
                 'exists:servicios_consultorio,id',
             ],
-        ], DatosPersona::mensajesNombre('nombre_reserva', 'El nombre de la reserva debe'));
+        ]);
 
         $resultado = $this
             ->agendaService
@@ -568,6 +569,7 @@ class AgendaController extends Controller
         string $id
     ): JsonResponse {
         $datos = $request->validate([
+            'confirmar_adelanto' => ['sometimes', 'boolean'],
             'diagnostico' => ['sometimes', 'nullable', 'string'],
             'tratamiento' => ['sometimes', 'nullable', 'string'],
             'observacion' => ['sometimes', 'nullable', 'string'],
@@ -591,6 +593,9 @@ class AgendaController extends Controller
             'no_programada' => response()->json([
                 'message' => 'La cita no se encuentra programada.',
             ], 409),
+            'requiere_confirmar_adelanto' => response()->json([
+                'message' => 'Confirma que la atención se realizó antes del horario programado.',
+            ], 409),
             'sin_datos_clinicos' => response()->json([
                 'message' => 'El diagnóstico y el tratamiento son obligatorios para atender la cita.',
             ], 422),
@@ -609,6 +614,7 @@ class AgendaController extends Controller
         string $id
     ): JsonResponse {
         $datos = $request->validate([
+            'confirmar_adelanto' => ['sometimes', 'boolean'],
             'actividad' => ['sometimes', 'required', 'string', 'max:255'],
             'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
         ]);
@@ -630,6 +636,12 @@ class AgendaController extends Controller
         if ($resultado['estado'] === 'no_programada') {
             return response()->json([
                 'message' => 'La cita no se encuentra programada.',
+            ], 409);
+        }
+
+        if ($resultado['estado'] === 'requiere_confirmar_adelanto') {
+            return response()->json([
+                'message' => 'Confirma que la atención se realizó antes del horario programado.',
             ], 409);
         }
 

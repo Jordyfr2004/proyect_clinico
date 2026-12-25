@@ -29,7 +29,7 @@ class UpdatePacienteTest extends TestCase
         return Paciente::create([
             'codigo_paciente' => '001',
             'nombres' => 'Paciente original',
-            'cedula' => '1234567890',
+            'cedula' => '1234567897',
             'telefono' => '0999999999',
             'direccion' => 'Dirección original',
         ]);
@@ -68,13 +68,13 @@ class UpdatePacienteTest extends TestCase
         Paciente::create([
             'codigo_paciente' => '002',
             'nombres' => 'Otro paciente',
-            'cedula' => '0987654321',
+            'cedula' => '0917654329',
         ]);
         Sanctum::actingAs(new User(['role' => 'doctora']));
 
         $this->putJson('/api/pacientes/'.$paciente->id, [
             'nombres' => '',
-            'cedula' => '0987654321',
+            'cedula' => '0917654329',
             'fecha_nacimiento' => now()->addDay()->toDateString(),
         ])->assertUnprocessable()
             ->assertJsonValidationErrors(['nombres', 'cedula', 'fecha_nacimiento']);
@@ -82,7 +82,7 @@ class UpdatePacienteTest extends TestCase
         $this->assertDatabaseHas('pacientes', [
             'id' => $paciente->id,
             'nombres' => 'Paciente original',
-            'cedula' => '1234567890',
+            'cedula' => '1234567897',
         ]);
     }
 

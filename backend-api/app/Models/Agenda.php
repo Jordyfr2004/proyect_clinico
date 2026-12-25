@@ -28,6 +28,7 @@ class Agenda extends Model
         'tratamiento',
         'observacion',
         'llegada_en',
+        'atendida_en',
         'no_asistio',
     ];
 
@@ -36,6 +37,7 @@ class Agenda extends Model
         return [
             'fecha' => 'date:Y-m-d',
             'llegada_en' => 'datetime',
+            'atendida_en' => 'datetime',
             'no_asistio' => 'boolean',
         ];
     }

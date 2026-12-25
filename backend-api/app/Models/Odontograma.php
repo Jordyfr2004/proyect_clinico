@@ -14,6 +14,8 @@ class Odontograma extends Model
     protected $fillable = [
         'paciente_id',
         'datos',
+        'actualizado_por_id',
+        'revision',
     ];
 
     protected function casts(): array
@@ -21,6 +23,11 @@ class Odontograma extends Model
         return [
             'datos' => 'array',
         ];
+    }
+
+    public function actualizadoPor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'actualizado_por_id');
     }
 
     public function paciente(): BelongsTo

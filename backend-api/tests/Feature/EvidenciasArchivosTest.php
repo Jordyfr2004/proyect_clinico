@@ -108,6 +108,12 @@ class EvidenciasArchivosTest extends TestCase
         ])->assertCreated()->json('data.id');
         $ruta = EvidenciaClinica::findOrFail($id)->ruta_archivo;
 
+        $this->assertDatabaseHas('acciones_registradas', [
+            'user_id' => $this->doctora->id,
+            'modulo' => 'evidencias_clinicas',
+            'accion' => 'crear',
+            'detalle' => "Registraste un documento para el paciente 001 (evidencia {$id}).",
+        ]);
         $this->deleteJson("/api/evidencias-clinicas/{$id}")->assertOk();
 
         Storage::disk('ftp')->assertMissing($ruta);

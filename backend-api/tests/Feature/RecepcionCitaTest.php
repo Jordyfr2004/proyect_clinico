@@ -31,6 +31,7 @@ class RecepcionCitaTest extends TestCase
             '2026_09_25_164339_add_paciente_id_to_users_table.php',
             '2026_10_02_043042_create_actividads_table.php',
             '2026_10_02_191138_create_agendas_table.php',
+            '2026_12_24_000002_add_attended_at_to_agenda.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
             '2026_10_03_191429_create_accion_registradas_table.php',
             '2026_10_03_050424_create_egresos_table.php',

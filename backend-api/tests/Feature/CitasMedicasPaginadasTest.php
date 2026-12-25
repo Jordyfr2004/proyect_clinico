@@ -171,6 +171,20 @@ class CitasMedicasPaginadasTest extends TestCase
         $this->getJson(self::URL)->assertForbidden();
     }
 
+    public function test_filtra_vencidas_sin_cerrar_citas_ni_incluir_pacientes_en_espera(): void
+    {
+        $this->travelTo(now()->setDate(2026, 10, 5)->setTime(11, 0));
+        $vencida = $this->cita('2026-10-05', '09:00', '10:00');
+        $this->cita('2026-10-05', '12:00', '13:00');
+        $this->cita('2026-10-05', '08:00', '09:00', 'programada', ['llegada_en' => now()->subHours(3)]);
+
+        $this->getJson(self::URL.'&vencidas=1')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $vencida->id)
+            ->assertJsonPath('data.0.estado', 'programada');
+    }
+
     public function test_una_vista_invalida_responde_422(): void
     {
         $this->getJson(self::URL.'&vista=todas')

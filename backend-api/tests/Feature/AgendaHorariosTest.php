@@ -23,6 +23,7 @@ class AgendaHorariosTest extends TestCase
             '2026_09_25_012937_create_pacientes_table.php',
             '2026_09_25_163636_add_username_and_role_to_users_table.php',
             '2026_10_02_191138_create_agendas_table.php',
+            '2026_12_24_000002_add_attended_at_to_agenda.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
             '2026_10_13_191421_create_categorias_servicios_table.php',
             '2026_10_13_191857_create_servicios_consultorio_table.php',
@@ -209,7 +210,7 @@ class AgendaHorariosTest extends TestCase
         $cita = $this->bloque('cita_medica', $paciente->id);
         $cita->update(['diagnostico' => 'Diagnostico', 'tratamiento' => 'Tratamiento']);
 
-        $this->putJson('/api/agenda/'.$cita->id.'/completar', ['precio' => '30.50'])->assertOk();
+        $this->putJson('/api/agenda/'.$cita->id.'/completar', ['precio' => '30.50', 'confirmar_adelanto' => true])->assertOk();
         $this->postJson('/api/agenda/personal', [
             'fecha' => '2026-10-05',
             'hora_inicio' => '10:30',
