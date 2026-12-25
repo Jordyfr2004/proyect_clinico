@@ -14,7 +14,7 @@ vi.mock('./patientService', () => ({ getPatients: vi.fn(), getPatient: vi.fn(), 
 vi.mock('../clinical-history/clinicalHistoryService', () => ({ getClinicalHistoryByPatient: vi.fn(() => Promise.reject({ isAxiosError: true, response: { status: 404 } })) }))
 vi.mock('./odontogramService', async (original) => ({ ...await original<typeof import('./odontogramService')>(), getOdontogram: vi.fn() }))
 
-const patient = { id: 'patient-id', codigo_paciente: '001', nombres: 'Nombre recibido', cedula: '0912345678', telefono: null, direccion: null, fecha_nacimiento: '1990-01-01' }
+const patient = { id: 'patient-id', codigo_paciente: '001', nombres: 'Nombre recibido', cedula: '0912345675', telefono: null, direccion: null, fecha_nacimiento: '1990-01-01' }
 const pageOf = (data: typeof patient[], current_page = 1, last_page = 1) => ({ data, current_page, last_page, per_page: 20, total: data.length, next_page_url: current_page < last_page ? '/pacientes?page=2' : null, prev_page_url: current_page > 1 ? '/pacientes?page=1' : null })
 const httpError = (status: number, message: string) => ({ isAxiosError: true, response: { status, data: { message } } })
 
@@ -59,7 +59,7 @@ describe('patient views', () => {
     expect(screen.getByRole('searchbox', { name: 'Buscar pacientes' })).toBeInTheDocument()
     resolve(pageOf([patient]))
     expect(await screen.findByRole('link', { name: /Nombre recibido/ })).toHaveAttribute('href', '/pacientes/patient-id/historial')
-    expect(screen.getByText('Cédula: 0912345678')).toBeInTheDocument()
+    expect(screen.getByText('Cédula: 0912345675')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Registrar paciente' })).toBeEnabled()
   })
 
@@ -78,12 +78,12 @@ describe('patient views', () => {
     expect(await within(form).findByText('Los nombres son obligatorios.')).toBeInTheDocument()
     expect(within(form).getByText('La cédula es obligatoria.')).toBeInTheDocument()
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.change(within(form).getByLabelText(/Fecha de nacimiento/), { target: { value: '2999-01-01' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     expect(await within(form).findByText('La fecha de nacimiento no puede ser futura.')).toBeInTheDocument()
     expect(createPatient).not.toHaveBeenCalled()
-    fireEvent.click(within(form).getByRole('button', { name: 'Cancelar' }))
+    fireEvent.click(within(form).getByRole('button', { name: 'Cerrar y conservar borrador' }))
     expect(trigger).toHaveFocus()
     expect(screen.queryByRole('form', { name: 'Datos del nuevo paciente' })).not.toBeInTheDocument()
   })
@@ -107,9 +107,9 @@ describe('patient views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
-    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345678', telefono: null, direccion: null, fecha_nacimiento: null }))
+    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345675', telefono: null, direccion: null, fecha_nacimiento: null }))
     expect(await screen.findByText('Paciente registrado correctamente.')).toBeInTheDocument()
     expect(await screen.findByRole('link', { name: /Nombre recibido/ })).toBeInTheDocument()
     expect(getPatients).toHaveBeenCalledTimes(2)
@@ -126,7 +126,7 @@ describe('patient views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     await waitFor(() => expect(createPatient).toHaveBeenCalledTimes(1))
     await waitFor(() => expect(getPatients).toHaveBeenCalledTimes(3))
@@ -140,12 +140,12 @@ describe('patient views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.change(within(form).getByLabelText(/Teléfono/), { target: { value: '0991234567' } })
     fireEvent.change(within(form).getByLabelText(/Dirección/), { target: { value: 'Dirección recibida' } })
     fireEvent.change(within(form).getByLabelText(/Fecha de nacimiento/), { target: { value: '1990-01-01' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
-    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345678', telefono: '0991234567', direccion: 'Dirección recibida', fecha_nacimiento: '1990-01-01' }))
+    await waitFor(() => expect(createPatient).toHaveBeenCalledWith({ nombres: 'Nombre Recibido', cedula: '0912345675', telefono: '0991234567', direccion: 'Dirección recibida', fecha_nacimiento: '1990-01-01' }))
   })
 
   it.each([
@@ -160,7 +160,7 @@ describe('patient views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     expect(await within(form).findByRole('alert')).toHaveTextContent(message)
     expect(screen.queryByRole('link', { name: /Nombre recibido/ })).not.toBeInTheDocument()
@@ -176,7 +176,7 @@ describe('patient views', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Nombre recibido' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345678' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0912345675' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     expect(await within(form).findByRole('button', { name: 'Registrando…' })).toBeDisabled()
     fireEvent.submit(form)
@@ -197,11 +197,11 @@ describe('patient views', () => {
   it.each([
     // El buscador da formato de nombre a las palabras sin números ("mArÍa" → "María"); códigos y cédulas quedan igual.
     ['nombre sin distinguir mayúsculas', 'mArÍa', 'patient-name', 'María'],
-    ['cédula', '0912345678', 'patient-name', '0912345678'],
+    ['cédula', '0912345675', 'patient-name', '0912345675'],
     ['código', 'COD-002', 'patient-code', 'COD-002'],
   ])('searches the backend by %s and renders its page', async (_kind, query, expectedId, sent) => {
     const first = { ...patient, id: 'patient-name', codigo_paciente: 'COD-001', nombres: 'María López' }
-    const second = { ...patient, id: 'patient-code', codigo_paciente: 'COD-002', nombres: 'Ana Ruiz', cedula: '0987654321' }
+    const second = { ...patient, id: 'patient-code', codigo_paciente: 'COD-002', nombres: 'Ana Ruiz', cedula: '0917654329' }
     vi.mocked(getPatients).mockResolvedValueOnce(pageOf([first, second])).mockResolvedValueOnce(pageOf([expectedId === 'patient-name' ? first : second]))
     render(<MemoryRouter><PatientsPage/></MemoryRouter>)
     expect(await screen.findByRole('link', { name: /María López/ })).toBeInTheDocument()
@@ -239,12 +239,12 @@ describe('patient views', () => {
     expect(await screen.findByRole('heading', { name: 'Nombre recibido' })).toBeInTheDocument()
     expect(getPatient).toHaveBeenCalledWith('patient-id', expect.any(AbortSignal))
     const tabs = screen.getByRole('navigation', { name: 'Secciones del expediente' })
-    expect(within(tabs).getAllByRole('link')).toHaveLength(3)
+    expect(within(tabs).getAllByRole('link')).toHaveLength(4)
     expect(within(tabs).getByRole('link', { name: 'Historial clínico' })).toBeInTheDocument()
     expect(within(tabs).getByRole('link', { name: 'Diagnósticos' })).toBeInTheDocument()
     expect(within(tabs).getByRole('link', { name: 'Evidencias clínicas' })).toBeInTheDocument()
     expect(within(tabs).queryByRole('link', { name: 'Recetas' })).not.toBeInTheDocument()
-    expect(within(tabs).queryByText(/Planes|Tratamientos|Odontograma|Resumen/)).not.toBeInTheDocument()
+    expect(within(tabs).queryByText(/Planes|Tratamientos|Resumen/)).not.toBeInTheDocument()
   })
 
   it('keeps Tratamientos and Odontograma inside Diagnósticos, including legacy links', async () => {
@@ -264,7 +264,7 @@ describe('patient views', () => {
     fireEvent.change(within(detail).getByRole('textbox', { name: 'Observación' }), { target: { value: 'Ejemplo local' } })
     expect(screen.getByText('1 pieza marcada')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Guardar odontograma' })).toBeEnabled()
-    expect(within(screen.getByRole('navigation', { name: 'Secciones del expediente' })).getAllByRole('link')).toHaveLength(3)
+    expect(within(screen.getByRole('navigation', { name: 'Secciones del expediente' })).getAllByRole('link')).toHaveLength(4)
   })
 
   it('opens Odontograma first when Diagnósticos has no explicit apartado', async () => {
@@ -321,8 +321,8 @@ describe('patient views', () => {
     const header = screen.getByRole('region', { name: 'Resumen del paciente' })
     expect(within(header).getByRole('heading', { level: 1 })).toHaveTextContent('Nombre recibido')
     expect(header).toHaveTextContent('Código 001')
-    expect(header).toHaveTextContent('C.I. 0912345678')
-    expect(facts).not.toHaveTextContent('0912345678')
+    expect(header).toHaveTextContent('C.I. 0912345675')
+    expect(facts).not.toHaveTextContent('0912345675')
     expect(facts).not.toHaveTextContent('Nombre recibido')
   })
 
@@ -343,7 +343,7 @@ describe('patient views', () => {
     expect(await screen.findByRole('heading', { name: 'Paciente no encontrado' })).toBeInTheDocument()
   })
 
-  it.each(['doctora', 'asistente'] as const)('edits patient fields as %s and refetches the backend record', async (role) => {
+  it.each(['doctora', 'asistente'] as const)('edits patient fields as %s and uses the confirmed backend response', async (role) => {
     const refreshed = { ...patient, nombres: 'Nombre actualizado' }
     vi.mocked(getPatient).mockResolvedValueOnce(patient).mockResolvedValueOnce(refreshed)
     vi.mocked(updatePatient).mockResolvedValue({ message: 'Paciente actualizado correctamente.', patient: refreshed })
@@ -355,7 +355,7 @@ describe('patient views', () => {
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar cambios' }))
     await waitFor(() => expect(updatePatient).toHaveBeenCalledWith('patient-id', { nombres: 'Nombre Actualizado' }))
     expect(await screen.findByRole('heading', { name: 'Nombre actualizado' })).toBeInTheDocument()
-    expect(getPatient).toHaveBeenCalledTimes(2)
+    expect(getPatient).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 

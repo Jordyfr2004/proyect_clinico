@@ -11,10 +11,10 @@ afterEach(() => {
 })
 
 describe('clinicalHistoryService', () => {
-  it('loads the confirmed patient-specific path and ignores extra timestamps', async () => {
+  it('loads the confirmed patient-specific path and keeps recorded timestamps', async () => {
     apiClient.defaults.baseURL = 'https://api.clinica.test/api'
     const get = vi.spyOn(apiClient, 'get').mockResolvedValue({ data: { data: { ...history, created_at: '2026-10-01' } } })
-    expect(await getClinicalHistoryByPatient('patient-id')).toEqual(history)
+    expect(await getClinicalHistoryByPatient('patient-id')).toEqual({ ...history, created_at: '2026-10-01' })
     expect(get).toHaveBeenCalledExactlyOnceWith('/historiales-clinicos/paciente/patient-id')
   })
 

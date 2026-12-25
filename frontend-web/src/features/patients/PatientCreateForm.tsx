@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { Button } from '../../components/ui/Button'
+import { discardChangesOptions, useConfirmDialog } from '../../components/ui/useConfirmDialog'
 import { Notice } from '../../components/ui/Notice'
 import { createPatientSchema, patientFormFields, type CreatePatientFormValues } from './createPatientSchema'
 import { useServerFieldErrors, type ServerFieldErrors } from '../../utils/serverValidation'
@@ -23,6 +24,7 @@ type PatientCreateFormProps = {
 }
 
 export function PatientCreateForm({ onCreate, onCancel, error, fieldErrors, draft, onDiscardDraft, registerValuesReader }: PatientCreateFormProps) {
+  const { confirm, dialog } = useConfirmDialog()
   const { register, handleSubmit, setError, reset, getValues, formState: { errors, isSubmitting, isDirty } } = useForm<CreatePatientFormValues>({
     resolver: zodResolver(createPatientSchema),
     defaultValues: draft ?? emptyPatientForm,
@@ -33,6 +35,12 @@ export function PatientCreateForm({ onCreate, onCancel, error, fieldErrors, draf
     registerValuesReader?.(getValues)
     return () => registerValuesReader?.(null)
   }, [getValues, registerValuesReader])
+
+  const discard = async () => {
+    if (hasPatientDraft(getValues()) && !(await confirm(discardChangesOptions('Se borrarán los datos del registro en curso.', 'Descartar borrador')))) return
+    reset(emptyPatientForm)
+    onDiscardDraft?.()
+  }
 
   const submit = async (values: CreatePatientFormValues) => {
     await onCreate({
@@ -48,7 +56,7 @@ export function PatientCreateForm({ onCreate, onCancel, error, fieldErrors, draf
     <div id="patient-create-panel">
       {hasPatientDraft(draft) ? (
         <Notice className="mb-5" tone="info">
-          Se recuperaron los datos que escribiste antes de cerrar. <button className="patients-inline-action" onClick={() => { reset(emptyPatientForm); onDiscardDraft?.() }} type="button">Empezar de nuevo</button>
+          Borrador recuperado. Se conserva durante esta sesión del directorio.
         </Notice>
       ) : null}
       <p className="admin-meta text-sm">Los campos marcados con <span aria-hidden="true" className="admin-field-required">*</span><span className="sr-only">asterisco</span> son obligatorios.</p>
@@ -56,10 +64,12 @@ export function PatientCreateForm({ onCreate, onCancel, error, fieldErrors, draf
         <PatientFormFields errors={errors} idPrefix="new-patient" register={register} saving={isSubmitting}/>
         {error ? <Notice className="mt-5" tone="error">{error}</Notice> : null}
         <div className="patients-form-actions">
-          <Button disabled={isSubmitting} onClick={onCancel} variant="secondary">Cancelar</Button>
+          <Button disabled={isSubmitting} onClick={onCancel} variant="secondary">{hasPatientDraft(draft) || isDirty ? "Cerrar y conservar borrador" : "Cancelar"}</Button>
+          {hasPatientDraft(draft) || isDirty ? <Button disabled={isSubmitting} onClick={() => { void discard() }} variant="ghost">Descartar borrador</Button> : null}
           <Button loading={isSubmitting} type="submit">{isSubmitting ? 'Registrando…' : 'Guardar paciente'}</Button>
         </div>
       </form>
+      {dialog}
     </div>
   )
 }

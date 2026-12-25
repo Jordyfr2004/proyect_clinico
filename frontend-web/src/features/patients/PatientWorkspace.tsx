@@ -71,9 +71,8 @@ function PatientDetail({ patientId }: { patientId: string }) {
     setEditFieldErrors(null)
     setSuccess(null)
     try {
-      await updatePatient(patientId, values)
-      const refreshed = await getPatient(patientId)
-      setState({ kind: 'ready', patient: refreshed })
+      const { patient } = await updatePatient(patientId, values)
+      setState({ kind: 'ready', patient })
       setSuccess('Paciente actualizado correctamente.')
       setEditing(false)
       editTrigger.current?.focus()

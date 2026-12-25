@@ -3,7 +3,7 @@ import { apiClient } from '../../services/apiClient'
 export type JsonObject = { [key: string]: z.infer<ReturnType<typeof z.json>> }
 export type ToothDraft = { condition: 'sano' | 'caries' | 'restauracion' | 'ausente' | 'pendiente'; note: string }
 const jsonData = z.union([z.record(z.string(), z.json()), z.array(z.json())])
-const chartSchema = z.object({ id: z.string().min(1), paciente_id: z.string().min(1), datos: jsonData })
+const chartSchema = z.object({ id: z.string().min(1), paciente_id: z.string().min(1), datos: jsonData, revision: z.string().nullish(), updated_at: z.string().nullish(), actualizado_por: z.object({ name: z.string() }).nullish() })
 export type Odontogram = z.infer<typeof chartSchema>
 const object = (value: unknown): value is JsonObject => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 // Laravel (ConvertEmptyStringsToNull) guarda una observación vacía como null: se interpreta como texto vacío.
@@ -34,12 +34,14 @@ export async function getOdontogram(patientId: string, signal?: AbortSignal): Pr
  if (response.odontograma && response.odontograma.paciente_id !== patientId) throw new Error('Paciente no coincide')
  return response.odontograma
 }
-export async function saveOdontogram(patientId: string, datos: JsonObject): Promise<Odontogram> {
- const { data } = await apiClient.put<unknown>(path(patientId), { datos })
+export async function saveOdontogram(patientId: string, datos: JsonObject, revision?: string): Promise<Odontogram> {
+ const config = revision ? { headers: { 'X-Odontogram-Revision': revision } } : undefined
+ const { data } = config ? await apiClient.put<unknown>(path(patientId), { datos }, config) : await apiClient.put<unknown>(path(patientId), { datos })
  const chart = z.object({ data: chartSchema.extend({ paciente_id: z.literal(patientId) }) }).parse(data).data
  return chart
 }
-export async function deleteOdontogram(patientId: string): Promise<string> {
- const { data } = await apiClient.delete<unknown>(path(patientId))
+export async function deleteOdontogram(patientId: string, revision?: string): Promise<string> {
+ const config = revision ? { headers: { 'X-Odontogram-Revision': revision } } : undefined
+ const { data } = config ? await apiClient.delete<unknown>(path(patientId), config) : await apiClient.delete<unknown>(path(patientId))
  return z.object({ message: z.string() }).parse(data).message
 }

@@ -11,6 +11,7 @@ const agendaEntrySchema = z.object({
   // Servicio del catálogo vinculado a la cita: de él salen la duración, la actividad y el precio.
   servicio_id: z.string().nullable().optional(),
   // Recepción: hora de llegada del paciente e inasistencia (la cita queda cancelada con esta marca).
+  atendida_en: z.string().nullish(),
   llegada_en: z.string().nullable().optional(),
   no_asistio: z.boolean().nullable().optional(),
   servicio: z.object({ id: z.string(), nombre: z.string(), precio: z.string().nullable(), duracion_minutos: z.number().nullable() }).nullable().optional(),
@@ -34,12 +35,18 @@ export type PersonalEntryPayload = AgendaSlot & { descripcion: string }
 export type MedicalAppointmentPayload = AgendaSlot & { descripcion: string | null; servicio_id?: string | null } & ({ codigo_paciente: string; nombre_reserva?: never } | { nombre_reserva: string; codigo_paciente?: never })
 export type AgendaUpdatePayload = Partial<AgendaSlot & { descripcion: string | null; servicio_id: string | null }>
 export type ClinicalDataPayload = { diagnostico: string; tratamiento: string; observacion: string | null }
-export type CompleteAppointmentPayload = { actividad: string; precio: number }
+export type CompleteAppointmentPayload = { actividad: string; precio: number; confirmar_adelanto?: boolean }
 /** Atender en un solo paso: datos clínicos (solo paciente registrado), servicio y cobro. */
 export type AttendAppointmentPayload = CompleteAppointmentPayload & { servicio_id: string | null; diagnostico?: string; tratamiento?: string; observacion?: string | null }
 
 function requireApiBaseUrl() {
   if (!apiClient.defaults.baseURL) throw new Error('VITE_API_BASE_URL is not configured')
+}
+
+export async function getMedicalAppointment(id: string, signal?: AbortSignal): Promise<AgendaEntry> {
+  requireApiBaseUrl()
+  const { data } = await apiClient.get<unknown>('/agenda/' + encodeURIComponent(id), { signal })
+  return z.object({ data: agendaEntrySchema.extend({ id: z.literal(id), tipo: z.literal('cita_medica') }) }).parse(data).data
 }
 
 export async function getAgendaMonth(mes: number, anio: number, signal?: AbortSignal): Promise<AgendaEntry[]> {
@@ -51,7 +58,7 @@ export async function getAgendaMonth(mes: number, anio: number, signal?: AbortSi
 // Pantalla de citas médicas: listado paginado por el servidor (20 por página), ordenado por horario.
 // 'por_atender' = programadas; las completadas y canceladas no se borran, se consultan en su propia vista.
 export type MedicalView = 'por_atender' | 'completada' | 'cancelada'
-export type MedicalAppointmentsParams = { vista: MedicalView; mes: number; anio: number; fecha?: string; buscar?: string; page?: number }
+export type MedicalAppointmentsParams = { vista: MedicalView; mes: number; anio: number; fecha?: string; buscar?: string; vencidas?: 1; page?: number }
 const medicalAppointmentsSchema = z.object({
   data: z.array(agendaEntrySchema),
   current_page: z.number(), last_page: z.number(), per_page: z.number(), total: z.number(),

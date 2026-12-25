@@ -24,3 +24,11 @@ export function formatFileSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${sizeFormatter.format(bytes / 1024)} KB`
   return `${sizeFormatter.format(bytes / (1024 * 1024))} MB`
 }
+
+const clinicDateFormat = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Guayaquil', year: 'numeric', month: '2-digit', day: '2-digit' })
+
+export function clinicDateKey(value: string | Date): string | null {
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) return value
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? null : clinicDateFormat.format(date)
+}

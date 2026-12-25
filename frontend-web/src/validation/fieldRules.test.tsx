@@ -20,7 +20,7 @@ beforeEach(() => {
   vi.resetAllMocks()
 })
 
-const validPatient: CreatePatientFormValues = { nombres: 'María José Pérez-Loor', cedula: '1312345678', telefono: '0991234567', direccion: 'Manta', fecha_nacimiento: '1990-05-01' }
+const validPatient: CreatePatientFormValues = { nombres: 'María José Pérez-Loor', cedula: '1312345679', telefono: '0991234567', direccion: 'Manta', fecha_nacimiento: '1990-05-01' }
 const firstError = (result: ReturnType<typeof createPatientSchema.safeParse>, field: string) => result.success ? undefined : result.error.issues.find((issue) => issue.path[0] === field)?.message
 
 describe('reglas de los campos (mismas que el backend)', () => {
@@ -36,17 +36,23 @@ describe('reglas de los campos (mismas que el backend)', () => {
     ['nombres', 'Ana <b>', FIELD_MESSAGES.nombre],
     ['nombres', 'Al', 'Los nombres deben tener al menos 3 caracteres.'],
     ['nombres', 'a'.repeat(101), 'Los nombres deben tener como máximo 100 caracteres.'],
-    ['cedula', '131234567', FIELD_MESSAGES.cedula],
-    ['cedula', '13123456789', FIELD_MESSAGES.cedula],
-    ['cedula', '13123A5678', FIELD_MESSAGES.cedula],
-    ['telefono', '09912abc67', FIELD_MESSAGES.telefono],
-    ['telefono', '12345', FIELD_MESSAGES.telefono],
-    // El backend publicado (DatosPersona) exige exactamente 10 dígitos: un fijo de 7 se rechaza.
-    ['telefono', '2345678', FIELD_MESSAGES.telefono],
-    ['telefono', '09912345678', FIELD_MESSAGES.telefono],
+    ['cedula', '131234567', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.'],
+    ['cedula', '13123456789', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.'],
+    ['cedula', '0000000000', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.'],
+    ['telefono', '09912abc67', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.'],
+    ['telefono', '12345', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.'],
+    ['telefono', '0000000000', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.'],
+    ['cedula', '1312345678', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.'],
+    ['telefono', '09912345678', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.'],
     ['direccion', 'a'.repeat(256), FIELD_MESSAGES.direccionMax],
   ])('rejects %s = %j', (field, value, message) => {
     expect(firstError(createPatientSchema.safeParse({ ...validPatient, [field]: value }), field)).toBe(message)
+  })
+
+  it('normalizes foreign documents and local or international contact numbers', () => {
+    expect(createPatientSchema.parse({ ...validPatient, cedula: ' ab-12345 ', telefono: '+593 (99) 123-4567' })).toMatchObject({ cedula: 'AB-12345', telefono: '+593991234567' })
+    expect(createPatientSchema.parse({ ...validPatient, telefono: '2 345 678' }).telefono).toBe('2345678')
+    expect(createPatientSchema.safeParse({ ...validPatient, fecha_nacimiento: '2001-02-29' }).success).toBe(false)
   })
 
   it('login allows staff usernames and cédulas but no spaces or special characters', () => {
@@ -70,17 +76,17 @@ function PatientFieldsHarness({ onValid }: { onValid: (values: CreatePatientForm
 }
 
 describe('formulario del paciente', () => {
-  it('does not let letters into cédula or phone and caps their length while typing or pasting', () => {
+  it('accepts foreign document characters and formatted phones for validation on submit', () => {
     render(<PatientFieldsHarness onValid={() => {}}/>)
     const cedula = screen.getByLabelText(/Cédula/)
     const telefono = screen.getByLabelText(/Teléfono/)
     fireEvent.change(cedula, { target: { value: '13a12b345678999' } })
     fireEvent.change(telefono, { target: { value: '099-abc-123 4567' } })
-    expect(cedula).toHaveValue('1312345678')
-    expect(telefono).toHaveValue('0991234567')
-    expect(cedula).toHaveAttribute('maxlength', '10')
-    expect(cedula).toHaveAttribute('inputmode', 'numeric')
-    expect(telefono).toHaveAttribute('maxlength', '10')
+    expect(cedula).toHaveValue('13a12b345678999')
+    expect(telefono).toHaveValue('099-abc-123 4567')
+    expect(cedula).toHaveAttribute('maxlength', '20')
+    expect(cedula).toHaveAttribute('inputmode', 'text')
+    expect(telefono).toHaveAttribute('maxlength', '30')
   })
 
   it('removes numbers and symbols from the name', () => {
@@ -98,8 +104,8 @@ describe('formulario del paciente', () => {
     fireEvent.change(screen.getByLabelText(/Cédula/), { target: { value: '13123' } })
     fireEvent.change(screen.getByLabelText(/Teléfono/), { target: { value: '0991' } })
     fireEvent.click(screen.getByRole('button', { name: 'Guardar' }))
-    expect(await screen.findByText(FIELD_MESSAGES.cedula)).toBeInTheDocument()
-    expect(screen.getByText(FIELD_MESSAGES.telefono)).toBeInTheDocument()
+    expect(await screen.findByText('Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.')).toBeInTheDocument()
+    expect(screen.getByText('Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.')).toBeInTheDocument()
     expect(onValid).not.toHaveBeenCalled()
   })
 })

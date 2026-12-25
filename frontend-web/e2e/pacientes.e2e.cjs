@@ -11,6 +11,11 @@ async function main() {
   const errors = []
   const track = (page) => { page.on('pageerror', (e) => errors.push(e.message)); page.on('response', (r) => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.url()}`) }) }
   const sfx = String(Date.now()).slice(-6)
+  const nameSuffix = [...sfx].map((digit) => String.fromCharCode(65 + Number(digit))).join('').toLowerCase()
+  const createdName = 'Paciente E2e Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1)
+  const existingDocument = 'QA-LUCIA-001'
+  const fixture = await api('POST', '/pacientes', { nombres: 'Lucía Ficticia Mora', cedula: existingDocument }, token)
+  if (fixture.status !== 201 && fixture.status !== 422) throw new Error('No se pudo preparar el paciente ficticio.')
 
   // 1. Inicio de sesión real de ambos roles.
   for (const role of ['doctora', 'asistente']) {
@@ -41,7 +46,7 @@ async function main() {
   await page.keyboard.press('/')
   check('atajo «/» enfoca el buscador', await search.evaluate((el) => el === document.activeElement))
   const until = (fn, timeout = 10000) => page.waitForFunction(fn, null, { timeout }).then(() => true, () => false)
-  await search.fill('0900000011')
+  await search.fill(existingDocument)
   check('búsqueda por cédula devuelve 1 resultado', await until(() => { const rows = document.querySelectorAll('.patients-row'); return rows.length === 1 && rows[0].textContent.includes('Lucía Ficticia Mora') }))
   await search.fill('002')
   check('búsqueda por código incluye 002', await until(() => document.querySelector('.patients-list')?.textContent.includes('Código: 002') ?? false))
@@ -73,8 +78,8 @@ async function main() {
   await dialog.getByRole('button', { name: 'Guardar paciente' }).click()
   check('validación local: nombres y cédula obligatorios', await dialog.getByText('Los nombres son obligatorios.').isVisible() && await dialog.getByText('La cédula es obligatoria.').isVisible())
   check('foco en el primer campo con error', await dialog.getByLabel('Nombres').evaluate((el) => el === document.activeElement))
-  await dialog.getByLabel('Nombres').fill(`Paciente E2E Ficticio ${sfx}`)
-  await dialog.getByLabel('Cédula').fill('0900000011')
+  await dialog.getByLabel('Nombres').fill(createdName)
+  await dialog.getByLabel('Cédula').fill(existingDocument)
   await dialog.getByRole('button', { name: 'Guardar paciente' }).click()
   await dialog.locator('#new-patient-cedula-error').waitFor({ timeout: 15000 })
   const cedula = dialog.getByLabel('Cédula')
@@ -83,8 +88,8 @@ async function main() {
   await page.keyboard.press('Escape'); await settle(page)
   check('Escape cierra y devuelve el foco al disparador', !(await dialog.isVisible()) && await trigger.evaluate((el) => el === document.activeElement))
   await trigger.click()
-  check('borrador conservado al reabrir', (await dialog.getByLabel('Nombres').inputValue()) === `Paciente E2E Ficticio ${sfx}` && await dialog.getByText('Se recuperaron los datos').isVisible())
-  const newCedula = `0980${sfx}`
+  check('borrador conservado al reabrir', (await dialog.getByLabel('Nombres').inputValue()) === createdName && await dialog.getByText(/Borrador recuperado/).isVisible())
+  const newCedula = `QA-ALTA-${sfx}`
   await dialog.getByLabel('Cédula').fill(newCedula)
   await dialog.getByLabel('Teléfono').fill(`0980${sfx}`)
   let posts = 0
@@ -97,7 +102,7 @@ async function main() {
   check('doble clic: un solo POST /pacientes', posts === 1, { posts })
   check('registro exitoso: aviso, diálogo cerrado y foco en el disparador', (await page.getByRole('status').filter({ hasText: /registrado/i }).count()) + (await page.getByText('Paciente registrado correctamente.').count()) > 0 && !(await dialog.isVisible()) && await trigger.evaluate((el) => el === document.activeElement))
   const firstRow = page.locator('.patients-row').first()
-  const appearedFirst = await firstRow.filter({ hasText: `Paciente E2E Ficticio ${sfx}` }).waitFor({ timeout: 10000 }).then(() => true, () => false)
+  const appearedFirst = await firstRow.filter({ hasText: createdName }).waitFor({ timeout: 10000 }).then(() => true, () => false)
   check('el nuevo paciente aparece primero y resaltado en el listado', appearedFirst && /patients-row-new/.test(await firstRow.getAttribute('class')))
   const after = await metric()
   check('Dashboard: indicador de pacientes +1', after === before + 1, { before, after })
@@ -105,7 +110,7 @@ async function main() {
   // 6. Expediente: navegación, edición, persistencia, cambios sin guardar y foco.
   await page.goto(`${BASE}/pacientes`); await settle(page)
   await page.locator('.patients-row').first().click(); await settle(page)
-  check('acceso al expediente desde el listado', await page.getByRole('heading', { level: 1, name: `Paciente E2E Ficticio ${sfx}` }).waitFor({ timeout: 10000 }).then(() => true, () => false))
+  check('acceso al expediente desde el listado', await page.getByRole('heading', { level: 1, name: createdName }).waitFor({ timeout: 10000 }).then(() => true, () => false))
   const tabs = page.getByRole('navigation', { name: 'Secciones del expediente' })
   for (const [label, path] of [['Diagnósticos', '/diagnosticos'], ['Evidencias clínicas', '/radiografias'], ['Historial clínico', '/historial']]) {
     await tabs.getByRole('link', { name: label }).click(); await settle(page)
@@ -158,7 +163,7 @@ async function main() {
   await page.route('**/api/pacientes', (route) => route.request().method() === 'POST' ? route.abort() : route.continue())
   await trigger.click()
   await dialog.getByRole('button', { name: 'Empezar de nuevo' }).click().catch(() => {})
-  await dialog.getByLabel('Nombres').fill('Paciente Sin Conexión Ficticio'); await dialog.getByLabel('Cédula').fill(`0981${sfx}`)
+  await dialog.getByLabel('Nombres').fill('Paciente Sin Conexión Ficticio'); await dialog.getByLabel('Cédula').fill(`QA-OFFLINE-${sfx}`)
   await dialog.getByRole('button', { name: 'Guardar paciente' }).click()
   await dialog.getByText('No fue posible comunicarse con el servidor').waitFor({ timeout: 15000 }).catch(() => {})
   check('sin conexión al registrar: mensaje claro y datos conservados', await dialog.getByText('No fue posible comunicarse con el servidor').isVisible() && (await dialog.getByLabel('Nombres').inputValue()) === 'Paciente Sin Conexión Ficticio')
@@ -172,12 +177,12 @@ async function main() {
   await lp.goto(`${BASE}/pacientes`); await settle(lp)
   const lpTrigger = lp.getByRole('button', { name: 'Registrar paciente', exact: true })
   await lpTrigger.click()
-  await lp.getByRole('dialog').getByLabel('Nombres').fill(`Borrador Ficticio ${sfx}`)
+  await lp.getByRole('dialog').getByLabel('Nombres').fill('Borrador Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1))
   await lp.keyboard.press('Escape'); await settle(lp, 200)
   const storage = await lp.evaluate(() => JSON.stringify({ ...localStorage, ...sessionStorage }))
-  check('borrador fuera de localStorage y sessionStorage', !storage.includes(`Borrador Ficticio ${sfx}`))
+  check('borrador fuera de localStorage y sessionStorage', !storage.includes('Borrador Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1)))
   await lpTrigger.click()
-  check('borrador disponible en la misma sesión', (await lp.getByRole('dialog').getByLabel('Nombres').inputValue()) === `Borrador Ficticio ${sfx}`)
+  check('borrador disponible en la misma sesión', (await lp.getByRole('dialog').getByLabel('Nombres').inputValue()) === 'Borrador Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1))
   await lp.keyboard.press('Escape'); await settle(lp, 200)
   await lp.getByRole('button', { name: /Asistente Ficticia/ }).click()
   await lp.getByRole('menuitem', { name: 'Cerrar sesión' }).or(lp.getByRole('button', { name: 'Cerrar sesión' })).first().click()
@@ -207,7 +212,7 @@ async function main() {
   check('sin errores JS ni respuestas 5xx', errors.length === 0, errors)
   await browser.close()
   // Limpieza: el paciente de prueba queda en la base desechable (el contrato no publica DELETE de pacientes).
-  const ok = rec.save({ api: API, pacienteCreado: `Paciente E2E Ficticio ${sfx}` })
+  const ok = rec.save({ api: API, pacienteCreado: createdName })
   process.exit(ok ? 0 : 1)
 }
 

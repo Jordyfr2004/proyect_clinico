@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { patientSchema } from '../features/patients/createPatientSchema'
 import { applyFormat, onlyDigits, titleCaseName, titleCaseSearch, trimName } from './personFormat'
 
-const valid = { nombres: 'Juan Mero', cedula: '0912345678', telefono: '0987654321', direccion: '', fecha_nacimiento: '' }
+const valid = { nombres: 'Juan Mero', cedula: '0912345675', telefono: '0987654321', direccion: '', fecha_nacimiento: '' }
 
 describe('formato de datos de personas', () => {
   it('pone cada palabra del nombre con mayúscula inicial', () => {
@@ -44,9 +44,9 @@ describe('reglas del formulario de paciente', () => {
     expect(result.success && result.data.nombres).toBe('Juan Mero')
   })
 
-  it('exige cédula y teléfono de 10 dígitos y nombres de 3 a 100 caracteres', () => {
-    expect(errors({ cedula: '091234567' }).cedula).toBe('La cédula debe tener exactamente 10 dígitos numéricos.')
-    expect(errors({ telefono: '09876' }).telefono).toBe('El teléfono debe tener exactamente 10 dígitos numéricos.')
+  it('valida el documento, el contacto y la longitud de los nombres', () => {
+    expect(errors({ cedula: '091234567' }).cedula).toBe('Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.')
+    expect(errors({ telefono: '09876' }).telefono).toBe('Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.')
     expect(errors({ nombres: 'Al' }).nombres).toBe('Los nombres deben tener al menos 3 caracteres.')
     expect(errors({ nombres: 'a'.repeat(101) }).nombres).toBe('Los nombres deben tener como máximo 100 caracteres.')
     expect(errors({ telefono: '' })).toEqual({})

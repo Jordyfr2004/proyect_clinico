@@ -47,7 +47,7 @@ function renderDashboard(role: UserRole) {
 
 function LocationProbe() {
   const location = useLocation()
-  return <output data-testid="dashboard-location">{location.pathname}:{location.state?.dashboardAction ?? ''}</output>
+  return <output data-testid="dashboard-location">{location.pathname}{location.search}:{location.state?.dashboardAction ?? ''}</output>
 }
 
 describe('DashboardPage', () => {
@@ -55,20 +55,20 @@ describe('DashboardPage', () => {
     vi.mocked(getAgendaMonth).mockResolvedValue([{ ...appointment, paciente_id: null, paciente: null, nombre_reserva: 'Ana Reserva' }])
     renderDashboard('doctora')
     expect(await screen.findByText('Ana Reserva')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Ver cita de Ana Reserva' })).toHaveAttribute('href', '/citas-medicas')
+    expect(screen.getByRole('link', { name: 'Ver cita de Ana Reserva' })).toHaveAttribute('href', expect.stringMatching(/^\/citas-medicas\?cita=/))
   })
 
   it.each([
-    ['Citas programadas', '/citas-medicas'],
+    ['Citas programadas', /^\/citas-medicas\?fecha=/],
     ['Pacientes registrados', '/pacientes'],
     ['Saldo del mes', '/caja'],
-    ['Actividades', '/actividades'],
+    ['Actividades', /^\/actividades\?mes=/],
   ])('navigates from the entire %s metric card to %s even when its value is zero', async (label, path) => {
     renderDashboard('doctora')
     const card = screen.getByRole('region', { name: label })
     expect(await within(card).findByText(label === 'Saldo del mes' ? '$0.00' : '0')).toBeInTheDocument()
     const link = within(card).getByRole('link', { name: `Abrir ${label}` })
-    expect(link).toHaveAttribute('href', path)
+    expect(link).toHaveAttribute('href', typeof path === 'string' ? path : expect.stringMatching(path))
     fireEvent.click(link)
     expect(screen.getByTestId('dashboard-location')).toHaveTextContent(path)
   })

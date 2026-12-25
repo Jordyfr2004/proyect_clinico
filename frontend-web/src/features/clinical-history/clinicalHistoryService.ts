@@ -12,6 +12,8 @@ const historyFieldsSchema = z.object({
 const clinicalHistorySchema = historyFieldsSchema.extend({
   id: z.string().min(1),
   paciente_id: z.string().min(1),
+  created_at: z.string().nullish(),
+  updated_at: z.string().nullish(),
 })
 
 const historyResponseSchema = z.object({ data: clinicalHistorySchema })

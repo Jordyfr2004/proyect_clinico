@@ -42,10 +42,10 @@ async function main() {
   const sql = (q) => psql(env, q)
   const doc = await apiToken('doctora')
   const asis = await apiToken('asistente')
-  const patientId = sql("SELECT id FROM pacientes WHERE cedula = '0971710072' LIMIT 1") || null
+  const patientId = sql("SELECT id FROM pacientes WHERE cedula = 'QA-EVID-0072' LIMIT 1") || null
   let pid = patientId
   if (!pid) {
-    const created = await api('POST', '/pacientes', { nombres: 'Tomás Ficticio Evidencias', cedula: '0971710072', telefono: '0990000072', direccion: 'Dirección ficticia 72', fecha_nacimiento: '1990-01-01' }, doc)
+    const created = await api('POST', '/pacientes', { nombres: 'Tomás Ficticio Evidencias', cedula: 'QA-EVID-0072', telefono: '0990000072', direccion: 'Dirección ficticia 72', fecha_nacimiento: '1990-01-01' }, doc)
     pid = unwrap(created.data)?.id
     check('paciente ficticio creado para las evidencias', created.status === 201 && pid, `HTTP ${created.status}`)
   }

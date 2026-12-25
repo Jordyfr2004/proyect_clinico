@@ -2,7 +2,7 @@ import type { FieldErrors, UseFormRegister } from 'react-hook-form'
 import { FormField } from '../../components/ui/FormField'
 import type { CreatePatientFormValues } from './createPatientSchema'
 import { FIELD_LIMITS, formatName } from '../../validation/fieldRules'
-import { formatOnChange, onlyDigits } from '../../utils/personFormat'
+import { formatOnChange } from '../../utils/personFormat'
 
 type PatientFormFieldsProps = {
   /** Prefijo de los id (`new-patient`, `edit-patient`); los errores se asocian como `<prefijo>-<campo>-error`. */
@@ -40,14 +40,14 @@ export function PatientFormFields({ idPrefix, register, errors, saving = false }
         <legend className="patients-form-legend">Identificación</legend>
         <div className="patients-form-grid">
           {field('nombres', 'Nombres', { required: true, maxLength: FIELD_LIMITS.nombre, format: formatName, hint: 'Solo letras y espacios. Ejemplo: Juan Mero.', className: 'sm:col-span-2', initial: true })}
-          {field('cedula', 'Cédula', { required: true, maxLength: FIELD_LIMITS.cedula, inputMode: 'numeric', format: onlyDigits, hint: '10 dígitos. No puede repetirse en otro paciente.' })}
+          {field('cedula', 'Cédula', { required: true, maxLength: 20, inputMode: 'text', hint: 'Cédula ecuatoriana o documento extranjero alfanumérico.' })}
           {field('fecha_nacimiento', 'Fecha de nacimiento', { type: 'date', hint: 'No puede ser una fecha futura.' })}
         </div>
       </fieldset>
       <fieldset className="patients-form-group">
         <legend className="patients-form-legend">Contacto</legend>
         <div className="patients-form-grid">
-          {field('telefono', 'Teléfono', { type: 'tel', maxLength: FIELD_LIMITS.telefono, inputMode: 'numeric', format: onlyDigits, hint: '10 dígitos.' })}
+          {field('telefono', 'Teléfono', { type: 'tel', maxLength: 30, inputMode: 'tel', hint: 'Celular, fijo o número internacional con +.' })}
           {field('direccion', 'Dirección', { maxLength: FIELD_LIMITS.direccion })}
         </div>
       </fieldset>

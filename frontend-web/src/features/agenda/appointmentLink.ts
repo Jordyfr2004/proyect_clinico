@@ -8,6 +8,10 @@ export function appointmentLinkState(entry: Pick<AgendaEntry, 'id' | 'fecha'> & 
   return { cita: { id: entry.id, fecha: entry.fecha ?? null, estado: entry.estado ?? null } }
 }
 
+export function appointmentLink(entry: { id: string }): string {
+  return '/citas-medicas?' + new URLSearchParams({ cita: entry.id })
+}
+
 const estados = ['pendiente', 'programada', 'cancelada', 'completada'] as const
 
 export function readAppointmentFocus(state: unknown): AppointmentFocus | null {

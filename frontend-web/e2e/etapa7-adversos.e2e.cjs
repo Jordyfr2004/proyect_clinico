@@ -156,7 +156,7 @@ async function main() {
       await page.getByRole('button', { name: 'Registrar paciente', exact: true }).click()
       const dialog = page.getByRole('dialog', { name: 'Registrar paciente' })
       await dialog.getByLabel('Nombres').fill(`Doble Clic ${sfx}`)
-      await dialog.getByLabel('Cédula').fill('0102030405')
+      await dialog.getByLabel('Cédula').fill('QATEST-010203')
       await dialog.getByRole('button', { name: 'Guardar paciente' }).dblclick()
       await page.waitForTimeout(2500)
       rec.check('doble clic al guardar → una sola petición POST', posts === 1, { posts })

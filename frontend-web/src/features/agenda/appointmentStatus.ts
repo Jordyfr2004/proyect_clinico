@@ -12,19 +12,25 @@ export const appointmentStatusTones: Record<AppointmentStatus, StatusTone> = {
   pendiente: 'pending', programada: 'ready', cancelada: 'cancelled', completada: 'completed',
 }
 
-type StatusSource = Pick<AgendaEntry, 'estado' | 'llegada_en' | 'no_asistio'>
+type StatusSource = Pick<AgendaEntry, 'estado' | 'llegada_en' | 'no_asistio'> & Partial<Pick<AgendaEntry, 'fecha' | 'hora_fin'>>
+
+function isOverdue(entry: StatusSource): boolean {
+  return entry.estado === 'programada' && Boolean(entry.hora_fin) && hasStarted({ fecha: entry.fecha ?? null, hora_inicio: entry.hora_fin ?? null })
+}
 
 /** Estado que ve el personal: añade «En espera» (el paciente ya llegó) y «No asistió». */
 export function appointmentStatusLabel(entry: StatusSource): string | null {
   if (!entry.estado) return null
   if (entry.estado === 'programada' && entry.llegada_en) return 'En espera'
   if (entry.estado === 'cancelada' && entry.no_asistio) return 'No asistió'
+  if (isOverdue(entry)) return 'Vencida'
   return appointmentStatusLabels[entry.estado]
 }
 
 export function appointmentStatusTone(entry: StatusSource): StatusTone | null {
   if (!entry.estado) return null
   if (entry.estado === 'programada' && entry.llegada_en) return 'warning'
+  if (isOverdue(entry)) return 'warning'
   return appointmentStatusTones[entry.estado]
 }
 

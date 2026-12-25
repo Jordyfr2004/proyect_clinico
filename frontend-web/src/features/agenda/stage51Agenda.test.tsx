@@ -80,7 +80,7 @@ describe('Etapa 5.1 · Agenda semanal y diaria', () => {
     expect(vi.mocked(getAgendaMonth).mock.calls.filter(([mes, anio]) => mes === 1 && anio === 2027)).toHaveLength(1)
     expect(within(grid).getAllByRole('button', { name: /Paciente Ficticia/ })).toHaveLength(1)
     expect(within(grid).queryByText('Paciente Fuera')).not.toBeInTheDocument()
-    expect(within(grid).getByRole('button', { name: /Programada: Paciente Ficticia/ })).toBeInTheDocument()
+    expect(within(grid).getByRole('button', { name: /Vencida: Paciente Ficticia/ })).toBeInTheDocument()
     expect(within(grid).getByRole('button', { name: /Completada: Paciente Completada/ })).toBeInTheDocument()
     expect(within(grid).getByRole('button', { name: /Cancelada: Paciente Cancelada/ })).toHaveAttribute('data-agenda-tone', 'cancelled')
     expect(within(grid).getByRole('button', { name: /Bloqueo de horario: Bloqueo ficticio/ })).toBeInTheDocument()

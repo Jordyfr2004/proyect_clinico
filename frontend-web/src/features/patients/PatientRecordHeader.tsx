@@ -43,6 +43,7 @@ export function PatientRecordHeader({ patient, canEdit, onEdit, editRef }: Patie
         </div>
       </div>
       <nav aria-label="Secciones del expediente" className="patients-record-tabs">
+        <NavLink className="admin-tab patients-record-tab" to="odontograma"><Stethoscope aria-hidden="true" size={16}/>Odontograma</NavLink>
         {sections.map(({ path, label, icon: Icon }) => <NavLink className="admin-tab patients-record-tab" key={path} to={path}><Icon aria-hidden="true" size={16}/>{label}</NavLink>)}
       </nav>
     </section>

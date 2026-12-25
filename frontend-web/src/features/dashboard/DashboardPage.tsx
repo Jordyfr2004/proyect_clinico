@@ -2,7 +2,7 @@ import { isAxiosError } from 'axios'
 import { ArrowRight, CalendarDays, CalendarPlus, ChevronRight, ClipboardList, ReceiptText, UserPlus, Wallet, type LucideIcon } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { appointmentLinkState } from '../agenda/appointmentLink'
+import { appointmentLink } from '../agenda/appointmentLink'
 import { useClinicalQuery } from '../../services/clinicalQuery'
 import { formatCurrency, formatDate } from '../../utils/displayFormat'
 import { getActivityPage } from '../activities/activityService'
@@ -191,12 +191,12 @@ export function DashboardPage() {
         <div className="dashboard-agenda-patient"><span aria-hidden="true" className="dashboard-patient-avatar">{patientInitials(entry.paciente?.nombres ?? entry.nombre_reserva ?? undefined)}</span><span className="min-w-0"><strong>{name}</strong>{entry.paciente?.codigo_paciente || entry.id === nextId ? <small>{entry.paciente?.codigo_paciente ? `Código ${entry.paciente.codigo_paciente}` : null}{entry.id === nextId ? <span className="dashboard-next-tag">Próxima</span> : null}</small> : null}<PatientRecordLink name={name} patientId={entry.paciente_id}/></span></div>
         <p className="dashboard-agenda-description">{entry.descripcion ?? 'Sin descripción'}</p>
         <span className="dashboard-agenda-status">{entry.estado ? <StatusBadge tone={appointmentStatusTone(entry) ?? 'pending'}>{appointmentStatusLabel(entry)}</StatusBadge> : 'Sin estado'}</span>
-        <Link aria-label={`Ver cita de ${name}`} className="dashboard-row-action" state={appointmentLinkState(entry)} to="/citas-medicas"><ChevronRight aria-hidden="true" size={18}/></Link>
+        <Link aria-label={`Ver cita de ${name}`} className="dashboard-row-action" to={appointmentLink(entry)}><ChevronRight aria-hidden="true" size={18}/></Link>
       </li>
     })}</ul></div> : <PanelState empty="No hay citas médicas registradas para hoy." onRetry={() => { void agendaQuery.refetch() }} state={data.agenda}/>}
     {data.agenda.kind === 'ready' && !appointments.length && upcoming.length ? <div className="dashboard-upcoming"><h3>Próximas citas</h3><ul>{upcoming.map((entry) => {
       const name = entry.paciente?.nombres ?? entry.nombre_reserva ?? 'Paciente no disponible'
-      return <li key={entry.id}><Link className="dashboard-upcoming-row" state={appointmentLinkState(entry)} to="/citas-medicas"><time>{formatDate(entry.fecha!)} · {entry.hora_inicio?.slice(0, 5) ?? 'Sin hora'}</time><strong>{name}</strong><span>{entry.descripcion ?? 'Sin descripción'}</span><ChevronRight aria-hidden="true" size={16}/></Link></li>
+      return <li key={entry.id}><Link className="dashboard-upcoming-row" to={appointmentLink(entry)}><time>{formatDate(entry.fecha!)} · {entry.hora_inicio?.slice(0, 5) ?? 'Sin hora'}</time><strong>{name}</strong><span>{entry.descripcion ?? 'Sin descripción'}</span><ChevronRight aria-hidden="true" size={16}/></Link></li>
     })}</ul></div> : null}
   </section> : null
 
@@ -209,10 +209,10 @@ export function DashboardPage() {
     <div className="dashboard-intro"><div><p className="dashboard-eyebrow">Panel clínico</p><h1>{user?.role === 'doctora' ? 'Bienvenida, Doctora' : 'Bienvenido al consultorio'}</h1><p className="dashboard-intro-copy">Consulta las citas de hoy y el estado general del consultorio.</p></div></div>
 
     <div className="dashboard-metrics">
-      {canViewAgenda ? <MetricCard detail={data.agenda.kind === 'ready' ? `Para hoy · ${completedToday} ${completedToday === 1 ? 'completada' : 'completadas'}` : 'Para hoy'} icon={CalendarDays} label="Citas programadas" onRetry={() => { void (canViewCash ? reportQuery : agendaQuery).refetch() }} state={canViewCash ? data.report : data.agenda} tag="Hoy" to="/citas-medicas" tone="blue" value={canViewCash ? data.report.kind === 'ready' ? String(data.report.data.citas.hoy) : '' : data.agenda.kind === 'ready' ? String(appointments.filter((entry) => entry.estado === 'programada').length) : ''}/> : null}
+      {canViewAgenda ? <MetricCard detail={data.agenda.kind === 'ready' ? `Para hoy · ${completedToday} ${completedToday === 1 ? 'completada' : 'completadas'}` : 'Para hoy'} icon={CalendarDays} label="Citas programadas" onRetry={() => { void (canViewCash ? reportQuery : agendaQuery).refetch() }} state={canViewCash ? data.report : data.agenda} tag="Hoy" to={`/citas-medicas?fecha=${todayKey(today)}`} tone="blue" value={canViewCash ? data.report.kind === 'ready' ? String(data.report.data.citas.hoy) : '' : data.agenda.kind === 'ready' ? String(appointments.filter((entry) => entry.estado === 'programada').length) : ''}/> : null}
       {canViewPatients ? <MetricCard detail="Pacientes registrados en el sistema" icon={DentalTooth} label="Pacientes registrados" onRetry={() => { void (canViewCash ? reportQuery : patientsQuery).refetch() }} state={canViewCash ? data.report : data.patients} tag="Total" to="/pacientes" tone="cyan" value={canViewCash ? data.report.kind === 'ready' ? String(data.report.data.pacientes.total) : '' : data.patients.kind === 'ready' ? String(data.patients.data.total) : ''}/> : null}
       {canViewCash ? <MetricCard detail="" icon={Wallet} label="Saldo del mes" onRetry={() => { void reportQuery.refetch() }} state={data.report} tag="Este mes" to="/caja" tone="green" value={data.report.kind === 'ready' ? formatCurrency(data.report.data.mes_actual.saldo) : ''}>{data.report.kind === 'ready' ? <p className="dashboard-metric-detail dashboard-money-line">Ingresos: {formatCurrency(data.report.data.mes_actual.ingresos)} <span aria-hidden="true">·</span> Egresos: {formatCurrency(data.report.data.mes_actual.egresos)}</p> : null}</MetricCard> : null}
-      {canViewActivities ? <MetricCard detail="Actividades registradas en el mes actual" icon={ClipboardList} label="Actividades" onRetry={() => { void activitiesQuery.refetch() }} state={data.activities} tag="Este mes" to="/actividades" tone="violet" value={data.activities.kind === 'ready' ? String(data.activities.data.total) : ''}/> : null}
+      {canViewActivities ? <MetricCard detail="Actividades registradas en el mes actual" icon={ClipboardList} label="Actividades" onRetry={() => { void activitiesQuery.refetch() }} state={data.activities} tag="Este mes" to={`/actividades?mes=${todayKey(today).slice(0, 7)}`} tone="violet" value={data.activities.kind === 'ready' ? String(data.activities.data.total) : ''}/> : null}
     </div>
 
     <div className="dashboard-content">

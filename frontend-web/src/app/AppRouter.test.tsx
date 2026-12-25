@@ -217,7 +217,7 @@ describe('AppRouter', () => {
     const main = within(screen.getByRole('main'))
     // Etapa 7.1 · backend 3a383c2: ambos roles consultan la agenda y las citas.
     expect(main.getByRole('link', { name: /Ver agenda completa/ })).toHaveAttribute('href', '/agenda')
-    expect(main.getByRole('link', { name: 'Abrir Citas programadas' })).toHaveAttribute('href', '/citas-medicas')
+    expect(main.getByRole('link', { name: 'Abrir Citas programadas' })).toHaveAttribute('href', expect.stringMatching(/^\/citas-medicas\?fecha=/))
   })
 
   it('starts the confirmed assistant consultation only on the authorized route', async () => {

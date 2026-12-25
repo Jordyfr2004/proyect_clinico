@@ -129,7 +129,7 @@ describe('AuthProvider', () => {
     render(<AuthProvider><SessionProbe/></AuthProvider>)
 
     expect(await screen.findByText('guest')).toBeInTheDocument()
-    expect(getAccessToken()).toBeNull()
+    expect(getAccessToken()).toBe('token-sin-verificar')
     expect(screen.getByRole('alert')).toHaveTextContent('No fue posible verificar la sesión')
   })
 

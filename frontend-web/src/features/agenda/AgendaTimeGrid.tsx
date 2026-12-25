@@ -6,7 +6,7 @@ import { formatDate } from '../../utils/displayFormat'
 import { durationMinutes, entryTone, formatDuration, timeRange, weekdayOf } from './agendaDisplay'
 import { formatMinutes, layoutDay, splitByTime, visibleRange } from './agendaPeriod'
 import type { AgendaEntry } from './agendaService'
-import { appointmentLinkState } from './appointmentLink'
+import { appointmentLink } from './appointmentLink'
 import { appointmentStatusLabel, appointmentStatusTone } from './appointmentStatus'
 import type { DayStatus } from './useAgendaRange'
 import { CLOSING_TIME, OPENING_TIME, isWeekend } from './clinicHours'
@@ -131,7 +131,7 @@ export function AgendaEntryDetail({ entry, canEdit, canDelete, canAttend = false
       <div><dt>Descripción</dt><dd>{entry.descripcion || 'Sin descripción'}</dd></div>
     </dl>
     <div className="agenda-form-actions mt-5">
-      {entry.tipo === 'cita_medica' ? <Link className={buttonClassName({ className: 'min-h-11 px-4' })} state={appointmentLinkState(entry)} to="/citas-medicas"><Stethoscope aria-hidden="true" size={16}/>{canAttend && entry.estado === 'programada' ? 'Atender cita' : 'Ver cita'}</Link> : null}
+      {entry.tipo === 'cita_medica' ? <Link className={buttonClassName({ className: 'min-h-11 px-4' })} to={appointmentLink(entry)}><Stethoscope aria-hidden="true" size={16}/>{canAttend && entry.estado === 'programada' ? 'Atender cita' : 'Ver cita'}</Link> : null}
       {entry.tipo === 'cita_medica' && entry.paciente_id ? <Link className={buttonClassName({ variant: 'secondary', className: 'min-h-11 px-4' })} to={`/pacientes/${encodeURIComponent(entry.paciente_id)}`}><ExternalLink aria-hidden="true" size={16}/>Abrir expediente</Link> : null}
       {canEdit ? <button className={buttonClassName({ variant: 'secondary', className: 'min-h-11 px-4' })} onClick={onEdit} type="button"><Pencil aria-hidden="true" size={16}/>Editar</button> : null}{canDelete ? <button className={buttonClassName({ variant: 'danger', className: 'min-h-11 px-4' })} onClick={onDelete} type="button"><Trash2 aria-hidden="true" size={16}/>Eliminar</button> : null}
     </div>

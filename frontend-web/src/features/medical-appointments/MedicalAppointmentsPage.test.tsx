@@ -162,7 +162,7 @@ describe('MedicalAppointmentsPage', () => {
     const shortcuts = screen.getByRole('group', { name: 'Filtrar por estado' })
     expect(within(shortcuts).getAllByRole('button').map((button) => button.textContent)).toEqual(['Por atender 1', 'Completadas 1', 'Canceladas 1'])
     const appointments = screen.getByRole('region', { name: 'Citas registradas' })
-    expect(within(appointments).getByText('Programada')).toHaveClass('admin-pill-ready')
+    expect(within(appointments).getByText('Vencida')).toHaveClass('admin-pill-warning')
     expect(within(appointments).queryByText('Completada')).not.toBeInTheDocument()
     fireEvent.click(within(shortcuts).getByRole('button', { name: 'Completadas 1' }))
     expect(await within(appointments).findByText('Completada')).toHaveClass('admin-pill-completed')

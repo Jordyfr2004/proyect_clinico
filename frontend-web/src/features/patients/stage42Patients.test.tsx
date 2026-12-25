@@ -13,8 +13,8 @@ import { createPatient, getPatient, getPatients, updatePatient } from './patient
 
 vi.mock('./patientService', () => ({ getPatients: vi.fn(), getPatient: vi.fn(), createPatient: vi.fn(), updatePatient: vi.fn() }))
 
-const complete = { id: 'p-1', codigo_paciente: '001', nombres: 'Ana Ficticia Ruiz', cedula: '0911111111', telefono: '0991111111', direccion: 'Calle Ficticia', fecha_nacimiento: '1990-05-20' }
-const incomplete = { id: 'p-2', codigo_paciente: '002', nombres: 'Luis Prueba Vera', cedula: '0922222222', telefono: null, direccion: null, fecha_nacimiento: '1985-01-10T05:00:00.000000Z' }
+const complete = { id: 'p-1', codigo_paciente: '001', nombres: 'Ana Ficticia Ruiz', cedula: '0911111110', telefono: '0991111111', direccion: 'Calle Ficticia', fecha_nacimiento: '1990-05-20' }
+const incomplete = { id: 'p-2', codigo_paciente: '002', nombres: 'Luis Prueba Vera', cedula: '0922222229', telefono: null, direccion: null, fecha_nacimiento: '1985-01-10T05:00:00.000000Z' }
 const pageOf = (data: (typeof complete | typeof incomplete)[], total = data.length, current_page = 1) => ({ data, current_page, last_page: Math.max(1, Math.ceil(total / 20)), per_page: 20, total, next_page_url: total > current_page * 20 ? '/pacientes?page=2' : null, prev_page_url: current_page > 1 ? '/pacientes?page=1' : null })
 
 beforeEach(() => { vi.resetAllMocks(); clearClinicalViewState() })
@@ -96,10 +96,11 @@ describe('Etapa 4.2 · directorio de pacientes', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     fireEvent.click(trigger)
     expect(screen.getByLabelText(/Nombres/)).toHaveValue('Borrador Ficticio')
-    expect(screen.getByText(/Se recuperaron los datos/).closest('[role="status"]')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Empezar de nuevo' }))
-    expect(screen.getByLabelText(/Nombres/)).toHaveValue('')
-    expect(screen.queryByText(/Se recuperaron los datos/)).not.toBeInTheDocument()
+    expect(screen.getByText(/Borrador recuperado/).closest('[role="status"]')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Descartar borrador' }))
+    fireEvent.click(within(screen.getByRole('alertdialog')).getByRole('button', { name: 'Descartar borrador' }))
+    await waitFor(() => expect(screen.getByLabelText(/Nombres/)).toHaveValue(''))
+    expect(screen.queryByText(/Borrador recuperado/)).not.toBeInTheDocument()
     expect(createPatient).not.toHaveBeenCalled()
   })
 
@@ -108,7 +109,7 @@ describe('Etapa 4.2 · directorio de pacientes', () => {
     const view = renderList()
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     fireEvent.change(screen.getByLabelText(/Nombres/), { target: { value: 'Dato Personal Ficticio' } })
-    fireEvent.change(screen.getByLabelText(/Cédula/), { target: { value: '0933333333' } })
+    fireEvent.change(screen.getByLabelText(/Cédula/), { target: { value: '0933333338' } })
     fireEvent.keyDown(document, { key: 'Escape' })
     const stored = [localStorage, sessionStorage].flatMap((storage) => Array.from({ length: storage.length }, (_, index) => storage.getItem(storage.key(index) ?? '') ?? ''))
     expect(stored.join(' ')).not.toMatch(/Dato Personal Ficticio|0933333333/)
@@ -176,7 +177,7 @@ describe('Etapa 4.2 · expediente', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Luis Prueba Vera' })).toBeInTheDocument()
     const keyData = screen.getByRole('list', { name: 'Datos clave' })
     expect(keyData).toHaveTextContent('Código 002')
-    expect(keyData).toHaveTextContent('C.I. 0922222222')
+    expect(keyData).toHaveTextContent('C.I. 0922222229')
     expect(keyData).not.toHaveTextContent('Tel.')
     expect(screen.getByText('Datos incompletos')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Historial clínico' })).toHaveAttribute('aria-current', 'page')

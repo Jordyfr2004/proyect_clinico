@@ -1,3 +1,7 @@
+import { clinicDateKey } from '../../utils/displayFormat'
+import { appointmentLink } from '../agenda/appointmentLink'
+import type { ClinicalHistory } from '../clinical-history/clinicalHistoryService'
+import type { Odontogram } from './odontogramService'
 import type { Activity } from '../activities/activityService'
 import type { Evidence } from '../evidence/evidenceService'
 import type { ClinicalAppointment } from './patientAppointments'
@@ -28,7 +32,8 @@ export type TimelineEvent = {
   id: string
   date: string | null
   time: string | null
-  kind: 'cita' | 'actividad' | 'evidencia'
+  kind: 'cita' | 'actividad' | 'evidencia' | 'historia' | 'odontograma' | 'diagnostico' | 'tratamiento'
+  href?: string
   title: string
   detail: string | null
   status?: ClinicalAppointment['estado']
@@ -40,16 +45,28 @@ const evidenceLabels: Record<Evidence['tipo'], string> = { caso_clinico: 'Caso c
  * Línea de tiempo con los registros existentes (citas médicas, actividades y evidencias), sin crear datos nuevos.
  * Una cita y la actividad que se generó al completarla se muestran como dos hechos distintos, tal como constan.
  */
-export function buildTimeline(sources: { appointments?: ClinicalAppointment[]; activities?: Activity[]; evidence?: Evidence[] }): TimelineEvent[] {
+export function buildTimeline(sources: { appointments?: ClinicalAppointment[]; activities?: Activity[]; evidence?: Evidence[]; history?: ClinicalHistory | null; odontogram?: Odontogram | null; patientPath?: string; patientCode?: string }): TimelineEvent[] {
+  const { history, odontogram, patientPath } = sources
   const events: TimelineEvent[] = [
+    ...(history ? [{ id: 'historia-' + history.id, date: clinicDateKey(history.updated_at ?? history.created_at ?? ''), time: null, kind: 'historia' as const, title: 'Historia clínica registrada', detail: null, href: patientPath + '/historial' }] : []),
+    ...(odontogram ? [{ id: 'odontograma-' + odontogram.id, date: clinicDateKey(odontogram.updated_at ?? ''), time: null, kind: 'odontograma' as const, title: 'Odontograma registrado', detail: odontogram.actualizado_por?.name ?? null, href: patientPath + '/odontograma' }] : []),
     ...(sources.appointments ?? []).map((record): TimelineEvent => ({
-      id: `cita-${record.id}`, date: record.fecha?.slice(0, 10) ?? null, time: record.hora_inicio?.slice(0, 5) ?? null, kind: 'cita',
-      title: record.estado === 'completada' ? 'Consulta realizada' : record.estado === 'cancelada' ? 'Cita cancelada' : record.estado === 'pendiente' ? 'Solicitud de cita' : 'Cita programada',
+      id: `cita-${record.id}`, date: clinicDateKey(record.atendida_en ?? record.fecha ?? ''), time: record.atendida_en ? null : record.hora_inicio?.slice(0, 5) ?? null, kind: 'cita', href: appointmentLink(record),
+      title: record.estado === 'completada' ? 'Consulta realizada' : record.estado === 'cancelada' ? (record.no_asistio ? 'No asistió' : 'Cita cancelada') : record.estado === 'pendiente' ? 'Solicitud de cita' : 'Cita programada',
       detail: record.diagnostico?.trim() ? `Diagnóstico: ${record.diagnostico.trim()}` : record.tratamiento?.trim() ? `Tratamiento: ${record.tratamiento.trim()}` : null,
       status: record.estado ?? null,
     })),
-    ...(sources.activities ?? []).map((activity): TimelineEvent => ({ id: `actividad-${activity.id}`, date: activity.fecha.slice(0, 10), time: null, kind: 'actividad', title: activity.actividad, detail: null })),
-    ...(sources.evidence ?? []).map((record): TimelineEvent => ({ id: `evidencia-${record.id}`, date: record.fecha.slice(0, 10), time: null, kind: 'evidencia', title: `${evidenceLabels[record.tipo]} registrada`, detail: record.descripcion?.trim() || null })),
+    ...(sources.appointments ?? []).flatMap((record) => (['diagnostico', 'tratamiento'] as const).flatMap((kind): TimelineEvent[] => {
+      const detail = record[kind]?.trim()
+      if (!detail) return []
+      return [{
+        id: kind + '-' + record.id, date: clinicDateKey(record.atendida_en ?? ''), time: null, kind,
+        title: kind === 'diagnostico' ? 'Diagnóstico registrado' : 'Tratamiento registrado',
+        detail, href: appointmentLink(record),
+      }]
+    })),
+    ...(sources.activities ?? []).map((activity): TimelineEvent => ({ id: `actividad-${activity.id}`, date: activity.fecha.slice(0, 10), time: null, kind: 'actividad', title: activity.actividad, detail: null, href: sources.patientCode ? '/actividades?' + new URLSearchParams({ fecha: activity.fecha.slice(0, 10), paciente: sources.patientCode }) : undefined })),
+    ...(sources.evidence ?? []).map((record): TimelineEvent => ({ id: `evidencia-${record.id}`, date: record.fecha.slice(0, 10), time: null, kind: 'evidencia', href: patientPath ? patientPath + '/radiografias' : undefined, title: `${evidenceLabels[record.tipo]} registrada`, detail: record.descripcion?.trim() || null })),
   ]
   return events.sort((a, b) => `${b.date ?? ''} ${b.time ?? ''}`.localeCompare(`${a.date ?? ''} ${a.time ?? ''}`) || a.id.localeCompare(b.id))
 }

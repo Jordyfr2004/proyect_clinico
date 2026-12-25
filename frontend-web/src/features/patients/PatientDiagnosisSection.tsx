@@ -6,7 +6,8 @@ import { LoadingState } from '../../components/states/LoadingState'
 import { buttonClassName } from '../../components/ui/buttonStyles'
 import { Notice } from '../../components/ui/Notice'
 import { useClinicalQuery } from '../../services/clinicalQuery'
-import { formatDate } from '../../utils/displayFormat'
+import { clinicDateKey, formatDate } from '../../utils/displayFormat'
+import { appointmentLink } from '../agenda/appointmentLink'
 import { useAuth } from '../auth/authContext'
 import { OdontogramPreview } from './OdontogramPreview'
 import type { Patient } from './patientService'
@@ -36,16 +37,18 @@ function ClinicalAppointments({ patientId, treatment }: { patientId: string; tre
   return <div className="mt-4">
     <p className="clinical-section-text">{records.length === 1 ? '1 registro' : `${records.length} registros`} de las citas médicas de este paciente, del más reciente al más antiguo.</p>
     <ol aria-label={`Historial de ${kind}`} className="clinical-timeline">
-      {records.map((record) => <li className={`clinical-timeline-item ${treatment ? 'clinical-kind-treatment' : 'clinical-kind-diagnosis'}`} key={record.id}>
-        <DateMark value={record.fecha}/>
+      {records.map((record) => {
+        const attendedDate = clinicDateKey(record.atendida_en ?? '')
+        return <li className={`clinical-timeline-item ${treatment ? 'clinical-kind-treatment' : 'clinical-kind-diagnosis'}`} key={record.id}>
+        <DateMark value={attendedDate ?? record.fecha}/>
         <article className="clinical-timeline-card">
-          <p className="clinical-timeline-meta"><CalendarClock aria-hidden="true" size={14}/>{record.fecha ? formatDate(record.fecha) : 'Fecha no registrada'}{record.hora_inicio ? ` · ${record.hora_inicio.slice(0, 5)}` : ''}</p>
+          <p className="clinical-timeline-meta"><CalendarClock aria-hidden="true" size={14}/>{attendedDate ? formatDate(attendedDate) : record.fecha ? 'Cita del ' + formatDate(record.fecha) : 'Fecha no registrada'}{!attendedDate && record.hora_inicio ? ` · ${record.hora_inicio.slice(0, 5)}` : ''}</p>
           <p className="clinical-kind-label"><Icon aria-hidden="true" size={14}/>{treatment ? 'Tratamiento' : 'Diagnóstico'}</p>
           <p className="clinical-timeline-text">{field(record)}</p>
           {record.observacion?.trim() ? <div className="clinical-observation"><MessageSquareText aria-hidden="true" size={14}/><p><span className="clinical-observation-label">Observación: </span>{record.observacion}</p></div> : null}
-          <Link className="clinical-timeline-link" to="/citas-medicas">Ver cita médica</Link>
+          <Link className="clinical-timeline-link" to={appointmentLink(record)}>Ver cita médica</Link>
         </article>
-      </li>)}
+      </li>})}
     </ol>
   </div>
 }

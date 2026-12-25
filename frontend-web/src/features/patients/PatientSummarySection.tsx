@@ -80,9 +80,9 @@ export function PatientSummarySection() {
     setClinicalViewState('agenda.prefillPatient', { id: patient.id, codigo_paciente: patient.codigo_paciente, nombres: patient.nombres, registrado: true })
     void navigate('/agenda', { state: { dashboardAction: 'programar-cita' } })
   }
-  const timelineReady = (!doctor || appointments.data !== undefined) && activities.data !== undefined && evidence.data !== undefined
-  const timelineErrors = [doctor && appointments.isError ? 'citas médicas' : null, activities.isError ? 'actividades' : null, evidence.isError ? 'evidencias' : null].filter(Boolean)
-  const timeline = buildTimeline({ appointments: appointments.data, activities: activities.data?.items, evidence: evidence.data })
+  const timelineReady = (!doctor || appointments.data !== undefined) && activities.data !== undefined && evidence.data !== undefined && history.data !== undefined && odontogram.data !== undefined
+  const timelineErrors = [doctor && appointments.isError ? 'citas médicas' : null, activities.isError ? 'actividades' : null, evidence.isError ? 'evidencias' : null, history.isError ? 'historia clínica' : null, odontogram.isError ? 'odontograma' : null].filter(Boolean)
+  const timeline = buildTimeline({ appointments: appointments.data, activities: activities.data?.items, evidence: evidence.data, history: history.data, odontogram: odontogram.data, patientPath: base, patientCode: patient.codigo_paciente })
   // Etapa 7.1 · actividades paginadas: si no llegaron todas, la línea de tiempo se declara parcial (nunca como completa).
   const activitiesPartial = activities.data && !activities.data.complete ? activities.data : null
 
@@ -148,8 +148,9 @@ export function PatientSummarySection() {
           : timeline.length ? <>
             <ol aria-label="Registros del paciente en orden cronológico, del más reciente al más antiguo" className="summary-timeline">{timeline.slice(0, visible).map((event) => <li data-kind={event.kind} key={event.id}>
               <p className="summary-timeline-date">{event.date ? formatDate(event.date) : 'Fecha no registrada'}{event.time ? ` · ${event.time}` : ''}</p>
-              <p className="summary-timeline-title"><span className="summary-timeline-kind">{event.kind === 'cita' ? 'Cita' : event.kind === 'actividad' ? 'Actividad' : 'Evidencia'}</span>{event.title}</p>
+              <p className="summary-timeline-title"><span className="summary-timeline-kind">{{ cita: 'Cita', actividad: 'Actividad', evidencia: 'Evidencia', historia: 'Historia clínica', odontograma: 'Odontograma', diagnostico: 'Diagnóstico', tratamiento: 'Tratamiento' }[event.kind]}</span>{event.title}</p>
               {event.detail ? <p className="summary-timeline-detail">{event.detail}</p> : null}
+              {event.href ? <Link className="summary-link" to={event.href}>Consultar {event.title.toLocaleLowerCase("es")}</Link> : null}
             </li>)}</ol>
             {timeline.length > visible ? <button className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'mt-3' })} onClick={() => setVisible((count) => count + TIMELINE_STEP)} type="button">Mostrar {Math.min(TIMELINE_STEP, timeline.length - visible)} registros más</button> : null}
           </> : <p className="summary-empty">No hay registros clínicos con fecha para este paciente.</p>}

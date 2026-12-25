@@ -30,14 +30,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setStatus('authenticated')
     }).catch((error: unknown) => {
       if (!active || getAccessToken() !== token) return
-      clearAccessToken()
+      if (isAxiosError(error) && error.response?.status === 401) clearAccessToken()
       clearClinicalQueries()
       clearClinicalViewState()
       setUser(null)
       setStatus('guest')
       setSessionError(isAxiosError(error) && error.response?.status === 401
         ? SESSION_EXPIRED_MESSAGE
-        : 'No fue posible verificar la sesión con el servidor. Inicia sesión de nuevo.')
+        : 'No fue posible verificar la sesión con el servidor. Recarga la página para volver a comprobarla.')
     })
 
     return () => { active = false }

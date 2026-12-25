@@ -1,5 +1,6 @@
 import { ClipboardList, MoreVertical, Pencil, RotateCcw, SlidersHorizontal, Trash2, Wallet } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { useLocation } from 'react-router-dom'
 import { createPortal } from 'react-dom'
 import { EmptyState } from '../../components/states/EmptyState'
 import { ErrorState } from '../../components/states/ErrorState'
@@ -37,6 +38,11 @@ function actionMenuPosition(anchor: HTMLElement) {
 export function ActivitiesPage() {
   const { user } = useAuth()
   const doctor = user?.role === 'doctora'
+  const location = useLocation()
+  const params = new URLSearchParams(location.search)
+  const linkedDate = params.get('fecha')
+  const linkedMonth = params.get('mes')
+  const linkedCode = params.get('paciente') ?? ''
   const now = new Date()
   const [period, setPeriod] = useClinicalViewState<PeriodKind>('activities.period', () => 'mes')
   const [date, setDate] = useClinicalViewState('activities.date', () => `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`)
@@ -46,6 +52,19 @@ export function ActivitiesPage() {
   const [query, setQuery] = useClinicalViewState('activities.query', () => periodParams('mes', date, month, year, ''))
   // Etapa 7.1 · paginación del servidor (20 por página); cambiar de filtro vuelve a la primera página.
   const [page, setPage] = useClinicalViewState('activities.page', () => 1)
+  useEffect(() => {
+    const day = linkedDate && /^\d{4}-\d{2}-\d{2}$/.test(linkedDate) ? linkedDate : null
+    const linkedPeriod = day ? 'dia' : linkedMonth && /^\d{4}-(0[1-9]|1[0-2])$/.test(linkedMonth) ? 'mes' : null
+    if (!linkedPeriod) return
+    const value = day ?? (linkedMonth + '-01')
+    setPeriod(linkedPeriod)
+    setDate(value)
+    setMonth(value.slice(5, 7))
+    setYear(value.slice(0, 4))
+    setCode(linkedCode)
+    setQuery(periodParams(linkedPeriod, value, value.slice(5, 7), value.slice(0, 4), linkedCode))
+    setPage(1)
+  }, [linkedCode, linkedDate, linkedMonth, setCode, setDate, setMonth, setPage, setPeriod, setQuery, setYear])
   const [dialog, setDialog] = useState<Dialog | null>(null)
   const [dialogClosing, setDialogClosing] = useState(false)
   const [busy, setBusy] = useState(false)

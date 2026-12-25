@@ -72,7 +72,7 @@ describe('Etapa 4.1 · Agenda', () => {
     expect(row).toHaveAttribute('data-agenda-tone', 'scheduled')
     expect(row.querySelector('time')).toHaveTextContent('10:00 – 11:00')
     expect(row).toHaveTextContent('Cita médica · 1 h')
-    expect(within(row).getByLabelText('Estado: programada')).toHaveClass('admin-pill-ready')
+    expect(within(row).getByLabelText('Estado: programada')).toHaveClass('admin-pill-warning')
     expect(within(bookings).getAllByText('lunes')).toHaveLength(2)
   })
 

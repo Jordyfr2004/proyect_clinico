@@ -11,7 +11,7 @@ import { createPatient, getPatient, getPatients, updatePatient } from './patient
 vi.mock('./patientService', () => ({ getPatients: vi.fn(), getPatient: vi.fn(), createPatient: vi.fn(), updatePatient: vi.fn() }))
 vi.mock('./odontogramService', async (original) => ({ ...await original<typeof import('./odontogramService')>(), getOdontogram: vi.fn(), saveOdontogram: vi.fn(), deleteOdontogram: vi.fn() }))
 
-const patient = { id: 'patient-id', codigo_paciente: '001', nombres: 'Paciente Ficticio', cedula: '0999999999', telefono: null, direccion: null, fecha_nacimiento: '1990-01-01' }
+const patient = { id: 'patient-id', codigo_paciente: '001', nombres: 'Paciente Ficticio', cedula: '0919999995', telefono: null, direccion: null, fecha_nacimiento: '1990-01-01' }
 const pageOf = (data: typeof patient[], total = data.length) => ({ data, current_page: 1, last_page: 1, per_page: 20, total, next_page_url: null, prev_page_url: null })
 const http422 = (errors: Record<string, string[]>, message = 'Ya existe un paciente registrado con esta cédula.') => ({ isAxiosError: true, response: { status: 422, data: { message, errors } } })
 
@@ -29,7 +29,7 @@ describe('FUN-05 · errores 422 asociados al campo', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Paciente Duplicado' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0999910001' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0919910000' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
 
     const cedula = within(form).getByLabelText(/Cédula/)
@@ -38,7 +38,7 @@ describe('FUN-05 · errores 422 asociados al campo', () => {
     expect(cedula).toHaveAttribute('aria-describedby', 'new-patient-cedula-error')
     expect(cedula).toHaveFocus()
     expect(within(form).getByRole('alert')).toHaveTextContent('Revisa los campos marcados.')
-    expect(cedula).toHaveValue('0999910001')
+    expect(cedula).toHaveValue('0919910000')
     expect(within(form).getByLabelText(/Nombres/)).toHaveValue('Paciente Duplicado')
   })
 
@@ -49,7 +49,7 @@ describe('FUN-05 · errores 422 asociados al campo', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Registrar paciente' }))
     const form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Paciente' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0999910001' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0919910000' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
 
     expect(await within(form).findByText('Cédula duplicada.')).toBeInTheDocument()
@@ -64,11 +64,11 @@ describe('FUN-05 · errores 422 asociados al campo', () => {
     fireEvent.click(trigger)
     let form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     fireEvent.change(within(form).getByLabelText(/Nombres/), { target: { value: 'Paciente' } })
-    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0999910001' } })
+    fireEvent.change(within(form).getByLabelText(/Cédula/), { target: { value: '0919910000' } })
     fireEvent.click(within(form).getByRole('button', { name: 'Guardar paciente' }))
     expect(await within(form).findByText('Cédula duplicada.')).toBeInTheDocument()
 
-    fireEvent.click(within(form).getByRole('button', { name: 'Cancelar' }))
+    fireEvent.click(within(form).getByRole('button', { name: /Cancelar|Cerrar y conservar borrador/ }))
     fireEvent.click(trigger)
     form = screen.getByRole('form', { name: 'Datos del nuevo paciente' })
     expect(within(form).queryByText('Cédula duplicada.')).not.toBeInTheDocument()
@@ -80,7 +80,7 @@ describe('FUN-05 · errores 422 asociados al campo', () => {
     vi.mocked(updatePatient).mockRejectedValue(http422({ cedula: ['La cédula ya está en uso.'] }))
     render(withAuth(<MemoryRouter initialEntries={['/pacientes/patient-id']}><Routes><Route element={<PatientWorkspace/>} path="/pacientes/:patientId"><Route element={<p>Contenido</p>} index/></Route></Routes></MemoryRouter>))
     fireEvent.click(await screen.findByRole('button', { name: 'Editar datos' }))
-    fireEvent.change(screen.getByLabelText('Cédula'), { target: { value: '0999910002' } })
+    fireEvent.change(screen.getByLabelText('Cédula'), { target: { value: '0919910000' } })
     fireEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }))
 
     expect(await screen.findByText('La cédula ya está en uso.')).toBeInTheDocument()
@@ -134,7 +134,7 @@ describe('FUN-01 · odontograma fluido', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Guardar odontograma' }))
 
     expect(await screen.findByText('Odontograma guardado correctamente.')).toBeInTheDocument()
-    expect(saveOdontogram).toHaveBeenCalledWith('patient-id', { legacy: { retain: true }, frontend_web_v1: { teeth: { '38': { condition: 'caries', note: 'Dato ficticio' } } } })
+    expect(saveOdontogram).toHaveBeenCalledWith('patient-id', { legacy: { retain: true }, frontend_web_v1: { teeth: { '38': { condition: 'caries', note: 'Dato ficticio' } } } }, 'anterior')
     expect(screen.getByText('1 pieza marcada')).toBeInTheDocument()
   })
 

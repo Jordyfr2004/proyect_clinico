@@ -18,7 +18,7 @@ it('loads persisted teeth, preserves unknown fields and saves an explicit evalua
  fireEvent.click(screen.getByRole('radio', { name:'Caries' }))
  fireEvent.click(screen.getByRole('button', { name:'Guardar odontograma' }))
  expect(await screen.findByText('Odontograma guardado correctamente.')).toBeInTheDocument()
- expect(saveOdontogram).toHaveBeenCalledWith('patient', { legacy:{ retain:true }, frontend_web_v1:{ teeth:{ '11':{ condition:'caries', note:'' } } } })
+ expect(saveOdontogram).toHaveBeenCalledWith('patient', { legacy:{ retain:true }, frontend_web_v1:{ teeth:{ '11':{ condition:'caries', note:'' } } } }, 'anterior')
 })
 it('allows assistant reading without any mutation controls', async()=>{
  vi.mocked(getOdontogram).mockResolvedValue(null)

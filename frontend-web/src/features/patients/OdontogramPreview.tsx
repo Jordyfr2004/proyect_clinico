@@ -9,6 +9,8 @@ import { ConfirmDialog } from '../../components/ui/ConfirmDialog'
 import { discardChangesOptions, useConfirmDialog } from '../../components/ui/useConfirmDialog'
 import { Notice } from '../../components/ui/Notice'
 import { StatusBadge } from '../../components/ui/StatusBadge'
+import { clinicDateKey, formatDate } from '../../utils/displayFormat'
+import { markClinicalQueriesStale } from '../../services/clinicalQuery'
 import { useAuth } from '../auth/authContext'
 import { chartEditable, toothDrafts, mergeTooth, getOdontogram, saveOdontogram, deleteOdontogram, type JsonObject, type Odontogram } from './odontogramService'
 
@@ -111,6 +113,7 @@ export function OdontogramPreview() {
   const updateDraft = (change: Partial<ToothDraft>) => {
     if (!editable) return
     setSuccess(null)
+    setError(null)
     setData((previous) => mergeTooth(previous as JsonObject, selected, { condition: drafts[selected]?.condition ?? 'pendiente', note: drafts[selected]?.note ?? '', ...change }))
   }
 
@@ -144,20 +147,22 @@ export function OdontogramPreview() {
     try {
       const latest = await getOdontogram(patient.id)
       if (generation !== epoch.current) return
-      // El backend reemplaza «datos» completo sin control de versión: se aborta si cambió desde la carga (evita perder piezas ajenas).
-      if (latest?.id !== chart?.id || JSON.stringify(latest?.datos ?? {}) !== baseline) throw new ChartConflictError()
+      // Compara la lectura inicial y envía la revisión al servidor para proteger la escritura concurrente.
+      if (latest?.id !== chart?.id || latest?.revision !== chart?.revision || JSON.stringify(latest?.datos ?? {}) !== baseline) throw new ChartConflictError()
+      const revision = latest?.revision ?? (latest ? 'anterior' : 'nuevo')
       if (remove) {
-        const message = await deleteOdontogram(patient.id)
+        const message = await deleteOdontogram(patient.id, revision)
         if (generation !== epoch.current) return
         setChart(null); setData({}); setBaseline('{}'); setSuccess(message); setConfirmDelete(false)
       } else {
         if (!chartEditable(data)) return
-        const record = await saveOdontogram(patient.id, data)
+        const record = await saveOdontogram(patient.id, data, revision)
         if (generation !== epoch.current) return
         setChart(record); setData(record.datos); setBaseline(JSON.stringify(record.datos)); setSuccess('Odontograma guardado correctamente.'); setSaved(new Set(changed))
       }
+      void markClinicalQueriesStale(['odontogram', patient.id])
     } catch (reason) {
-      if (generation === epoch.current) setError(reason instanceof ChartConflictError
+      if (generation === epoch.current) setError(reason instanceof ChartConflictError || (isAxiosError(reason) && reason.response?.status === 409)
         ? 'Otra persona modificó este odontograma desde que lo abriste, así que no se guardó nada para no sobrescribir su trabajo. Tus cambios siguen disponibles: anótalos y usa «Consultar nuevamente» para ver la versión actual.'
         : 'No fue posible verificar el cambio. Tus cambios siguen disponibles; consulta nuevamente antes de repetir la operación.')
     } finally { pending.current = false; if (generation === epoch.current) setBusy(false) }
@@ -186,6 +191,8 @@ export function OdontogramPreview() {
       {canWrite ? null : <StatusBadge tone="pending">Solo lectura</StatusBadge>}
     </div>
 
+    {chart?.updated_at ? <p className="clinical-section-text">Última actualización · {formatDate(clinicDateKey(chart.updated_at) ?? '')}{chart.actualizado_por?.name ? ' · ' + chart.actualizado_por.name : ''}</p> : null}
+
     <div aria-label="Leyenda y resumen del odontograma" className="clinical-legend" role="group">
       <p className="clinical-legend-total">{marked} {marked === 1 ? 'pieza marcada' : 'piezas marcadas'}</p>
       <ul className="clinical-legend-list">{counts.map(({ id, label, short, total }) => <li className={`clinical-legend-item clinical-tooth-${id}`} key={id}><span aria-hidden="true" className="clinical-legend-swatch">{short}</span>{label}<span className="clinical-legend-count">{total}</span></li>)}</ul>
@@ -204,7 +211,7 @@ export function OdontogramPreview() {
           <div className="min-w-0"><p className="admin-kicker">Pieza seleccionada</p><h4 className="clinical-tooth-panel-title">Pieza {selected}</h4><p className="clinical-tooth-panel-name">{toothName(selected)}</p></div>
           <div className="clinical-tooth-stepper"><button aria-label={`Pieza anterior, ${previous}`} className="clinical-icon-button" onClick={() => select(previous)} type="button"><ChevronLeft aria-hidden="true" size={18}/></button><button aria-label={`Pieza siguiente, ${next}`} className="clinical-icon-button" onClick={() => select(next)} type="button"><ChevronRight aria-hidden="true" size={18}/></button></div>
         </div>
-        <p className="clinical-tooth-panel-status">{drafts[selected] ? 'Evaluación registrada para esta pieza.' : 'Sin evaluación registrada'}</p>
+        <p className="clinical-tooth-panel-status">{changedTeeth.includes(selected) ? 'Evaluación con cambios pendientes.' : baselineDrafts[selected] ? 'Evaluación registrada para esta pieza.' : 'Sin evaluación registrada'}</p>
         <fieldset className="clinical-conditions" disabled={!editable}><legend className="clinical-field-label">Estado</legend><div className="clinical-condition-grid">{conditions.map(({ id, label, short }) => <label className={`clinical-condition clinical-tooth-${id}${selectedDraft.condition === id ? ' is-checked' : ''}`} key={id}><input checked={selectedDraft.condition === id} className="sr-only" name={`condition-${selected}`} onChange={() => updateDraft({ condition: id })} type="radio"/><span aria-hidden="true" className="clinical-legend-swatch">{short}</span>{label}</label>)}</div></fieldset>
         <div className="clinical-note">
           <label className="clinical-field-label" htmlFor={`tooth-note-${selected}`}>Observación</label>
@@ -221,7 +228,7 @@ export function OdontogramPreview() {
     {success ? <Notice onDismiss={() => setSuccess(null)} tone="success">{success}</Notice> : null}
 
     {canWrite ? <div className={`clinical-actionbar${dirty ? ' is-dirty' : ''}`}>
-      {dirty ? <p className="clinical-actionbar-status" role="status"><span aria-hidden="true" className="clinical-dirty-dot"/>Cambios sin guardar · {changedTeeth.length === 1 ? '1 pieza modificada' : `${changedTeeth.length} piezas modificadas`}</p> : <p className="clinical-actionbar-status">Sin cambios pendientes</p>}
+      {busy ? <p className="clinical-actionbar-status" role="status">{confirmDelete ? "Eliminando odontograma…" : "Guardando odontograma…"}</p> : dirty ? <p className="clinical-actionbar-status" role="status"><span aria-hidden="true" className="clinical-dirty-dot"/>Cambios sin guardar · {changedTeeth.length === 1 ? '1 pieza modificada' : `${changedTeeth.length} piezas modificadas`}</p> : <p className="clinical-actionbar-status">Sin cambios pendientes</p>}
       <div className="clinical-actionbar-buttons">
         <Button disabled={busy} onClick={() => { void reload() }} size="sm" variant="ghost"><RefreshCw aria-hidden="true" size={15}/>Consultar nuevamente</Button>
         {chart ? <Button disabled={busy} onClick={() => setConfirmDelete(true)} size="sm" variant="danger-outline"><Trash2 aria-hidden="true" size={15}/>Eliminar odontograma</Button> : null}
