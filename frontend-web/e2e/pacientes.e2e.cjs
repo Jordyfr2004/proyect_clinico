@@ -162,7 +162,6 @@ async function main() {
   check('«Reintentar» recupera el listado', await page.locator('.patients-row').first().waitFor({ timeout: 10000 }).then(() => true, () => false))
   await page.route('**/api/pacientes', (route) => route.request().method() === 'POST' ? route.abort() : route.continue())
   await trigger.click()
-  await dialog.getByRole('button', { name: 'Empezar de nuevo' }).click().catch(() => {})
   await dialog.getByLabel('Nombres').fill('Paciente Sin Conexión Ficticio'); await dialog.getByLabel('Cédula').fill(`QA-OFFLINE-${sfx}`)
   await dialog.getByRole('button', { name: 'Guardar paciente' }).click()
   await dialog.getByText('No fue posible comunicarse con el servidor').waitFor({ timeout: 15000 }).catch(() => {})

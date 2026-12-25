@@ -12,6 +12,8 @@ async function main() {
   const { check } = rec
   const token = await apiToken('doctora')
   const sfx = String(Date.now()).slice(-6)
+  const letters = [...sfx].map((digit) => String.fromCharCode(65 + Number(digit))).join('')
+  const assistantName = 'Asistente Ficticia ' + letters
   const categoryName = `Categoria E2E ficticia ${sfx}` // sin tildes: psql recibe la consulta por la línea de órdenes de Windows
   const serviceName = `Servicio E2E ficticio ${sfx}`
   const count = (sql) => Number(psql(env, sql))
@@ -41,6 +43,7 @@ async function main() {
   await form.getByLabel(/Precio/).fill('35.5')
   await form.getByLabel(/Duración/).fill('45')
   await form.getByRole('button', { name: 'Crear servicio' }).dblclick()
+  await page.getByText('Servicio creado.', { exact: true }).waitFor({ timeout: 15000 })
   await form.waitFor({ state: 'hidden', timeout: 15000 })
   const stored = psql(env, `SELECT precio || '|' || duracion_minutos || '|' || activo FROM servicios_consultorio WHERE nombre = '${serviceName}'`)
   check('Servicios: un solo servicio con precio y duración exactos', count(`SELECT count(*) FROM servicios_consultorio WHERE nombre = '${serviceName}'`) === 1 && /^35\.50?\|45\|(t|true|1)$/.test(stored), stored)
@@ -78,26 +81,24 @@ async function main() {
   await page.goto(`${BASE}/usuarios`); await settle(page, 1000)
   await page.getByRole('button', { name: 'Crear asistente' }).click()
   const create = page.getByRole('form', { name: 'Datos para crear cuenta de asistente' })
-  await create.getByLabel('Nombre').fill(`Asistente E2E ${sfx}`)
+  await create.getByLabel('Nombre').fill(assistantName)
   await create.getByLabel('Correo electrónico').fill(`asist.e2e.${sfx}@example.test`)
   await create.getByLabel('Usuario').fill(username)
   await create.getByLabel('Contraseña', { exact: true }).fill(firstPassword)
   await create.getByRole('button', { name: 'Crear cuenta de asistente' }).dblclick()
   await page.getByText('Cuenta de asistente creada correctamente.').waitFor({ timeout: 20000 })
   check('Usuarios: doble clic → una sola cuenta', count(`SELECT count(*) FROM users WHERE username = '${username}'`) === 1)
-  // El backend exige verificar el correo antes del primer acceso (regla existente; el correo está neutralizado en la copia).
-  // Con la contraseña correcta responde «requiere verificación»; con una incorrecta, credenciales rechazadas.
-  const login = async (password) => { const r = await api('POST', '/auth/login', { username, password }); return r.status === 200 ? 'acceso' : r.data?.errors?.requires_verification ? 'verificacion' : 'rechazada' }
-  check('Usuarios: la contraseña de la cuenta nueva es la registrada (solo falta verificar el correo)', (await login(firstPassword)) === 'verificacion' && (await login(secondPassword)) === 'rechazada')
+  const login = async (password) => { const r = await api('POST', '/auth/login', { username, password }); return r.status === 200 ? 'acceso' : r.status === 422 && r.data?.errors?.username ? 'rechazada' : 'HTTP ' + r.status }
+  check('Usuarios: la cuenta nueva admite la contraseña registrada', (await login(firstPassword)) === 'acceso' && (await login(secondPassword)) === 'rechazada')
   const row = page.locator('.users-row', { hasText: username })
   check('Usuarios: fila con rol «Asistente» y estado «Activa»', /Asistente/.test(await row.innerText()) && /Activa/.test(await row.innerText()))
   await row.getByRole('button', { name: 'Cambiar contraseña' }).click()
-  const pwd = page.getByRole('dialog', { name: `Cambiar contraseña de Asistente E2E ${sfx}` })
+  const pwd = page.getByRole('dialog', { name: 'Cambiar contraseña de ' + assistantName })
   await pwd.getByLabel('Nueva contraseña').fill(secondPassword)
   await pwd.getByLabel('Confirmar contraseña').fill(secondPassword)
   await pwd.getByRole('button', { name: 'Cambiar contraseña' }).click()
-  await page.getByText(`Contraseña de Asistente E2E ${sfx} actualizada.`).waitFor({ timeout: 15000 })
-  check('Usuarios: la contraseña nueva es la válida y la anterior ya no', (await login(secondPassword)) === 'verificacion' && (await login(firstPassword)) === 'rechazada')
+  await page.getByText('Contraseña de ' + assistantName + ' actualizada.').waitFor({ timeout: 15000 })
+  check('Usuarios: la contraseña nueva es la válida y la anterior ya no', (await login(secondPassword)) === 'acceso' && (await login(firstPassword)) === 'rechazada')
   await row.getByRole('button', { name: 'Desactivar' }).click()
   await page.getByRole('dialog').getByRole('button', { name: 'Confirmar' }).click()
   await row.getByText('Inactiva').waitFor({ timeout: 15000 })
@@ -118,7 +119,7 @@ async function main() {
   await page.getByLabel('Buscar en los registros').fill(sfx)
   const auditText = await page.getByRole('region', { name: 'Acciones registradas' }).innerText()
   check('Auditoría: las acciones ficticias aparecen y se filtran por texto', auditText.includes(sfx), auditText.slice(0, 200))
-  check('Auditoría: el filtro local no hace nuevas peticiones', (await page.getByRole('status').filter({ hasText: 'registros de esta consulta' }).count()) === 1)
+  check('Auditoría: el filtro local no hace nuevas peticiones', (await page.getByRole('status').filter({ hasText: 'registros de esta página' }).count()) === 1)
   await page.getByRole('group', { name: 'Vista de auditoría' }).getByRole('button', { name: 'Sesiones' }).click()
   check('Auditoría: sesiones registradas visibles', await page.getByRole('region', { name: 'Sesiones registradas' }).waitFor({ timeout: 15000 }).then(() => true, () => false))
 
