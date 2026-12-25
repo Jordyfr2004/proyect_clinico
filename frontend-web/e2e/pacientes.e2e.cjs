@@ -12,7 +12,7 @@ async function main() {
   const track = (page) => { page.on('pageerror', (e) => errors.push(e.message)); page.on('response', (r) => { if (r.status() >= 500) errors.push(`HTTP ${r.status()} ${r.url()}`) }) }
   const sfx = String(Date.now()).slice(-6)
   const nameSuffix = [...sfx].map((digit) => String.fromCharCode(65 + Number(digit))).join('').toLowerCase()
-  const createdName = 'Paciente E2e Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1)
+  const createdName = 'Paciente Ficticio ' + nameSuffix[0].toUpperCase() + nameSuffix.slice(1)
   const existingDocument = 'QA-LUCIA-001'
   const fixture = await api('POST', '/pacientes', { nombres: 'Lucía Ficticia Mora', cedula: existingDocument }, token)
   if (fixture.status !== 201 && fixture.status !== 422) throw new Error('No se pudo preparar el paciente ficticio.')

@@ -71,7 +71,7 @@
 .cash-view-summary { margin-bottom: var(--ds-space-3); border-radius: 10px; background: var(--ds-surface-sunken); padding: 8px 12px; color: var(--ds-text-secondary); font-size: var(--ds-text-xs); }
 .cash-view-income { color: var(--ds-success-text); font-weight: 650; }
 .cash-view-expense { color: var(--ds-danger-text); font-weight: 650; }
-@media (max-width: 639px) { .cash-search { max-width: none; flex-basis: 100%; } .cash-export { margin-left: 0; } .cash-type-switch { width: 100%; } .cash-type-switch button { flex: 1; justify-content: center; } }
+@media (max-width: 639px) { .cash-search { max-width: none; flex-basis: 100%; } .cash-export { margin-left: 0; } .cash-type-switch { width: 100%; flex-wrap: wrap; } .cash-type-switch button { flex: 1 0 auto; justify-content: center; } }
 @media (prefers-reduced-motion: reduce) { .cash-type-switch button { transition: none; } }
 @media (max-width: 639px) { .cash-kpi { gap: 12px; padding: 12px 14px; } .cash-kpi-icon { width: 40px; height: 40px; } .cash-kpi-value { font-size: 1.375rem; } }
 
