@@ -9,7 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('agenda', function (Blueprint $table): void {
-            $table->timestampTz('atendida_en')->nullable();
+            $table->timestamp('atendida_en')->nullable();
         });
     }
 
