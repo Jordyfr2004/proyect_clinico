@@ -162,7 +162,7 @@ class ActividadService
             $actividad = Actividad::create([
                 'agenda_id' => $cita->id,
                 'paciente_id' => $cita->paciente_id,
-                'fecha' => $cita->fecha->toDateString(),
+                'fecha' => ($cita->atendida_en ?? $cita->fecha)->toDateString(),
                 'actividad' => $datos['actividad']
                     ?? 'Consulta médica',
                 'precio' => $datos['precio'],

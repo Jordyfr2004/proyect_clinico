@@ -358,6 +358,8 @@ Route::prefix('agenda')->group(function () {
 
         Route::get('/', [AgendaController::class, 'index']);
 
+        Route::get('/citas-medicas', [AgendaController::class, 'citasMedicas']);
+
         Route::post('/cita-medica', [AgendaController::class, 'crearCitaMedica']);
 
         Route::put('/solicitud/{id}/programar', [AgendaController::class, 'programarSolicitud']);

@@ -75,10 +75,10 @@ class EsquemasTrazabilidadTest extends TestCase
     public function test_changes_are_traced_with_user_ip_and_previous_values(): void
     {
         Sanctum::actingAs($this->doctora);
-        $paciente = Paciente::create(['codigo_paciente' => '001', 'nombres' => 'Ana', 'cedula' => '1234567890']);
+        $paciente = Paciente::create(['codigo_paciente' => '001', 'nombres' => 'Ana', 'cedula' => '0911234565']);
 
         $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.30'])
-            ->putJson("/api/pacientes/{$paciente->id}", ['nombres' => 'Ana María', 'cedula' => '1234567890'])
+            ->putJson("/api/pacientes/{$paciente->id}", ['nombres' => 'Ana María', 'cedula' => '0911234565'])
             ->assertOk();
 
         $cambio = DB::table('registro_cambios')

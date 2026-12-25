@@ -4,10 +4,9 @@ namespace App\Http\Requests\Paciente;
 
 use App\Models\Paciente;
 use App\Support\ReglasDatos;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UpdatePacienteRequest extends FormRequest
+class UpdatePacienteRequest extends DatosPacienteRequest
 {
     public function authorize(): bool
     {
@@ -23,12 +22,12 @@ class UpdatePacienteRequest extends FormRequest
             'cedula' => [
                 'sometimes',
                 'required',
-                ...ReglasDatos::cedula(),
+                'bail', 'string', $this->documentoValido(),
                 Rule::unique('pacientes', 'cedula')->ignore($paciente),
             ],
-            'telefono' => ['sometimes', 'nullable', ...ReglasDatos::telefono()],
+            'telefono' => ['sometimes', 'nullable', 'bail', 'string', $this->telefonoValido()],
             'direccion' => ['sometimes', 'nullable', 'string', 'max:'.ReglasDatos::DIRECCION_MAX],
-            'fecha_nacimiento' => ['sometimes', 'nullable', 'date', 'before_or_equal:today'],
+            'fecha_nacimiento' => ['sometimes', 'nullable', 'date_format:Y-m-d', 'before_or_equal:today'],
         ];
     }
 
@@ -40,7 +39,7 @@ class UpdatePacienteRequest extends FormRequest
             'nombres.required' => 'Los nombres del paciente son obligatorios.',
             'cedula.required' => 'La cédula del paciente es obligatoria.',
             'cedula.unique' => 'Ya existe un paciente registrado con esta cédula.',
-            'fecha_nacimiento.date' => 'La fecha de nacimiento no es válida.',
+            'fecha_nacimiento.date_format' => 'La fecha de nacimiento no es válida.',
             'fecha_nacimiento.before_or_equal' => 'La fecha de nacimiento no puede ser futura.',
         ];
     }

@@ -53,7 +53,7 @@ class ValidacionDatosTest extends TestCase
     private function paciente(array $datos = []): array
     {
         return array_merge([
-            'nombres' => 'María José Pérez-Loor', 'cedula' => '1312345678',
+            'nombres' => 'María José Pérez-Loor', 'cedula' => '1312345679',
             'telefono' => '0991234567', 'direccion' => 'Av. 4 de Noviembre, Manta',
             'fecha_nacimiento' => '1990-05-01',
         ], $datos);
@@ -67,13 +67,13 @@ class ValidacionDatosTest extends TestCase
             'nombre muy corto' => ['nombres', 'Al'],
             'nombre muy largo' => ['nombres', str_repeat('a', 101)],
             'nombre que empieza con espacio raro' => ['nombres', '-Ana'],
-            'cédula con letras' => ['cedula', '13123A5678'],
+            'cédula de ceros' => ['cedula', '0000000000'],
             'cédula de 9 dígitos' => ['cedula', '131234567'],
             'cédula de 11 dígitos' => ['cedula', '13123456789'],
             'cédula con guion' => ['cedula', '131234567-8'],
             'teléfono con letras' => ['telefono', '09912abc67'],
-            'teléfono con espacios' => ['telefono', '099 123 4567'],
-            'teléfono con +' => ['telefono', '+593991234'],
+            'teléfono de ceros' => ['telefono', '0000000000'],
+            'prefijo inválido' => ['telefono', '+0991234567'],
             'teléfono muy corto' => ['telefono', '12345'],
             'teléfono muy largo' => ['telefono', '09912345678'],
             'dirección muy larga' => ['direccion', str_repeat('a', 256)],
@@ -118,14 +118,31 @@ class ValidacionDatosTest extends TestCase
 
         $this->postJson('/api/pacientes', $this->paciente())->assertCreated();
         // El teléfono es opcional para la clínica; un fijo de 7 dígitos también vale.
-        $this->postJson('/api/pacientes', $this->paciente(['cedula' => '0912345678', 'telefono' => null]))->assertCreated();
-        $this->postJson('/api/pacientes', $this->paciente(['cedula' => '1712345678', 'telefono' => '2345678']))->assertCreated();
+        $this->postJson('/api/pacientes', $this->paciente(['cedula' => '0912345675', 'telefono' => null]))->assertCreated();
+        $this->postJson('/api/pacientes', $this->paciente(['cedula' => '1712345675', 'telefono' => '2345678']))->assertCreated();
 
         $this->postJson('/api/pacientes', $this->paciente(['cedula' => '123', 'telefono' => 'abc', 'nombres' => 'Ana1']))
             ->assertUnprocessable()
-            ->assertJsonPath('errors.cedula.0', 'La cédula debe tener exactamente 10 números.')
-            ->assertJsonPath('errors.telefono.0', 'El teléfono solo puede tener números (de 7 a 10 dígitos).')
+            ->assertJsonPath('errors.cedula.0', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.')
+            ->assertJsonPath('errors.telefono.0', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.')
             ->assertJsonPath('errors.nombres.0', 'El nombre solo puede tener letras y espacios (sin números ni símbolos).');
+    }
+
+    public function test_normaliza_documento_extranjero_y_detecta_duplicado(): void
+    {
+        Sanctum::actingAs($this->doctora);
+        $datos = $this->paciente([
+            'nombres' => 'Paciente   Ficticio',
+            'cedula' => ' ab-12345 ',
+            'telefono' => '+593 (99) 123-4567',
+        ]);
+
+        $this->postJson('/api/pacientes', $datos)->assertCreated()
+            ->assertJsonPath('data.nombres', 'Paciente Ficticio')
+            ->assertJsonPath('data.cedula', 'AB-12345')
+            ->assertJsonPath('data.telefono', '+593991234567');
+        $this->postJson('/api/pacientes', $datos)->assertUnprocessable()
+            ->assertJsonPath('errors.cedula.0', 'Ya existe un paciente registrado con esta cédula.');
     }
 
     public function test_login_rejects_special_characters_and_long_usernames_without_counting_an_attempt(): void

@@ -6,6 +6,8 @@ use App\Models\Odontograma;
 use App\Models\Paciente;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 
 class OdontogramaService
 {
@@ -24,7 +26,7 @@ class OdontogramaService
         $odontograma = Odontograma::where(
             'paciente_id',
             $pacienteId
-        )->first();
+        )->with('actualizadoPor:id,name')->first();
 
         return [
             'paciente' => $paciente,
@@ -35,10 +37,11 @@ class OdontogramaService
     public function guardar(
         string $pacienteId,
         array $datos,
-        User $user
+        User $user,
+        ?string $revision = null
     ): ?Odontograma {
-        return DB::transaction(function () use ($pacienteId, $datos, $user) {
-            $paciente = Paciente::find($pacienteId);
+        return DB::transaction(function () use ($pacienteId, $datos, $user, $revision) {
+            $paciente = Paciente::lockForUpdate()->find($pacienteId);
 
             if (!$paciente) {
                 return null;
@@ -47,7 +50,8 @@ class OdontogramaService
             $odontogramaExistente = Odontograma::where(
                 'paciente_id',
                 $pacienteId
-            )->exists();
+            )->first();
+            $this->verificarRevision($odontogramaExistente, $revision);
 
             $odontograma = Odontograma::updateOrCreate(
                 [
@@ -55,6 +59,8 @@ class OdontogramaService
                 ],
                 [
                     'datos' => $datos['datos'],
+                    'actualizado_por_id' => $user->id,
+                    'revision' => (string) Str::uuid(),
                 ]
             );
 
@@ -74,16 +80,17 @@ class OdontogramaService
                 );
             }
 
-            return $odontograma;
+            return $odontograma->load('actualizadoPor:id,name');
         });
     }
 
     public function eliminar(
         string $pacienteId,
-        User $user
+        User $user,
+        ?string $revision = null
     ): string {
-        return DB::transaction(function () use ($pacienteId, $user) {
-            $paciente = Paciente::find($pacienteId);
+        return DB::transaction(function () use ($pacienteId, $user, $revision) {
+            $paciente = Paciente::lockForUpdate()->find($pacienteId);
 
             if (!$paciente) {
                 return 'paciente_no_encontrado';
@@ -93,6 +100,8 @@ class OdontogramaService
                 'paciente_id',
                 $pacienteId
             )->first();
+
+            $this->verificarRevision($odontograma, $revision);
 
             if (!$odontograma) {
                 return 'odontograma_no_encontrado';
@@ -109,5 +118,12 @@ class OdontogramaService
 
             return 'eliminado';
         });
+    }
+
+    private function verificarRevision(?Odontograma $odontograma, ?string $revision): void
+    {
+        if ($revision !== null && ($odontograma?->revision ?? ($odontograma ? 'anterior' : 'nuevo')) !== $revision) {
+            throw new ConflictHttpException('El odontograma cambió desde que lo abriste. Consulta la versión actual.');
+        }
     }
 }

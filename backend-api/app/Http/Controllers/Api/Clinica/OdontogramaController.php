@@ -55,7 +55,8 @@ class OdontogramaController extends Controller
             ->guardar(
                 $pacienteId,
                 $datos,
-                $request->user()
+                $request->user(),
+                $request->header('X-Odontogram-Revision')
             );
 
         if (!$odontograma) {
@@ -78,7 +79,8 @@ class OdontogramaController extends Controller
             ->odontogramaService
             ->eliminar(
                 $pacienteId,
-                $request->user()
+                $request->user(),
+                $request->header('X-Odontogram-Revision')
             );
 
         if ($resultado === 'paciente_no_encontrado') {

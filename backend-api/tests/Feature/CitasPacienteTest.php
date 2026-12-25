@@ -25,6 +25,7 @@ class CitasPacienteTest extends TestCase
             '2026_09_25_163636_add_username_and_role_to_users_table.php',
             '2026_09_25_164339_add_paciente_id_to_users_table.php',
             '2026_10_02_191138_create_agendas_table.php',
+            '2026_12_24_000002_add_attended_at_to_agenda.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
             '2026_10_13_191421_create_categorias_servicios_table.php',
             '2026_10_13_191857_create_servicios_consultorio_table.php',

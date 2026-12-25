@@ -23,10 +23,10 @@ final class ReglasDatos
     public const NOMBRE_MAX = 100;
 
     /** Teléfono: solo dígitos, de 7 (fijo) a 10 (celular). */
-    public const TELEFONO = '/^\d{7,10}$/';
+    public const TELEFONO = '/^(?!0{7,10}$)\d{7,10}$/';
 
     /** Cédula ecuatoriana: exactamente 10 dígitos. */
-    public const CEDULA = '/^\d{10}$/';
+    public const CEDULA = '/^(?!0{10}$)\d{10}$/';
 
     public const DIRECCION_MAX = 255;
 

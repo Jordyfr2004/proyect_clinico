@@ -32,6 +32,7 @@ class AtenderCitaTest extends TestCase
             '2026_09_25_164339_add_paciente_id_to_users_table.php',
             '2026_10_02_043042_create_actividads_table.php',
             '2026_10_02_191138_create_agendas_table.php',
+            '2026_12_24_000002_add_attended_at_to_agenda.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
             '2026_10_03_191429_create_accion_registradas_table.php',
             '2026_10_03_050424_create_egresos_table.php',
@@ -71,6 +72,23 @@ class AtenderCitaTest extends TestCase
             'fecha' => '2026-10-20', 'hora_inicio' => '10:00', 'hora_fin' => '10:45',
             'tipo' => 'cita_medica', 'estado' => 'programada',
         ], $extra));
+    }
+
+    public function test_adelanto_exige_confirmacion_y_cobra_en_la_fecha_real(): void
+    {
+        $cita = $this->cita(['fecha' => now()->addDays(2)->toDateString(), 'servicio_id' => $this->servicio->id]);
+        $url = "/api/agenda/{$cita->id}/atender";
+        $datos = ['diagnostico' => 'Diagnóstico ficticio', 'tratamiento' => 'Tratamiento ficticio'];
+
+        $this->putJson($url, $datos)->assertConflict();
+        $this->assertSame('programada', $cita->refresh()->estado);
+        $this->assertFalse(Actividad::where('agenda_id', $cita->id)->exists());
+
+        $datos['confirmar_adelanto'] = true;
+        $this->putJson($url, $datos)->assertOk()->assertJsonPath('data.actividad.fecha', now()->toDateString());
+        $this->assertNotNull($cita->refresh()->atendida_en);
+        $this->putJson($url, $datos)->assertConflict();
+        $this->assertSame(1, Actividad::where('agenda_id', $cita->id)->count());
     }
 
     public function test_atiende_la_cita_en_un_paso_con_el_precio_del_catalogo(): void

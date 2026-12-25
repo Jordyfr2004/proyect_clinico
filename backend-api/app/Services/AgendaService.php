@@ -102,6 +102,10 @@ class AgendaService
             ->orderBy('fecha')
             ->orderBy('hora_inicio');
 
+        if (!empty($filtros['paciente_id'])) {
+            $query->where('paciente_id', $filtros['paciente_id'])->where('tipo', 'cita_medica');
+        }
+
         if (!empty($filtros['fecha'])) {
             $query->whereDate(
                 'fecha',
@@ -126,6 +130,7 @@ class AgendaService
         // Sin filtro de fecha: el mes actual, más las solicitudes pendientes
         // (que aún no tienen fecha). Así nunca se carga todo el historial.
         if (
+            empty($filtros['paciente_id']) &&
             empty($filtros['fecha']) &&
             (empty($filtros['mes']) || empty($filtros['anio']))
         ) {
@@ -156,6 +161,87 @@ class AgendaService
 
         return $query->get()
             ->each(fn (Agenda $registro) => $this->presentarSegunRol($registro, $user));
+    }
+
+    /**
+     * Listado paginado (20) de citas médicas con fecha, para la pantalla de citas.
+     *
+     * Vistas: 'por_atender' (programadas, de la más temprana a la más tarde),
+     * 'completada' y 'cancelada' (de la más reciente a la más antigua). Las
+     * completadas y canceladas no se borran: solo salen de la vista principal.
+     * Devuelve también los contadores de cada vista y los días del mes con citas.
+     */
+    public function listarCitasMedicas(array $filtros, ?User $user = null): array
+    {
+        $vista = $filtros['vista'] ?? 'por_atender';
+        $hoy = Carbon::today();
+        $mes = (int) ($filtros['mes'] ?? $hoy->month);
+        $anio = (int) ($filtros['anio'] ?? $hoy->year);
+        $buscar = trim($filtros['buscar'] ?? '');
+
+        $delMes = fn () => Agenda::query()
+            ->where('tipo', 'cita_medica')
+            ->whereNotNull('fecha')
+            ->whereMonth('fecha', $mes)
+            ->whereYear('fecha', $anio)
+            ->when($buscar !== '', function ($query) use ($buscar) {
+                $patron = '%'
+                    . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], mb_strtolower($buscar))
+                    . '%';
+
+                $query->where(function ($query) use ($patron) {
+                    $query->whereRaw("LOWER(nombre_reserva) LIKE ? ESCAPE '!'", [$patron])
+                        ->orWhereHas('paciente', function ($query) use ($patron) {
+                            $query->whereRaw("LOWER(nombres) LIKE ? ESCAPE '!'", [$patron])
+                                ->orWhereRaw("LOWER(codigo_paciente) LIKE ? ESCAPE '!'", [$patron]);
+                        });
+                });
+            });
+
+        $filtradas = fn () => $delMes()
+            ->when(!empty($filtros['fecha']), fn ($query) => $query->whereDate('fecha', $filtros['fecha']));
+
+        $estado = $vista === 'por_atender' ? 'programada' : $vista;
+        $orden = $vista === 'por_atender' ? 'asc' : 'desc';
+
+        $soloVencidas = $vista === 'por_atender' && !empty($filtros['vencidas']);
+        $ahora = now();
+        $paginado = $filtradas()
+            ->with(['paciente', 'servicio'])
+            ->where('estado', $estado)
+            ->when($soloVencidas, fn ($query) => $query->whereNull('llegada_en')->where(fn ($query) => $query
+                ->whereDate('fecha', '<', $ahora->toDateString())
+                ->orWhere(fn ($query) => $query->whereDate('fecha', $ahora->toDateString())
+                    ->whereTime('hora_fin', '<=', $ahora->format('H:i:s')))))
+            ->orderBy('fecha', $orden)
+            ->orderBy('hora_inicio', $orden)
+            ->orderBy('id')
+            ->paginate(20)
+            ->withQueryString()
+            ->through(fn (Agenda $registro) => $this->presentarSegunRol($registro, $user));
+
+        $porEstado = $filtradas()
+            ->selectRaw('estado, COUNT(*) as total')
+            ->groupBy('estado')
+            ->pluck('total', 'estado');
+
+        $dias = $delMes()
+            ->selectRaw('DATE(fecha) as dia')
+            ->distinct()
+            ->orderBy('dia')
+            ->pluck('dia')
+            ->map(fn ($dia) => substr((string) $dia, 0, 10))
+            ->values();
+
+        return [
+            'paginado' => $paginado,
+            'conteos' => [
+                'por_atender' => (int) ($porEstado['programada'] ?? 0),
+                'completada' => (int) ($porEstado['completada'] ?? 0),
+                'cancelada' => (int) ($porEstado['cancelada'] ?? 0),
+            ],
+            'dias' => $dias,
+        ];
     }
 
     public function obtenerPorId(
@@ -584,7 +670,8 @@ class AgendaService
 
                 if (
                     isset($datos['fecha']) &&
-                    $registro->estado === 'completada'
+                    $registro->estado === 'completada' &&
+                    !$registro->atendida_en
                 ) {
                     $registro->actividad()->update([
                         'fecha' => $registro
@@ -728,6 +815,10 @@ class AgendaService
                     ];
                 }
 
+                if (!$registro->fecha || (!$this->yaInicio($registro) && !($datos['confirmar_adelanto'] ?? false))) {
+                    return ['estado' => 'requiere_confirmar_adelanto', 'registro' => $registro];
+                }
+
                 $diagnostico = trim(
                     $datos['diagnostico'] ?? $registro->diagnostico ?? ''
                 );
@@ -768,6 +859,7 @@ class AgendaService
 
                 $cambios = [
                     'estado' => 'completada',
+                    'atendida_en' => now(),
                     'servicio_id' => $servicio?->id,
                 ];
 
@@ -1019,6 +1111,10 @@ class AgendaService
                     ];
                 }
 
+                if (!$registro->fecha || (!$this->yaInicio($registro) && !($datos['confirmar_adelanto'] ?? false))) {
+                    return ['estado' => 'requiere_confirmar_adelanto', 'registro' => $registro];
+                }
+
                 /*
                  * Para paciente registrado se requieren
                  * diagnóstico y tratamiento.
@@ -1040,6 +1136,7 @@ class AgendaService
 
                 $registro->update([
                     'estado' => 'completada',
+                    'atendida_en' => now(),
                 ]);
 
                 $registro->load('paciente');

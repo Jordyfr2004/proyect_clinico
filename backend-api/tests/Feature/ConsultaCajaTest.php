@@ -22,6 +22,7 @@ class ConsultaCajaTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->travelTo(now()->setDate(2026, 10, 29)->setTime(18, 0));
         config(['database.default' => 'sqlite', 'database.connections.sqlite.database' => ':memory:']);
         DB::purge('sqlite');
         foreach ([
@@ -30,6 +31,7 @@ class ConsultaCajaTest extends TestCase
             '2026_09_25_163636_add_username_and_role_to_users_table.php',
             '2026_10_02_043042_create_actividads_table.php',
             '2026_10_02_191138_create_agendas_table.php',
+            '2026_12_24_000002_add_attended_at_to_agenda.php',
             '2026_10_03_030037_add_clinical_fields_to_agenda_table.php',
             '2026_10_13_191421_create_categorias_servicios_table.php',
             '2026_10_13_191857_create_servicios_consultorio_table.php',
@@ -146,8 +148,8 @@ class ConsultaCajaTest extends TestCase
         $this->putJson('/api/actividades/'.$actividad->id, ['fecha' => '2026-10-30'])->assertUnprocessable();
         $this->putJson('/api/agenda/'.$cita->id, ['fecha' => '2026-10-30'])->assertOk();
         $this->putJson('/api/actividades/'.$actividad->id, ['precio' => '40.75'])->assertOk();
-        $this->assertSame('2026-10-30', $actividad->fresh()->fecha->toDateString());
-        $this->getJson('/api/reportes/caja?periodo=dia&fecha=2026-10-29')->assertJsonPath('saldo', '0.00');
-        $this->getJson('/api/reportes/caja?periodo=dia&fecha=2026-10-30')->assertJsonPath('saldo', '40.75');
+        $this->assertSame('2026-10-29', $actividad->fresh()->fecha->toDateString());
+        $this->getJson('/api/reportes/caja?periodo=dia&fecha=2026-10-29')->assertJsonPath('saldo', '40.75');
+        $this->getJson('/api/reportes/caja?periodo=dia&fecha=2026-10-30')->assertJsonPath('saldo', '0.00');
     }
 }

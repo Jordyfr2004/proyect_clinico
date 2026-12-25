@@ -23,6 +23,7 @@ class AgendaController extends Controller
             'mes' => ['nullable', 'integer', 'between:1,12'],
             'anio' => ['nullable', 'integer', 'between:2000,2100'],
             'tipo' => ['nullable', 'in:personal,cita_medica'],
+            'paciente_id' => ['nullable', 'uuid'],
             'estado' => ['nullable', 'in:pendiente,programada,completada,cancelada'],
         ], [
             'fecha.date_format' => 'La fecha debe tener el formato AAAA-MM-DD.',
@@ -34,6 +35,10 @@ class AgendaController extends Controller
             'estado.in' => 'El estado no es válido.',
         ]);
 
+        if (!empty($filtros['paciente_id']) && $request->user()->role !== 'doctora') {
+            abort(403);
+        }
+
         $registros = $this->agendaService->listar(
             $filtros,
             $request->user()
@@ -42,6 +47,45 @@ class AgendaController extends Controller
         return response()->json([
             'data' => $registros,
         ]);
+    }
+
+    /**
+     * Citas médicas paginadas (20 por página) por vista: por atender,
+     * completadas o canceladas, con sus contadores.
+     */
+    public function citasMedicas(Request $request): JsonResponse
+    {
+        $filtros = $request->validate([
+            'vista' => ['nullable', 'in:por_atender,completada,cancelada'],
+            'vencidas' => ['sometimes', 'in:1'],
+            'mes' => ['nullable', 'integer', 'between:1,12', 'required_with:anio'],
+            'anio' => ['nullable', 'integer', 'between:2000,2100', 'required_with:mes'],
+            'fecha' => ['nullable', 'date_format:Y-m-d'],
+            'buscar' => ['nullable', 'string', 'max:255'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ], [
+            'vista.in' => 'La vista debe ser por_atender, completada o cancelada.',
+            'mes.integer' => 'El mes debe ser un número entre 1 y 12.',
+            'mes.between' => 'El mes debe ser un número entre 1 y 12.',
+            'mes.required_with' => 'Indica el mes junto con el año.',
+            'anio.integer' => 'El año no es válido.',
+            'anio.between' => 'El año no es válido.',
+            'anio.required_with' => 'Indica el año junto con el mes.',
+            'fecha.date_format' => 'La fecha debe tener el formato AAAA-MM-DD.',
+        ]);
+
+        $resultado = $this->agendaService->listarCitasMedicas(
+            $filtros,
+            $request->user()
+        );
+
+        return response()->json(array_merge(
+            $resultado['paginado']->toArray(),
+            [
+                'conteos' => $resultado['conteos'],
+                'dias' => $resultado['dias'],
+            ]
+        ));
     }
 
     public function show(Request $request, string $id): JsonResponse
@@ -525,6 +569,7 @@ class AgendaController extends Controller
         string $id
     ): JsonResponse {
         $datos = $request->validate([
+            'confirmar_adelanto' => ['sometimes', 'boolean'],
             'diagnostico' => ['sometimes', 'nullable', 'string'],
             'tratamiento' => ['sometimes', 'nullable', 'string'],
             'observacion' => ['sometimes', 'nullable', 'string'],
@@ -548,6 +593,9 @@ class AgendaController extends Controller
             'no_programada' => response()->json([
                 'message' => 'La cita no se encuentra programada.',
             ], 409),
+            'requiere_confirmar_adelanto' => response()->json([
+                'message' => 'Confirma que la atención se realizó antes del horario programado.',
+            ], 409),
             'sin_datos_clinicos' => response()->json([
                 'message' => 'El diagnóstico y el tratamiento son obligatorios para atender la cita.',
             ], 422),
@@ -566,6 +614,7 @@ class AgendaController extends Controller
         string $id
     ): JsonResponse {
         $datos = $request->validate([
+            'confirmar_adelanto' => ['sometimes', 'boolean'],
             'actividad' => ['sometimes', 'required', 'string', 'max:255'],
             'precio' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:99999999.99'],
         ]);
@@ -587,6 +636,12 @@ class AgendaController extends Controller
         if ($resultado['estado'] === 'no_programada') {
             return response()->json([
                 'message' => 'La cita no se encuentra programada.',
+            ], 409);
+        }
+
+        if ($resultado['estado'] === 'requiere_confirmar_adelanto') {
+            return response()->json([
+                'message' => 'Confirma que la atención se realizó antes del horario programado.',
             ], 409);
         }
 
