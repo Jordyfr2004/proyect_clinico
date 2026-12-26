@@ -1368,6 +1368,12 @@ class AgendaService
                         "Eliminaste una cita médica de {$registro->nombre_reserva}.";
                 }
 
+                if (\Illuminate\Support\Facades\Schema::hasTable('odontograma_revisiones')
+                    && \App\Models\OdontogramaRevision::where('cita_id', $id)->exists()) {
+                    throw new \Symfony\Component\HttpKernel\Exception\ConflictHttpException(
+                        'La cita está vinculada a una evaluación dental y debe conservarse.'
+                    );
+                }
                 $registro->delete();
 
                 AuditoriaService::registrarAccion(
