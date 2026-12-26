@@ -15,7 +15,15 @@ const notificationSchema = z.object({
   leida_en: z.string().nullable(),
   created_at: z.string(),
 })
-const listSchema = z.object({ data: z.array(notificationSchema), no_leidas: z.number().int().nonnegative() })
+const listSchema = z.object({
+  data: z.array(notificationSchema),
+  no_leidas: z.number().int().nonnegative(),
+  current_page: z.number().int().positive(),
+  last_page: z.number().int().positive(),
+  per_page: z.number().int().positive(),
+  total: z.number().int().nonnegative(),
+})
+export type NotificationFilter = 'todas' | 'no_leidas'
 
 export type ClinicNotification = z.infer<typeof notificationSchema>
 export type ClinicNotifications = z.infer<typeof listSchema>
@@ -27,16 +35,37 @@ function requireApiBaseUrl() {
   if (!apiClient.defaults.baseURL) throw new Error('VITE_API_BASE_URL is not configured')
 }
 
-export async function getClinicNotifications(signal?: AbortSignal): Promise<ClinicNotifications> {
+export async function getClinicNotifications(signal?: AbortSignal, params?: { page?: number; estado?: NotificationFilter }): Promise<ClinicNotifications> {
   requireApiBaseUrl()
-  const { data } = await apiClient.get<unknown>('/notificaciones', signal ? { signal } : undefined)
-  return listSchema.parse(data)
+  const { data } = await apiClient.get<unknown>('/notificaciones', params ? { params, signal } : signal ? { signal } : undefined)
+  const page = listSchema.parse(data)
+  if (page.current_page !== (params?.page ?? 1)) throw new Error('La página de notificaciones no coincide')
+  return page
 }
 
 export async function markNotificationRead(id: string): Promise<ClinicNotification> {
   requireApiBaseUrl()
   const { data } = await apiClient.put<unknown>(`/notificaciones/${encodeURIComponent(id)}/leida`)
-  return z.object({ data: notificationSchema }).refine((response) => response.data.id === id, { message: 'La notificación no coincide' }).parse(data).data
+  return z.object({ data: notificationSchema }).refine((response) => response.data.id === id && response.data.leida_en !== null, { message: 'La notificación no coincide' }).parse(data).data
+}
+
+export async function getNotificationPages(filter: NotificationFilter, pages: number, signal: AbortSignal): Promise<ClinicNotifications> {
+  const first = await getClinicNotifications(signal, { page: 1, estado: filter })
+  const records = new Map(first.data.map((record) => [record.id, record]))
+  let currentPage = 1
+  for (let page = 2; page <= Math.min(pages, first.last_page); page++) {
+    const next = await getClinicNotifications(signal, { page, estado: filter })
+    next.data.forEach((record) => { if (!records.has(record.id)) records.set(record.id, record) })
+    currentPage = page
+  }
+  const data = [...records.values()].sort((a, b) => b.created_at.localeCompare(a.created_at) || b.id.localeCompare(a.id))
+  return { ...first, data, current_page: currentPage }
+}
+
+export async function markAllNotificationsRead(): Promise<{ message: string; actualizadas: number; no_leidas: number }> {
+  requireApiBaseUrl()
+  const { data } = await apiClient.put<unknown>('/notificaciones/leidas')
+  return z.object({ message: z.string().min(1), actualizadas: z.number().int().nonnegative(), no_leidas: z.literal(0) }).parse(data)
 }
 
 const absolute = new Intl.DateTimeFormat('es-EC', { timeZone: CLINIC_TIME_ZONE, day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })
