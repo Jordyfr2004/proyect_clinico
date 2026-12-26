@@ -19,6 +19,8 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Clave solo para pruebas: así la suite corre aunque no exista un .env. -->
+        <env name="APP_KEY" value="base64:cHJ1ZWJhcy1jbGluaWNhLW5vLXVzYXItZW4tcHJvZCE="/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>

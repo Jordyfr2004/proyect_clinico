@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\NotificacionClinica;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
+use Illuminate\Http\Request;
 
 /**
  * Notificaciones de la doctora. Las crea el consumidor
@@ -13,14 +14,17 @@ use Illuminate\Support\Str;
  */
 class NotificacionClinicaController extends Controller
 {
-    public function index(): JsonResponse
+    use PaginaNotificaciones;
+
+    public function index(Request $request): JsonResponse
     {
-        return response()->json([
-            'data' => NotificacionClinica::orderByDesc('created_at')
-                ->limit(50)
-                ->get(),
-            'no_leidas' => NotificacionClinica::whereNull('leida_en')->count(),
-        ]);
+        return $this->listarPaginado($request, NotificacionClinica::query(), NotificacionClinica::whereNull('leida_en')->count());
+    }
+
+    public function marcarTodasLeidas(): JsonResponse
+    {
+        $actualizadas = NotificacionClinica::whereNull('leida_en')->update(['leida_en' => now()]);
+        return $this->respuestaTodasLeidas($actualizadas);
     }
 
     public function marcarLeida(string $id): JsonResponse

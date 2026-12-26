@@ -433,6 +433,7 @@ Route::middleware('auth:sanctum', 'role:doctora,asistente')->prefix('notificacio
 
     Route::get('/', [NotificacionClinicaController::class, 'index']);
 
+    Route::put('/leidas', [NotificacionClinicaController::class, 'marcarTodasLeidas']);
     Route::put('/{id}/leida', [NotificacionClinicaController::class, 'marcarLeida']);
 
 });

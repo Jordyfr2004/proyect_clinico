@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use App\Support\DatosPersona;
+use App\Support\ReglasDatos;
 use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterPacienteRequest extends FormRequest
@@ -25,15 +26,15 @@ class RegisterPacienteRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'nombres' => ['required', ...DatosPersona::reglasNombre()],
-            'cedula' => ['required', 'digits:10'],
+            'nombres' => ['required', ...ReglasDatos::nombre()],
+            'cedula' => ['required', ...ReglasDatos::cedula()],
             'email' => [
                 'required',
                 'email',
                 'max:255',
                 'unique:users,email',
             ],
-            'telefono' => ['required', 'digits:10'],
+            'telefono' => ['required', ...ReglasDatos::telefono()],
             'direccion' => ['required', 'string', 'max:255'],
             'fecha_nacimiento' => [
                 'required',

@@ -63,7 +63,7 @@ class ValidacionDatosPersonaTest extends TestCase
         return [
             'cédula corta' => ['cedula', '123456789'],
             'cédula larga' => ['cedula', '12345678901'],
-            'cédula con letras' => ['cedula', '12345678ab'],
+            'cédula con letras' => ['cedula', '0000000000'],
             'teléfono corto' => ['telefono', '099999999'],
             'teléfono con signos' => ['telefono', '099-999-99'],
             'nombre muy corto' => ['nombres', 'Al'],
@@ -71,7 +71,7 @@ class ValidacionDatosPersonaTest extends TestCase
         ];
     }
 
-    /** @dataProvider datosInvalidos */
+    #[\PHPUnit\Framework\Attributes\DataProvider('datosInvalidos')]
     public function test_rechaza_datos_fuera_de_formato_al_editar(string $campo, string $valor): void
     {
         $paciente = $this->paciente();
@@ -89,8 +89,8 @@ class ValidacionDatosPersonaTest extends TestCase
 
         $this->putJson('/api/pacientes/'.$paciente->id, ['cedula' => '123', 'telefono' => '12', 'nombres' => 'Al'])
             ->assertStatus(422)
-            ->assertJsonPath('errors.cedula.0', 'La cédula debe tener exactamente 10 dígitos numéricos.')
-            ->assertJsonPath('errors.telefono.0', 'El teléfono debe tener exactamente 10 dígitos numéricos.')
+            ->assertJsonPath('errors.cedula.0', 'Ingresa una cédula ecuatoriana válida o un documento extranjero alfanumérico de 5 a 20 caracteres.')
+            ->assertJsonPath('errors.telefono.0', 'Ingresa un celular ecuatoriano, un teléfono fijo o un número internacional con prefijo +.')
             ->assertJsonPath('errors.nombres.0', 'Los nombres deben tener al menos 3 caracteres.');
     }
 
@@ -107,7 +107,7 @@ class ValidacionDatosPersonaTest extends TestCase
             $this->assertTrue($errores->has('telefono'), $request::class);
 
             $validos = Validator::make(
-                ['nombres' => 'Juan Mero', 'cedula' => '0912345678', 'telefono' => '0987654321'],
+                ['nombres' => 'Juan Mero', 'cedula' => '0912345675', 'telefono' => '0987654321'],
                 $request->rules(),
             )->errors();
 

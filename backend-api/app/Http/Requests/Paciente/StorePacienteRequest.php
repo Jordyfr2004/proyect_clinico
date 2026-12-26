@@ -24,7 +24,7 @@ class StorePacienteRequest extends DatosPacienteRequest
 
     public function messages(): array
     {
-        return ReglasDatos::mensajes([
+        return ['nombres.min' => 'Los nombres deben tener al menos 3 caracteres.'] + ReglasDatos::mensajes([
             'nombres' => 'nombre', 'cedula' => 'cedula', 'telefono' => 'telefono',
         ]) + [
             'nombres.required' => 'Los nombres del paciente son obligatorios.',
