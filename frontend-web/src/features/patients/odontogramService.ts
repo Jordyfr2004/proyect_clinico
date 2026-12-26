@@ -3,7 +3,7 @@ import { apiClient } from '../../services/apiClient'
 export type JsonObject = { [key: string]: z.infer<ReturnType<typeof z.json>> }
 export type ToothDraft = { condition: 'sano' | 'caries' | 'restauracion' | 'ausente' | 'pendiente'; note: string }
 const jsonData = z.union([z.record(z.string(), z.json()), z.array(z.json())])
-const chartSchema = z.object({ id: z.string().min(1), paciente_id: z.string().min(1), datos: jsonData, revision: z.string().nullish(), updated_at: z.string().nullish(), actualizado_por: z.object({ name: z.string() }).nullish() })
+const chartSchema = z.object({ id: z.string().min(1), paciente_id: z.string().min(1), datos: jsonData, revisiones: z.array(z.object({ id: z.string(), profesional_nombre: z.string().nullable(), evaluada_en: z.string().nullable(), origen: z.string() })).optional(), historial_total: z.number().optional(), revision: z.string().nullish(), updated_at: z.string().nullish(), actualizado_por: z.object({ name: z.string() }).nullish() })
 export type Odontogram = z.infer<typeof chartSchema>
 const object = (value: unknown): value is JsonObject => Boolean(value) && typeof value === 'object' && !Array.isArray(value)
 // Laravel (ConvertEmptyStringsToNull) guarda una observación vacía como null: se interpreta como texto vacío.

@@ -14,6 +14,7 @@ import { PublicHomePage } from '../features/public-home/PublicHomePage'
 import { RouteErrorBoundary } from './RouteErrorBoundary'
 import { routeModules } from './routeModules'
 
+const DentalWorkspace = lazy(() => import("../features/patients/DentalWorkspace").then((module) => ({ default: module.DentalWorkspace })))
 const DashboardPage = lazy(() => routeModules.dashboard().then((module) => ({ default: module.DashboardPage })))
 const AgendaPage = lazy(() => routeModules.agenda().then((module) => ({ default: module.AgendaPage })))
 const MedicalAppointmentsPage = lazy(() => routeModules.medicalAppointments().then((module) => ({ default: module.MedicalAppointmentsPage })))
@@ -120,7 +121,7 @@ export function AppRouter() {
             <Route element={<ClinicalHistorySection/>} path="historial"/>
             <Route element={<PatientDiagnosisSection/>} path="diagnosticos"/>
             <Route element={<Navigate replace to="../diagnosticos?apartado=tratamientos"/>} path="tratamientos"/>
-            <Route element={<Navigate replace to="../diagnosticos?apartado=odontograma"/>} path="odontograma"/>
+            <Route element={<DentalWorkspace/>} path="odontograma"/>
             <Route element={<PatientEvidenceSection/>} path="radiografias"/>
           </Route>
         </Route>

@@ -21,7 +21,9 @@ const quadrants: Record<number, string> = { 1: 'superior derecho', 2: 'superior 
 
 /** Nombre anatómico según la numeración FDI de dos dígitos (cuadrante + posición). */
 export function toothName(tooth: number): string {
-  const quadrant = quadrants[Math.floor(tooth / 10)]
-  const piece = pieces[(tooth % 10) - 1]
+  const q = Math.floor(tooth / 10)
+  const quadrant = quadrants[q > 4 ? q - 4 : q]
+  const position = tooth % 10
+  const piece = q > 4 && position >= 4 ? ['Primer molar temporal', 'Segundo molar temporal'][position - 4] : pieces[position - 1]
   return quadrant && piece ? `${piece} ${quadrant}` : `Pieza ${tooth}`
 }

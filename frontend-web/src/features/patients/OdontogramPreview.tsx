@@ -1,6 +1,6 @@
 import { ChevronLeft, ChevronRight, RefreshCw, Trash2 } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
-import { useOutletContext } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { isAxiosError } from 'axios'
 import { ErrorState } from '../../components/states/ErrorState'
 import { LoadingState } from '../../components/states/LoadingState'
@@ -187,7 +187,7 @@ export function OdontogramPreview() {
 
   return <div className="clinical-odontogram">
     <div className="clinical-section-head">
-      <div><h3 className="clinical-section-title">Odontograma</h3><p className="clinical-section-text">Selecciona una pieza para consultar o registrar su estado. Una pieza sin evaluación registrada no se considera sana.</p></div>
+      <div><Link to={"/pacientes/" + patient.id + "/odontograma"}>Evaluación por superficies e historial dental</Link><h3 className="clinical-section-title">Odontograma</h3><p className="clinical-section-text">Selecciona una pieza para consultar o registrar su estado. Una pieza sin evaluación registrada no se considera sana.</p></div>
       {canWrite ? null : <StatusBadge tone="pending">Solo lectura</StatusBadge>}
     </div>
 

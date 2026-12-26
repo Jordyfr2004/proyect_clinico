@@ -12,6 +12,7 @@ import { useAuth } from '../auth/authContext'
 import { getClinicalHistoryByPatient } from '../clinical-history/clinicalHistoryService'
 import { HISTORY_FIELD_TOTAL, recordedCount } from '../clinical-history/historyDisplay'
 import { getPatientEvidence } from '../evidence/evidenceService'
+import { evaluationOf } from './dentalEvaluation'
 import { conditionOf } from './odontogramDisplay'
 import { chartEditable, getOdontogram, toothDrafts } from './odontogramService'
 import { getPatientClinicalAppointments, patientAppointmentsKey } from './patientAppointments'
@@ -102,7 +103,7 @@ export function PatientSummarySection() {
           <li><Block label="el odontograma" query={odontogram}>{(chart) => {
             const teeth = chart && chartEditable(chart.datos) ? Object.values(toothDrafts(chart.datos)) : []
             const byCondition = [...new Set(teeth.map((tooth) => tooth.condition))].map((condition) => `${teeth.filter((tooth) => tooth.condition === condition).length} ${conditionOf(condition)?.label.toLocaleLowerCase('es') ?? condition}`)
-            return <><StatusIcon ok={Boolean(chart)} partial={false}/><div><p className="summary-status-name">Odontograma</p><p className="summary-status-text">{!chart ? 'No registrado.' : !chartEditable(chart.datos) ? 'Registrado en un formato que esta vista no interpreta.' : teeth.length ? `Registrado · ${teeth.length} ${teeth.length === 1 ? 'pieza anotada' : 'piezas anotadas'} (${byCondition.join(', ')}).` : 'Registrado sin piezas anotadas.'}</p></div><Link className="summary-link" to={`${base}/diagnosticos`}>Abrir odontograma</Link></>
+            return <><StatusIcon ok={Boolean(chart)} partial={false}/><div><p className="summary-status-name">Odontograma</p>{chart?.updated_at ? <p>{formatDate(chart.updated_at.slice(0,10))} · {chart.actualizado_por?.name ?? "Profesional no registrado"}</p> : null}{chart && !Array.isArray(chart.datos) && chart.datos.dental_v2 ? <p>{Object.values(evaluationOf(chart.datos).teeth).filter((t) => t.findings.some((f) => f.condition !== "pendiente")).length} piezas evaluadas</p> : null}<p className="summary-status-text">{!chart ? 'No registrado.' : !Array.isArray(chart.datos) && chart.datos.dental_v2 ? 'Evaluación por superficies registrada.' : !chartEditable(chart.datos) ? 'Registrado en un formato que esta vista no interpreta.' : teeth.length ? `Registrado · ${teeth.length} ${teeth.length === 1 ? 'pieza anotada' : 'piezas anotadas'} (${byCondition.join(', ')}).` : 'Registrado sin piezas anotadas.'}</p></div><Link className="summary-link" to={`${base}/odontograma`}>Abrir odontograma</Link></>
           }}</Block></li>
           <li><Block label="las evidencias" query={evidence}>{(records) => <><StatusIcon ok={records.length > 0} partial={false}/><div><p className="summary-status-name">Evidencias clínicas</p><p className="summary-status-text">{records.length ? `${records.length} ${records.length === 1 ? 'archivo' : 'archivos'}: ${evidenceCounts(records).map((item) => `${item.count} ${item.label.toLocaleLowerCase('es')}`).join(', ')}.` : 'Sin evidencias registradas.'}</p></div><Link className="summary-link" to={`${base}/radiografias`}>Abrir evidencias</Link></>}</Block></li>
         </ul>
@@ -141,6 +142,7 @@ export function PatientSummarySection() {
       </Card>
 
       <Card icon={Images} id="summary-timeline-title" title="Línea de tiempo clínica" wide>
+        {(odontogram.data?.historial_total ?? 0) > 20 ? <p>Se muestran las últimas 20 evaluaciones dentales. <Link to={base + "/odontograma"}>Consultar el historial dental completo</Link></p> : null}
         {timelineErrors.length ? <p className="summary-note summary-note-error" role="alert"><AlertTriangle aria-hidden="true" size={14}/>Línea de tiempo incompleta: no fue posible consultar {timelineErrors.join(' ni ')}.</p> : null}
         {!doctor ? <p className="summary-note"><Lock aria-hidden="true" size={14}/>Las citas médicas no se incluyen porque no están disponibles para tu rol.</p> : null}
         {activitiesPartial ? <p className="summary-note summary-note-error" role="status"><AlertTriangle aria-hidden="true" size={14}/>Línea de tiempo parcial: se muestran {activitiesPartial.items.length} de {activitiesPartial.total} actividades.</p> : null}
