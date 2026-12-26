@@ -49,7 +49,7 @@ export function NotificationBell() {
     if (!notification.cita_id) return
     await markRead(notification)
     setOpen(false)
-    navigate('/citas-medicas', { state: { solicitud: notification.cita_id } })
+    navigate('/citas-medicas?' + new URLSearchParams({ tab: 'solicitudes', solicitud: notification.cita_id! }), { state: { solicitud: notification.cita_id } })
   }
 
   const list = query.data?.data ?? []

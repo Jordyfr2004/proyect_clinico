@@ -5,7 +5,7 @@ import * as clinicalQuery from '../../services/clinicalQuery'
 import { attendAppointment, cancelAppointment, completeAppointment, createMedicalAppointment, createPersonalEntry, deleteAgendaEntry, getMedicalAppointments, getPendingRequests, programRequest, registerClinicalData, updateAgendaEntry, type MedicalView } from '../agenda/agendaService'
 import { listingOf, mockListing, mockListingOnce } from '../../test/medicalListing'
 import { getActiveServices } from '../catalog/catalogService'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter, useLocation, useNavigate } from 'react-router-dom'
 import { AuthContext } from '../auth/authContext'
 import { setClinicalViewState } from '../../services/clinicalViewState'
 // Etapa 7.1 · la página lee el estado de navegación («Abrir solicitud» desde una notificación): requiere un Router.
@@ -605,4 +605,23 @@ describe('MedicalAppointmentsPage', () => {
     const [year, month] = String(medical.fecha).split('-').map(Number)
     expect(getMedicalAppointments).toHaveBeenCalledWith(expect.objectContaining({ mes: month, anio: year }), expect.anything())
   })
+})
+
+
+function TabHistoryProbe() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  return <><output data-testid="tab-url">{location.search}</output><button onClick={() => { void navigate(-1) }}>Atrás de prueba</button><button onClick={() => { void navigate(1) }}>Adelante de prueba</button></>
+}
+
+it('opens requests from the URL and restores tabs with back and forward', async () => {
+  render(<AuthContext.Provider value={{ status: 'authenticated', user: { id: 'staff-1', name: 'Doctora', username: 'doctora', role: 'doctora', paciente_id: null, activo: true }, sessionError: null, login: async () => {}, logout: async () => {} }}><MemoryRouter initialEntries={['/citas-medicas?tab=solicitudes']}><MedicalAppointmentsPage/><TabHistoryProbe/></MemoryRouter></AuthContext.Provider>)
+  expect(await screen.findByRole('tab', { name: /Solicitudes pendientes/ })).toHaveAttribute('aria-selected', 'true')
+  fireEvent.click(screen.getByRole('tab', { name: /Citas registradas/ }))
+  expect(screen.getByRole('tab', { name: /Citas registradas/ })).toHaveAttribute('aria-selected', 'true')
+  fireEvent.click(screen.getByRole('button', { name: 'Atrás de prueba' }))
+  await waitFor(() => expect(screen.getByRole('tab', { name: /Solicitudes pendientes/ })).toHaveAttribute('aria-selected', 'true'))
+  expect(screen.getByTestId('tab-url')).toHaveTextContent('?tab=solicitudes')
+  fireEvent.click(screen.getByRole('button', { name: 'Adelante de prueba' }))
+  await waitFor(() => expect(screen.getByRole('tab', { name: /Citas registradas/ })).toHaveAttribute('aria-selected', 'true'))
 })

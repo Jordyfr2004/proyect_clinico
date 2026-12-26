@@ -252,3 +252,10 @@ describe('DashboardPage', () => {
     expect(within(agenda).getByRole('list')).not.toBe(previousList)
   })
 })
+
+
+it('links the pending requests panel directly to the requests tab', async () => {
+  renderDashboard('doctora')
+  const panel = await screen.findByRole('region', { name: 'Solicitudes pendientes' })
+  expect(within(panel).getByRole('link', { name: 'Ver citas médicas' })).toHaveAttribute('href', '/citas-medicas?tab=solicitudes')
+})

@@ -2,12 +2,8 @@ import { z } from 'zod'
 import { apiClient } from '../../services/apiClient'
 import { CLINIC_TIME_ZONE } from '../agenda/clinicHours'
 
-// Etapa 7.1 · notificaciones clínicas del backend 3a383c2 (NotificacionClinicaController, rol doctora o asistente).
-// GET /notificaciones → { data: las 50 más recientes, no_leidas: total de no leídas en el servidor (puede ser > 50) }.
-// PUT /notificaciones/{id}/leida → { data }. No hay marcado masivo, eliminación ni preferencias por cuenta: las
-// notificaciones son de la clínica (compartidas entre doctora y asistente), no de cada usuario.
-// Las crea el consumidor en cola NotificarDoctoraSolicitudDeCita cuando un paciente solicita una cita; si el paciente
-// cancela la solicitud pendiente, el backend borra la notificación. No hay canal WebSocket (BROADCAST_CONNECTION=log).
+// Notificaciones compartidas por la doctora y la asistente.
+// La API pagina el listado y mantiene el contador global de no leídas.
 const notificationSchema = z.object({
   id: z.string().min(1),
   paciente_id: z.string().nullable(),

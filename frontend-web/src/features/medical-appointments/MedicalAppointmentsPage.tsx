@@ -348,8 +348,16 @@ export function MedicalAppointmentsPage() {
   const [onlyOverdue, setOnlyOverdue] = useState(false)
   // Etapa 7.1 · «Abrir solicitud» desde una notificación: abre la pestaña de solicitudes y resalta la indicada.
   const location = useLocation()
-  const focusRequestId = typeof (location.state as { solicitud?: unknown } | null)?.solicitud === 'string' ? (location.state as { solicitud: string }).solicitud : null
-  const [activeTab, setActiveTab] = useState<'appointments' | 'pending'>(() => focusRequestId ? 'pending' : 'appointments')
+  const requestParams = new URLSearchParams(location.search)
+  const focusRequestId = requestParams.get('solicitud') ?? (typeof (location.state as { solicitud?: unknown } | null)?.solicitud === 'string' ? (location.state as { solicitud: string }).solicitud : null)
+  const activeTab = requestParams.get('cita') || requestParams.get('fecha') ? 'appointments' : requestParams.get('tab') === 'solicitudes' || focusRequestId ? 'pending' : 'appointments'
+  const setActiveTab = (tab: 'appointments' | 'pending') => {
+    const params = new URLSearchParams(location.search)
+    params.delete('cita'); params.delete('fecha'); params.delete('solicitud')
+    if (tab === 'pending') params.set('tab', 'solicitudes')
+    else params.delete('tab')
+    void navigate({ pathname: location.pathname, search: params.toString() }, { state: null })
+  }
   const [menuAbove, setMenuAbove] = useState(false)
   const [dialog, setDialog] = useState<DialogState | null>(null)
   const [formChanged, setFormChanged] = useState(false)
@@ -381,7 +389,6 @@ export function MedicalAppointmentsPage() {
       setOnlyOverdue(false)
       setPatientSearch('')
       setSearchQuery('')
-      setActiveTab('appointments')
       setSelectedEntryId(null)
     }, 0)
     return () => window.clearTimeout(timer)
@@ -399,7 +406,6 @@ export function MedicalAppointmentsPage() {
       setStatusFilter(viewOf(target.estado))
       setPatientSearch('')
       setSearchQuery('')
-      setActiveTab('appointments')
       setSelectedEntryId(target.id)
       navigate(location.pathname, { replace: true, state: null })
     }, 0)

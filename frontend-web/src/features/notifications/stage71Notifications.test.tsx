@@ -43,7 +43,7 @@ describe('Etapa 7.1 · notificationService', () => {
 
 function LocationProbe() {
   const location = useLocation()
-  return <p data-testid="destino">{location.pathname}|{JSON.stringify(location.state)}</p>
+  return <p data-testid="destino">{location.pathname}{location.search}|{JSON.stringify(location.state)}</p>
 }
 function renderBell() {
   return render(<MemoryRouter initialEntries={['/dashboard']}><NotificationBell/><Routes><Route element={<LocationProbe/>} path="*"/></Routes></MemoryRouter>)
@@ -89,7 +89,7 @@ describe('Etapa 7.1 · campana de notificaciones', () => {
     renderBell()
     fireEvent.click(await screen.findByRole('button', { name: 'Notificaciones, 1 sin leer' }))
     fireEvent.click(screen.getByRole('button', { name: 'Abrir solicitud' }))
-    await waitFor(() => expect(screen.getByTestId('destino')).toHaveTextContent('/citas-medicas|{"solicitud":"cita-1"}'))
+    await waitFor(() => expect(screen.getByTestId('destino')).toHaveTextContent('/citas-medicas?tab=solicitudes&solicitud=cita-1|{"solicitud":"cita-1"}'))
     expect(screen.queryByRole('dialog', { name: 'Notificaciones clínicas' })).toBeNull()
   })
 
