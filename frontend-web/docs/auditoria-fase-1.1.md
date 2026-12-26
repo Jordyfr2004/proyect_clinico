@@ -129,3 +129,34 @@ Commits de frontend-web, publicados en su rama.
 El commit del propio informe se consulta en el [historial del documento](https://github.com/Jordyfr2004/proyect_clinico/commits/frontend-web/frontend-web/docs/auditoria-fase-1.1.md).
 
 La divergencia histórica entre ramas puede persistir porque los commits de presentación y merges previos tienen propósitos distintos. La igualdad del árbol backend-api verifica la integración funcional. La aceptación definitiva corresponde a la auditoría independiente, con los límites de móvil y servicios externos expresamente documentados.
+
+
+## Ajuste final de notificaciones web
+
+La auditoría posterior comprobó que la campana descartaba los metadatos de página, mostraba únicamente la primera página y conservaba una referencia a 50 registros. Los filtros y el marcado masivo de la API tampoco estaban conectados a sus controles.
+
+Se implementó el consumo estricto de current_page, last_page, per_page y total, junto con no_leidas. Cargar más amplía el conjunto consultado. Las actualizaciones manuales, de foco y del sondeo vuelven a consultar las páginas abiertas desde la primera, combinan por ID y mantienen el orden cronológico. El conjunto anterior se conserva si falla una consulta adicional. Los filtros Todas y Sin leer envían estado=todas o estado=no_leidas y reinician la paginación al cambiar.
+
+Marcar todas como leídas consume PUT /notificaciones/leidas con confirmación que explica el efecto compartido para doctora y asistente. El bloqueo síncrono impide dobles envíos y se conserva el marcado individual. La interfaz consulta otra vez el contador global y el listado después de confirmar la escritura. Las respuestas inválidas y los errores muestran un aviso. El enlace a la solicitud conserva el identificador en la URL.
+
+Se distinguieron carga inicial, carga adicional, actualización, lista vacía, filtro sin resultados, error de consulta, error de escritura y confirmación de lectura. Se retiraron los mensajes de cantidades fijas. La lista desplazable admite foco de teclado y los botones usan colores del sistema con contraste comprobado. La confirmación compartida mantiene abierta la campana durante la interacción con el diálogo.
+
+Los archivos modificados fueron notificationService.ts, NotificationBell.tsx, notifications.css y stage71Notifications.test.tsx, dentro de frontend-web/src/features/notifications, y el E2E frontend-web/e2e/notificaciones-fase11.e2e.cjs. Esta sección actualiza el informe requerido. Se atendieron RF-01 a RF-05 del ajuste usando los endpoints existentes.
+
+### Verificación del ajuste
+
+| Comando | Resultado real |
+| --- | --- |
+| npm test | 84 archivos y 784 pruebas aprobadas, 0 fallidas y 0 omitidas. Incluye siete casos nuevos de páginas, filtros, confirmación, dobles envíos, errores, respuesta inválida y sondeo con varias páginas cargadas. |
+| npm run build | TypeScript y Vite completados con código 0. |
+| npm run lint | Código 0, sin avisos en la ejecución final. |
+| node e2e/notificaciones-fase11.e2e.cjs | Aprobado contra la API local y PostgreSQL desechable. Se recorrieron todas las páginas de más de 20 notificaciones ficticias, se comprobó la ausencia de duplicados, filtro sin leer, marcado individual y masivo, contador global y visibilidad compartida con asistente. |
+| Axe y adaptación en Chromium | Sin violaciones de las reglas ejecutadas y sin desbordamiento a 390, 768 y 1366 px. Se guardaron capturas fuera del repositorio. |
+
+El flujo E2E utilizó exclusivamente el entorno desechable identificado por el marcador de las pruebas, con web en 127.0.0.1:5181 y API en 127.0.0.1:8011. Las pruebas unitarias conservaron los casos de navegación contextual, sesión, errores HTTP, falta de conexión y actualización automática.
+
+La prueba de navegador detectó y permitió corregir foco ausente en la lista desplazable, contraste de botones y cierre de la campana al interactuar con la confirmación situada en un portal. Se volvieron a ejecutar las pruebas después de corregirlos.
+
+El ajuste se limita al frontend web. La API y la aplicación móvil conservan sus versiones publicadas en la entrega anterior. La verificación visual de este ajuste se realizó en Chromium. Los pendientes de servicios externos y móvil documentados antes siguen fuera de su alcance.
+
+Commit de implementación publicado en frontend-web, [76dfa01c7e110ecb222f8d9caed56076334ba4f6](https://github.com/Jordyfr2004/proyect_clinico/commit/76dfa01c7e110ecb222f8d9caed56076334ba4f6).
