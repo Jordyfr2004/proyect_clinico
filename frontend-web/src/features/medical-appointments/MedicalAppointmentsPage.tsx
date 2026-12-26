@@ -446,11 +446,11 @@ export function MedicalAppointmentsPage() {
     setDialog(null)
     setActionError(null)
   }
-  const closeDetails = useCallback(() => {
+  const closeDetails = () => {
     if (linkedId) void navigate(location.pathname, { replace: true })
     setSelectedEntryId(null)
     detailTrigger.current?.focus()
-  }, [linkedId, location.pathname, navigate])
+  }
   const save = async (values?: AppointmentValues, attention?: AttendAppointmentPayload) => {
     if (!dialog || pendingMutation.current) return
     pendingMutation.current = true; setBusy(true); setActionError(null)
