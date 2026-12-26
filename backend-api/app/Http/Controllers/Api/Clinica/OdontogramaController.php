@@ -43,6 +43,7 @@ class OdontogramaController extends Controller
         Request $request,
         string $pacienteId
     ): JsonResponse {
+        abort_if($request->has('datos.dental_v2'), 422, 'Usa la confirmación de evaluaciones para modificar superficies.');
         $datos = $request->validate([
             'datos' => [
                 'required',

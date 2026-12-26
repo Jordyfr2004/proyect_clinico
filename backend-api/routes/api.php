@@ -178,6 +178,8 @@ Route::prefix('odontogramas')->group(function () {
     Route::middleware('auth:sanctum', 'role:doctora,asistente')->group(function () {
 
         Route::get('/paciente/{pacienteId}', [OdontogramaController::class, 'porPaciente']);
+        Route::get('/paciente/{pacienteId}/revisiones', [\App\Http\Controllers\Api\Clinica\DentalEvaluationController::class, 'index']);
+        Route::get('/paciente/{pacienteId}/revisiones/{revisionId}', [\App\Http\Controllers\Api\Clinica\DentalEvaluationController::class, 'show']);
 
     });
 
@@ -186,6 +188,7 @@ Route::prefix('odontogramas')->group(function () {
     Route::middleware('auth:sanctum', 'role:doctora')->group(function () {
 
         Route::put('/paciente/{pacienteId}', [OdontogramaController::class, 'guardar']);
+        Route::post('/paciente/{pacienteId}/revisiones', [\App\Http\Controllers\Api\Clinica\DentalEvaluationController::class, 'store']);
 
         Route::delete('/paciente/{pacienteId}', [OdontogramaController::class, 'eliminarDatos']);
 
