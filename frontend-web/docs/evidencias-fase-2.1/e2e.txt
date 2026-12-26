@@ -1,0 +1,3 @@
+Chromium; API Laravel y PostgreSQL desechables.
+Fase 2.1: dos evaluaciones, recarga, historia, comparación, evolución de pieza, línea de tiempo, impresión, error de red, conflicto concurrente, permisos y 390/768/1440 px aprobados.
+Código de salida: 0.
