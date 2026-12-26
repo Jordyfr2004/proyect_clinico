@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Paciente;
 use App\Models\User;
 use App\Services\UsuarioService;
+use App\Support\DatosPersona;
 use App\Support\ReglasDatos;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -106,6 +107,11 @@ class UsuarioController extends Controller
     public function crearAsistente(
         Request $request
     ): JsonResponse {
+        // El nombre de la asistente se guarda como "Ana Pérez".
+        if ($request->has('name')) {
+            $request->merge(['name' => DatosPersona::formatearNombre($request->input('name'))]);
+        }
+
         $datos = $request->validate([
             'name' => [
                 'required',
@@ -119,16 +125,17 @@ class UsuarioController extends Controller
             ],
             'username' => [
                 'required',
-                ...ReglasDatos::usuario(),
+                'string',
+                'max:50',
+                'regex:'.ReglasDatos::USUARIO,
                 'unique:users,username',
             ],
             'password' => [
                 'required',
                 'string',
                 'min:8',
-                'max:'.ReglasDatos::PASSWORD_MAX,
             ],
-        ], ReglasDatos::mensajes(['name' => 'nombre', 'username' => 'usuario']));
+        ], DatosPersona::mensajesNombre('name'));
 
         $resultado = $this
             ->usuarioService

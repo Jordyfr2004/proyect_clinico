@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Auth;
 
+use App\Support\DatosPersona;
 use App\Support\ReglasDatos;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -10,6 +11,16 @@ class RegisterPacienteRequest extends FormRequest
     public function authorize(): bool
     {
         return true;
+    }
+
+    protected function prepareForValidation(): void
+    {
+        // "juan  MERO" se guarda como "Juan Mero"; cédula y teléfono sin espacios a los lados.
+        foreach (['nombres' => 'formatearNombre', 'cedula' => 'recortar', 'telefono' => 'recortar'] as $campo => $formato) {
+            if ($this->has($campo)) {
+                $this->merge([$campo => DatosPersona::$formato($this->input($campo))]);
+            }
+        }
     }
 
     public function rules(): array
@@ -24,7 +35,7 @@ class RegisterPacienteRequest extends FormRequest
                 'unique:users,email',
             ],
             'telefono' => ['required', ...ReglasDatos::telefono()],
-            'direccion' => ['required', 'string', 'max:'.ReglasDatos::DIRECCION_MAX],
+            'direccion' => ['required', 'string', 'max:255'],
             'fecha_nacimiento' => [
                 'required',
                 'date',
@@ -34,7 +45,6 @@ class RegisterPacienteRequest extends FormRequest
                 'required',
                 'string',
                 'min:8',
-                'max:'.ReglasDatos::PASSWORD_MAX,
                 'confirmed',
             ],
         ];
@@ -42,9 +52,7 @@ class RegisterPacienteRequest extends FormRequest
 
     public function messages(): array
     {
-        return ReglasDatos::mensajes([
-            'nombres' => 'nombre', 'cedula' => 'cedula', 'telefono' => 'telefono',
-        ]) + [
+        return [
             'nombres.required' => 'Los nombres son obligatorios.',
             'cedula.required' => 'La cédula es obligatoria.',
             'email.required' => 'El correo electrónico es obligatorio.',
@@ -58,6 +66,8 @@ class RegisterPacienteRequest extends FormRequest
             'password.required' => 'La contraseña es obligatoria.',
             'password.min' => 'La contraseña debe tener al menos 8 caracteres.',
             'password.confirmed' => 'Las contraseñas no coinciden.',
+            ...DatosPersona::mensajesNombre('nombres', 'Los nombres deben'),
+            ...DatosPersona::mensajesDocumento(),
         ];
     }
 }

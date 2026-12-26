@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Paciente;
 
 use Closure;
+use App\Support\DatosPersona;
 use Illuminate\Foundation\Http\FormRequest;
 
 abstract class DatosPacienteRequest extends FormRequest
@@ -18,6 +19,7 @@ abstract class DatosPacienteRequest extends FormRequest
             $this->merge([$campo => match ($campo) {
                 'cedula' => strtoupper($valor),
                 'telefono' => preg_replace('/[ ().-]/', '', $valor),
+                'nombres' => DatosPersona::formatearNombre($valor),
                 default => preg_replace('/\s+/u', ' ', $valor),
             }]);
         }
