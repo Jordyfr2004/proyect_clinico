@@ -43,7 +43,7 @@ class Fase11MigracionesTest extends EsquemasTrazabilidadTest
         $this->assertSame('timestamp without time zone', $tipo->data_type);
         config(['app.timezone' => 'America/Guayaquil']);
         $this->travelTo(\Illuminate\Support\Carbon::parse('2026-12-24 23:45:00', 'America/Guayaquil'));
-        $cita->update(['atendida_en' => now()]);
+        $cita->update(['atendida_en' => now(config('app.timezone'))]);
         $this->assertSame('2026-12-24', $cita->fresh()->atendida_en->toDateString());
 
         $profesional = User::create(['name' => 'Profesional Ficticio', 'email' => 'autor@example.test', 'password' => 'solo-prueba', 'role' => 'doctora']);
