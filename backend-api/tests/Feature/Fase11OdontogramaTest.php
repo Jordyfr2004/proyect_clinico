@@ -21,6 +21,7 @@ class Fase11OdontogramaTest extends TestCase
             '2026_12_24_000001_add_odontogram_author.php',
             '2026_10_02_191138_create_agendas_table.php',
             '2026_12_26_000001_create_odontograma_revisiones.php',
+            '2026_12_26_000002_add_dental_revision_sequence.php',
         ] as $migration) {
             (require database_path('migrations/'.$migration))->up();
         }

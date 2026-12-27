@@ -6,6 +6,7 @@ use App\Models\Agenda;
 use App\Models\OdontogramaRevision;
 use App\Models\Paciente;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
@@ -29,6 +30,7 @@ class DentalEvaluationsTest extends TestCase
             '2026_10_03_191429_create_accion_registradas_table.php',
             '2026_12_24_000001_add_odontogram_author.php',
             '2026_12_26_000001_create_odontograma_revisiones.php',
+            '2026_12_26_000002_add_dental_revision_sequence.php',
         ] as $file) {
             (require database_path('migrations/'.$file))->up();
         }
@@ -107,6 +109,27 @@ class DentalEvaluationsTest extends TestCase
         $other = Paciente::create(['codigo_paciente' => 'DENT-002', 'nombres' => 'Otro Paciente Ficticio', 'cedula' => 'DENT-002']);
         $this->getJson('/api/odontogramas/paciente/'.$other->id.'/revisiones/'.$saved['revision'])->assertNotFound();
         $this->getJson($this->url.'/revisiones?pieza=11')->assertOk()->assertJsonPath('total', 45);
+    }
+
+    public function test_secuencia_real_desempata_evaluaciones_de_la_misma_marca_temporal(): void
+    {
+        $this->travelTo(Carbon::parse('2026-12-26T18:00:00Z'));
+        $payload = $this->payload();
+        $ids = [];
+        for ($i = 0; $i < 25; $i++) {
+            $payload['solicitud_id'] = (string) Str::uuid();
+            $payload['datos']['dental_v2']['teeth']['11']['note'] = 'Evaluación '.$i;
+            $saved = $this->postJson($this->url.'/revisiones', $payload)->assertOk()->json('data');
+            $ids[] = $saved['revision'];
+            $payload['revision_base'] = $saved['revision'];
+        }
+        $expected = array_reverse($ids);
+        $first = $this->getJson($this->url.'/revisiones')->assertOk()->json('data');
+        $second = $this->getJson($this->url.'/revisiones?page=2')->assertOk()->json('data');
+        $this->assertSame($expected, array_column([...$first, ...$second], 'id'));
+        $this->assertSame(array_slice($expected, 0, 20), array_column($this->getJson($this->url)->assertOk()->json('odontograma.revisiones'), 'id'));
+        $this->assertSame(array_slice($expected, 0, 20), array_column($this->getJson($this->url.'/revisiones?pieza=11')->assertOk()->json('data'), 'id'));
+        $this->travelBack();
     }
 
     public function test_superficies_y_permisos_se_validan_en_el_servidor(): void
