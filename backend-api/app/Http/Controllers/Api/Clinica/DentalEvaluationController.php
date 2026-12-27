@@ -15,12 +15,12 @@ class DentalEvaluationController extends Controller
     {
         Paciente::findOrFail($pacienteId);
         $request->validate(['page' => ['nullable', 'integer', 'min:1'], 'pieza' => ['nullable', 'regex:/^[1-8][1-8]$/']]);
-        $query = OdontogramaRevision::where('paciente_id', $pacienteId)->orderByDesc('created_at')->orderByDesc('id');
+        $query = OdontogramaRevision::where('paciente_id', $pacienteId)->cronologico();
         if ($request->filled('pieza')) {
             $query->whereJsonContains('piezas', $request->input('pieza'));
         }
 
-        return response()->json($query->paginate(20, ['id', 'paciente_id', 'profesional_nombre', 'evaluada_en', 'origen', 'cita_id', 'cambios']));
+        return response()->json($query->paginate(20, ['id', 'paciente_id', 'profesional_nombre', 'evaluada_en', 'origen', 'cita_id', 'cambios', 'secuencia', 'orden_documentado']));
     }
 
     public function show(string $pacienteId, string $revisionId): JsonResponse

@@ -31,7 +31,7 @@ class OdontogramaService
         )->with('actualizadoPor:id,name')->first();
 
         if ($odontograma) {
-            $odontograma->setAttribute('revisiones', OdontogramaRevision::where('paciente_id', $pacienteId)->orderByDesc('created_at')->orderByDesc('id')->limit(20)->get(['id', 'profesional_nombre', 'evaluada_en', 'origen']));
+            $odontograma->setAttribute('revisiones', OdontogramaRevision::where('paciente_id', $pacienteId)->cronologico()->limit(20)->get(['id', 'profesional_nombre', 'evaluada_en', 'origen', 'secuencia', 'orden_documentado']));
             $odontograma->setAttribute('historial_total', OdontogramaRevision::where('paciente_id', $pacienteId)->count());
         }
 
@@ -88,6 +88,7 @@ class OdontogramaService
             if ($odontogramaExistente && ! OdontogramaRevision::where('paciente_id', $pacienteId)->exists()) {
                 $baseId = $revisionAnterior ?? (string) Str::uuid();
                 OdontogramaRevision::create([
+                    'secuencia' => ((int) OdontogramaRevision::where('paciente_id', $pacienteId)->max('secuencia')) + 1, 'orden_documentado' => true,
                     'id' => $baseId, 'paciente_id' => $pacienteId,
                     'profesional_id' => $odontogramaExistente->actualizado_por_id,
                     'profesional_nombre' => $odontogramaExistente->actualizadoPor?->name,
@@ -125,6 +126,7 @@ class OdontogramaService
                 }
             }
             OdontogramaRevision::create([
+                'secuencia' => ((int) OdontogramaRevision::where('paciente_id', $pacienteId)->max('secuencia')) + 1, 'orden_documentado' => true,
                 'cambios_generales' => $generales,
                 'id' => $odontograma->revision, 'paciente_id' => $pacienteId, 'profesional_id' => $user->id,
                 'profesional_nombre' => $user->name, 'cita_id' => $citaId, 'solicitud_id' => $solicitudId,
@@ -179,6 +181,7 @@ class OdontogramaService
 
             if (! OdontogramaRevision::where('paciente_id', $pacienteId)->exists()) {
                 OdontogramaRevision::create([
+                    'secuencia' => ((int) OdontogramaRevision::where('paciente_id', $pacienteId)->max('secuencia')) + 1, 'orden_documentado' => true,
                     'id' => $odontograma->revision ?? (string) Str::uuid(), 'paciente_id' => $pacienteId,
                     'profesional_id' => $odontograma->actualizado_por_id, 'profesional_nombre' => $odontograma->actualizadoPor?->name,
                     'origen' => 'registro_anterior', 'datos' => $odontograma->datos, 'cambios' => [],
