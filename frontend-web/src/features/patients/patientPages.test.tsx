@@ -8,17 +8,22 @@ import { ClinicalHistorySection } from '../clinical-history/ClinicalHistorySecti
 import { createPatient, getPatient, getPatients, updatePatient } from './patientService'
 import { AuthContext } from '../auth/authContext'
 import type { UserRole } from '../auth/authService'
+import { getPatientClinicalAppointments } from './patientAppointments'
+import { DentalWorkspace } from './DentalWorkspace'
+import { dentalDefaults, startDental, addDental } from './dentalTestUtils'
 import { getOdontogram } from './odontogramService'
 
 vi.mock('./patientService', () => ({ getPatients: vi.fn(), getPatient: vi.fn(), createPatient: vi.fn(), updatePatient: vi.fn() }))
 vi.mock('../clinical-history/clinicalHistoryService', () => ({ getClinicalHistoryByPatient: vi.fn(() => Promise.reject({ isAxiosError: true, response: { status: 404 } })) }))
 vi.mock('./odontogramService', async (original) => ({ ...await original<typeof import('./odontogramService')>(), getOdontogram: vi.fn() }))
 
+vi.mock('./dentalEvaluation',async (original)=>({...await original<typeof import('./dentalEvaluation')>(),getDentalHistory:vi.fn()}))
+vi.mock('./patientAppointments',async (original)=>({...await original<typeof import('./patientAppointments')>(),getPatientClinicalAppointments:vi.fn()}))
 const patient = { id: 'patient-id', codigo_paciente: '001', nombres: 'Nombre recibido', cedula: '0912345675', telefono: null, direccion: null, fecha_nacimiento: '1990-01-01' }
 const pageOf = (data: typeof patient[], current_page = 1, last_page = 1) => ({ data, current_page, last_page, per_page: 20, total: data.length, next_page_url: current_page < last_page ? '/pacientes?page=2' : null, prev_page_url: current_page > 1 ? '/pacientes?page=1' : null })
 const httpError = (status: number, message: string) => ({ isAxiosError: true, response: { status, data: { message } } })
 
-beforeEach(() => { vi.resetAllMocks(); vi.mocked(getOdontogram).mockResolvedValue(null) })
+beforeEach(() => { vi.resetAllMocks(); dentalDefaults(); vi.mocked(getOdontogram).mockResolvedValue(null) })
 
 function LocationDisplay() {
   const location = useLocation()
@@ -26,7 +31,7 @@ function LocationDisplay() {
 }
 
 function renderDetail(path = '/pacientes/patient-id/historial', role: UserRole = 'doctora') {
-  render(<AuthContext.Provider value={{ status: 'authenticated', user: { id: 'user-id', name: 'Personal', username: 'personal', role, paciente_id: null, activo: true }, sessionError: null, login: async () => {}, logout: async () => {} }}><MemoryRouter initialEntries={[path]}><LocationDisplay/><Routes><Route element={<PatientWorkspace/>} path="/pacientes/:patientId"><Route element={<Navigate replace to="historial"/>} index/><Route element={<Navigate replace to="../historial"/>} path="resumen"/><Route element={<ClinicalHistorySection/>} path="historial"/><Route element={<PatientDiagnosisSection/>} path="diagnosticos"/><Route element={<Navigate replace to="../diagnosticos?apartado=tratamientos"/>} path="tratamientos"/><Route element={<Navigate replace to="../diagnosticos?apartado=odontograma"/>} path="odontograma"/></Route></Routes></MemoryRouter></AuthContext.Provider>)
+  render(<AuthContext.Provider value={{ status: 'authenticated', user: { id: 'user-id', name: 'Personal', username: 'personal', role, paciente_id: null, activo: true }, sessionError: null, login: async () => {}, logout: async () => {} }}><MemoryRouter initialEntries={[path]}><LocationDisplay/><Routes><Route element={<PatientWorkspace/>} path="/pacientes/:patientId"><Route element={<Navigate replace to="historial"/>} index/><Route element={<Navigate replace to="../historial"/>} path="resumen"/><Route element={<ClinicalHistorySection/>} path="historial"/><Route element={<PatientDiagnosisSection/>} path="diagnosticos"/><Route element={<Navigate replace to="../diagnosticos?apartado=tratamientos"/>} path="tratamientos"/><Route element={<DentalWorkspace/>} path="odontograma"/></Route></Routes></MemoryRouter></AuthContext.Provider>)
 }
 
 describe('patient views', () => {
@@ -247,31 +252,26 @@ describe('patient views', () => {
     expect(within(tabs).queryByText(/Planes|Tratamientos|Resumen/)).not.toBeInTheDocument()
   })
 
-  it('keeps Tratamientos and Odontograma inside Diagnósticos, including legacy links', async () => {
+  it('keeps treatments contextual and sends the old dental access to the professional editor', async () => {
     vi.mocked(getPatient).mockResolvedValue(patient)
     renderDetail('/pacientes/patient-id/tratamientos')
     expect(await screen.findByRole('heading', { name: 'Evaluación clínica' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tratamientos' })).toHaveAttribute('aria-pressed', 'true')
     expect(within(screen.getByRole('group', { name: 'Apartados de evaluación clínica' })).getAllByRole('button').map((button) => button.textContent)).toEqual(['Odontograma', 'Diagnóstico', 'Tratamientos'])
     fireEvent.click(screen.getByRole('button', { name: 'Odontograma' }))
-    expect(screen.getByRole('button', { name: 'Odontograma' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByTestId('location')).toHaveTextContent('/pacientes/patient-id/diagnosticos')
     expect(await screen.findByText('Sin evaluación registrada')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Guardar odontograma' })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Pieza 18' }))
-    const detail = screen.getByRole('complementary', { name: 'Detalle de la pieza 18' })
-    fireEvent.click(within(detail).getByRole('radio', { name: 'Caries' }))
-    fireEvent.change(within(detail).getByRole('textbox', { name: 'Observación' }), { target: { value: 'Ejemplo local' } })
-    expect(screen.getByText('1 pieza marcada')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Guardar odontograma' })).toBeEnabled()
+    expect(screen.getByTestId('location')).toHaveTextContent('/pacientes/patient-id/odontograma')
+    expect(screen.queryByRole('button',{name:'Guardar odontograma'})).not.toBeInTheDocument()
+    await startDental(); addDental('caries','Ejemplo local')
+    expect(screen.getByRole('button',{name:'Confirmar y guardar evaluación'})).toBeEnabled()
     expect(within(screen.getByRole('navigation', { name: 'Secciones del expediente' })).getAllByRole('link')).toHaveLength(4)
   })
 
-  it('opens Odontograma first when Diagnósticos has no explicit apartado', async () => {
+  it('opens diagnosis by default while retaining the contextual dental shortcut', async () => {
     vi.mocked(getPatient).mockResolvedValue(patient)
     renderDetail('/pacientes/patient-id/diagnosticos')
     expect(await screen.findByRole('heading', { name: 'Evaluación clínica' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Odontograma' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'Diagnóstico' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByTestId('location')).toHaveTextContent('/pacientes/patient-id/diagnosticos')
     fireEvent.click(screen.getByRole('button', { name: 'Diagnóstico' }))
     expect(screen.getByTestId('location')).toHaveTextContent('/pacientes/patient-id/diagnosticos?apartado=diagnostico')
@@ -289,10 +289,10 @@ describe('patient views', () => {
     ['asistente', 'diagnosticos', false],
   ] as const)('keeps %s %s permissions aligned with the authorized Citas médicas route', async (role, path, canOpenAppointments) => {
     vi.mocked(getPatient).mockResolvedValue(patient)
+    if (role === 'doctora') vi.mocked(getPatientClinicalAppointments).mockRejectedValue(new Error('offline'))
     renderDetail(`/pacientes/patient-id/${path}`, role)
     expect(await screen.findByRole('heading', { name: 'Evaluación clínica' })).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Apartados de evaluación clínica' })).toBeInTheDocument()
-    expect(await screen.findByText('Sin evaluación registrada')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Diagnóstico' }))
     if (role === 'asistente') expect(await screen.findByText(/La consulta de diagnósticos y tratamientos está disponible para la doctora/)).toBeInTheDocument()
     else expect(await screen.findByRole('alert')).toHaveTextContent('No fue posible consultar los datos clínicos')

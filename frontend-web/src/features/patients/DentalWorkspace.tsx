@@ -14,6 +14,7 @@ import { useClinicalUnsavedChanges } from './odontogramUnsavedChanges'
 import { toothName } from './odontogramDisplay'
 import type { Patient } from './patientService'
 import { categories, conditionLabel, confirmEvaluation, dentalConditions, differences, findingDifferences, evaluationOf, getDentalHistory, getDentalRevision, quadrants, surfaces, wholeConditions, type Evaluation, type Finding } from './dentalEvaluation'
+import { dentalDateLabel } from './dentalDates'
 import './dentalWorkspace.css'
 
 function ToothDrawing({ piece }: { piece: number }) {
@@ -60,8 +61,7 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
   const [draft, setDraft] = useState(() => evaluationOf(initial?.datos ?? {}))
   const [baseline, setBaseline] = useState(() => JSON.stringify(evaluationOf(initial?.datos ?? {})))
   const [editing, setEditing] = useState(false)
-  const [selected, setSelected] = useState(11)
-  const [surface, setSurface] = useState('pieza')
+  const [selection, setSelection] = useState<{ piece: number; surface: string; context: string } | null>(null)
   const [condition, setCondition] = useState<string>('caries')
   const [category, setCategory] = useState<Finding['category']>('hallazgo')
   const [busy, setBusy] = useState(false)
@@ -75,19 +75,34 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
   const pending = useRef(false)
   const request = useRef<{ fingerprint: string; id: string } | null>(null)
   const { confirm, dialog } = useConfirmDialog()
-  const history = useClinicalQuery(['dental-history', patient.id, page, pieceHistory ? selected : null], (signal) => getDentalHistory(patient.id, page, pieceHistory ? selected : undefined, signal))
   const historical = useClinicalQuery(['dental-revision', patient.id, historicalId], (signal) => getDentalRevision(patient.id, historicalId!, signal), { enabled: Boolean(historicalId) })
   const first = useClinicalQuery(['dental-revision', patient.id, compareA], (signal) => getDentalRevision(patient.id, compareA, signal), { enabled: Boolean(compareA) })
   const second = useClinicalQuery(['dental-revision', patient.id, compareB], (signal) => getDentalRevision(patient.id, compareB, signal), { enabled: Boolean(compareB) })
   const appointments = useClinicalQuery(patientAppointmentsKey(patient.id), (signal) => getPatientClinicalAppointments(patient.id, signal), { enabled: editing && user?.role === 'doctora' })
   const dirty = JSON.stringify(draft) !== baseline
+  const [lastInput, setLastInput] = useState(initial)
+  if (lastInput !== initial) {
+    setLastInput(initial)
+    if (!editing && !dirty && !busy) {
+      const next = evaluationOf(initial?.datos ?? {})
+      setChart(initial); setDraft(next); setBaseline(JSON.stringify(next)); setSelection(null)
+    }
+  }
   useClinicalUnsavedChanges(dirty || busy)
   const sourceData = historicalId && historical.data ? historical.data.datos : chart?.datos
   const view = historicalId && historical.data ? evaluationOf(historical.data.datos) : draft
   const editable = editing && !historicalId && !busy && user?.role === 'doctora'
-  const tooth = view.teeth[selected] ?? { note: '', findings: [] }
   const groups = quadrants(view.dentition)
   const order = groups.flatMap((group) => group.pieces)
+  const selectionContext = (historicalId ?? 'actual') + ':' + view.dentition
+  const validSelection = selection?.context === selectionContext && order.includes(selection.piece)
+  const selected = validSelection ? selection.piece : view.dentition === 'temporal' ? 51 : 11
+  const surface = validSelection && surfaces(selected).includes(selection.surface) ? selection.surface : 'pieza'
+  const setSurface = (value: string) => {
+    if (order.includes(selected) && surfaces(selected).includes(value)) setSelection({ piece: selected, surface: value, context: selectionContext })
+  }
+  const tooth = view.teeth[selected] ?? { note: '', findings: [] }
+  const history = useClinicalQuery(['dental-history', patient.id, page, pieceHistory ? selected : null], (signal) => getDentalHistory(patient.id, page, pieceHistory ? selected : undefined, signal))
   const evaluated = Object.values(view.teeth).filter((t) => t.findings.some((f) => f.condition !== 'pendiente')).length
   const date = historicalId ? historical.data?.evaluada_en : chart?.updated_at
   const author = historicalId ? historical.data?.profesional_nombre : chart?.actualizado_por?.name
@@ -95,13 +110,15 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
   const revisionOptions = [...new Map([...(history.data?.data ?? []), ...(first.data ? [first.data] : []), ...(second.data ? [second.data] : [])].map((r) => [r.id, r])).values()]
 
   const updateTooth = (next: Evaluation['teeth'][string]) => {
+    if (!editable || !order.includes(selected)) return
     setSuccess(null); setError(null)
     setDraft((previous) => ({ ...previous, teeth: { ...previous.teeth, [selected]: next } }))
   }
-  const chooseTooth = (piece: number) => { setSelected(piece); setSurface('pieza'); setPage(1) }
+  const chooseTooth = (piece: number) => { if (!order.includes(piece)) return; setSelection({ piece, surface: 'pieza', context: selectionContext }); setPage(1) }
   const openRevision = async (id: string) => {
     if (pending.current || (dirty && !(await confirm(discardChangesOptions())))) return
     setDraft(JSON.parse(baseline) as Evaluation); setEditing(false)
+    setSelection(null); setPage(1)
     setParams(id ? { revision: id } : {})
   }
   const save = async () => {
@@ -131,7 +148,7 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
       setBusy(true)
       const next = await getOdontogram(patient.id)
       setChart(next); const evaluation = evaluationOf(next?.datos ?? {})
-      setDraft(evaluation); setBaseline(JSON.stringify(evaluation)); setEditing(false); setError(null)
+      setDraft(evaluation); setBaseline(JSON.stringify(evaluation)); setEditing(false); setError(null); setSelection(null)
     } catch { setError('No fue posible consultar la versión actual. El borrador permanece disponible.') }
     finally { setBusy(false) }
   }
@@ -140,19 +157,19 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
 
   return <section className="dental-workspace admin-surface" aria-label="Odontograma e historial dental">
     <header className="dental-header">
-      <div><p className="admin-kicker">Expediente · {patient.codigo_paciente}</p><h2 className="admin-card-title">Evaluación clínica</h2><p>{patient.nombres} · Odontograma FDI</p><p className="admin-meta">{date ? new Date(date).toLocaleString('es-EC', { timeZone: 'America/Guayaquil' }) : 'Fecha de evaluación no registrada'}{author ? ' · ' + author : ''}</p></div>
+      <div><p className="admin-kicker">Expediente · {patient.codigo_paciente}</p><h2 className="admin-card-title">Evaluación clínica</h2><p>{patient.nombres} · Odontograma FDI</p><p className="admin-meta">{dentalDateLabel(date)}{author ? ' · ' + author : ''}</p></div>
       <div className="dental-controls">
         {historicalId ? <Button onClick={() => { void openRevision('') }} variant="secondary">Volver al actual</Button> : user?.role === 'doctora' && !editing ? <Button onClick={() => { setEditing(true); setSuccess(null) }}>Nueva evaluación</Button> : null}
         <Button disabled={busy || dirty} onClick={() => window.print()} variant="secondary">Imprimir odontograma</Button>
-        <Link to={'/pacientes/' + patient.id + '/diagnosticos'}>Vista anterior</Link>
+
       </div>
     </header>
     {!Array.isArray(chart?.datos) && chart?.datos && !chart.datos.dental_v2 ? <Notice>Datos del formato anterior. Las nuevas evaluaciones conservan este contenido.</Notice> : null}
     {historicalId ? <Notice>Revisión histórica · {historical.data?.origen === 'registro_anterior' ? 'Registro anterior conservado con sus datos disponibles' : 'Evaluación confirmada'}</Notice> : null}
-    {success ? <Notice tone="success">{success}</Notice> : null}
+    {success ? <Notice onDismiss={() => setSuccess(null)} tone="success">{success}</Notice> : null}
     {error ? <Notice tone="error">{error}</Notice> : null}
     <div className="dental-controls dental-no-print">
-      <label>Dentición<select className="admin-input" disabled={!editable} value={view.dentition} onChange={(event) => { const dentition = event.target.value as Evaluation['dentition']; setDraft((value) => ({ ...value, dentition })); chooseTooth(dentition === 'temporal' ? 51 : 11) }}><option value="permanente">Permanente · 32 piezas</option><option value="temporal">Temporal · 20 piezas</option><option value="mixta">Mixta · ambas denticiones</option></select></label>
+      <label>Dentición<select className="admin-input" disabled={!editable} value={view.dentition} onChange={(event) => { const dentition = event.target.value as Evaluation['dentition']; setDraft((value) => ({ ...value, dentition })); setSelection(null); setPage(1) }}><option value="permanente">Permanente · 32 piezas</option><option value="temporal">Temporal · 20 piezas</option><option value="mixta">Mixta · ambas denticiones</option></select></label>
       <p role="status">{busy ? 'Guardando evaluación…' : dirty ? 'Borrador · cambios pendientes' : editing ? 'Evaluación sin modificaciones' : 'Consulta del odontograma'} · {evaluated} piezas evaluadas</p>
     </div>
     <div className="dental-layout">
@@ -164,7 +181,12 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
             const findings = view.teeth[piece]?.findings ?? []
             return <button className="dental-tooth" data-marked={findings.length > 0} aria-pressed={selected === piece} aria-label={'Pieza ' + piece} title={toothName(piece)} key={piece} type="button" tabIndex={selected === piece || !order.includes(selected) ? 0 : -1} onClick={() => chooseTooth(piece)} onKeyDown={(event) => {
               const index = order.indexOf(piece)
-              const target = event.key === 'ArrowRight' ? order[(index + 1) % order.length] : event.key === 'ArrowLeft' ? order[(index - 1 + order.length) % order.length] : undefined
+              const rows = Array.from({ length: Math.ceil(groups.length / 2) }, (_, row) => groups.slice(row * 2, row * 2 + 2).flatMap((g) => g.pieces))
+              const rowIndex = rows.findIndex((row) => row.includes(piece))
+              const row = rows[rowIndex]
+              const column = row.indexOf(piece)
+              const adjacent = event.key === 'ArrowDown' ? rows[rowIndex + 1] : event.key === 'ArrowUp' ? rows[rowIndex - 1] : undefined
+              const target = event.key === 'ArrowRight' ? order[(index + 1) % order.length] : event.key === 'ArrowLeft' ? order[(index - 1 + order.length) % order.length] : event.key === 'Home' ? row[0] : event.key === 'End' ? row[row.length - 1] : adjacent?.[Math.min(column, adjacent.length - 1)]
               if (target) { event.preventDefault(); chooseTooth(target); event.currentTarget.closest('.dental-quadrants')?.querySelector<HTMLButtonElement>('[aria-label="Pieza ' + target + '"]')?.focus() }
             }}><ToothDrawing piece={piece}/><strong>{piece}</strong><span>{findings.length ? findings.map((f) => dentalConditions.find((c) => c[0] === f.condition)?.[2] ?? '?').join(' · ') : '—'}</span></button>
           })}</div>
@@ -182,6 +204,7 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
           <label>Condición<select className="admin-input" value={condition} onChange={(event) => setCondition(event.target.value)}>{dentalConditions.map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
           <label>Tipo de registro<select className="admin-input" value={category} onChange={(event) => setCategory(event.target.value as Finding['category'])}>{Object.entries(categories).map(([id, label]) => <option value={id} key={id}>{label}</option>)}</select></label>
           <Button disabled={wholeConditions.includes(condition) && surface !== 'pieza'} onClick={() => {
+            if (!editable || !order.includes(selected)) return
             if (tooth.findings.some((f) => f.surface === surface && f.category === category && f.condition !== condition && (f.condition === 'sano' || condition === 'sano'))) {
               setError('Retira la condición sana de esta superficie antes de registrar otra condición en el mismo tipo de registro.')
               return
@@ -198,16 +221,17 @@ function DentalEditor({ chart: initial, patient }: { chart: Odontogram | null; p
     </div>
     {editing && !historicalId ? <div className="dental-review dental-no-print"><h3>Revisar cambios</h3><ul>{changed.map((item) => <li key={item.piece}>Pieza {item.piece} · {item.before?.findings.length ?? 0} → {item.after?.findings.length ?? 0} hallazgos<Findings tooth={item.after}/></li>)}</ul><label>Cita relacionada · opcional<select className="admin-input" value={cita} disabled={busy || appointments.isPending} onChange={(event) => setCita(event.target.value)}><option value="">Sin vincular una cita</option>{appointments.data?.filter((entry) => entry.estado === "programada" || entry.estado === "completada").map((entry) => <option key={entry.id} value={entry.id}>{entry.fecha} · {entry.hora_inicio?.slice(0,5)} · {entry.estado}</option>)}</select></label>{appointments.isError ? <p role="alert">No fue posible consultar las citas. La evaluación puede guardarse sin vincular una cita.</p> : null}<div className="dental-controls"><Button disabled={!dirty || busy} onClick={() => { void save() }}>Confirmar y guardar evaluación</Button><Button disabled={busy} variant="secondary" onClick={() => { void reload() }}>Descartar y consultar actual</Button></div></div> : null}
     {sourceData && (Array.isArray(sourceData) || Object.keys(sourceData).some((key) => !["dental_v2", "frontend_web_v1"].includes(key))) ? <details className="dental-no-print"><summary>Consultar datos de otros formatos</summary><pre className="dental-note">{JSON.stringify(sourceData, null, 2)}</pre></details> : null}
+    {sourceData && !Array.isArray(sourceData) && sourceData.frontend_web_v1 ? <details className="dental-no-print"><summary>Antecedente del formato anterior · solo consulta</summary><p>Contenido conservado del formato anterior. No representa una evaluación profesional posterior ni reemplaza el estado mostrado arriba.</p><pre className="dental-note">{JSON.stringify(sourceData.frontend_web_v1, null, 2)}</pre></details> : null}
     <div className="dental-print-only"><h3>Registro completo de piezas y superficies</h3>{Object.entries(view.teeth).map(([piece, value]) => <article key={piece}><h4>Pieza {piece} · {toothName(Number(piece))}</h4><Findings tooth={value}/></article>)}</div>
     <section className="dental-history dental-no-print" aria-label="Historial dental">
       <div className="dental-controls"><h3>{pieceHistory ? 'Evolución de la pieza ' + selected : 'Historial dental'}</h3><Button variant="ghost" disabled={busy} onClick={() => { void reload(); void history.refetch() }}>Consultar actual e historial</Button></div>
       {history.isError ? <ErrorState description="No fue posible consultar el historial dental." onRetry={() => { void history.refetch() }}/> : !history.data ? <p role="status">Consultando revisiones…</p> : <>
-        {!history.data.total ? <p>Sin revisiones históricas registradas.</p> : <ol>{history.data.data.map((r) => <li key={r.id}><Button variant="ghost" onClick={() => { void openRevision(r.id) }}>{r.evaluada_en ? new Date(r.evaluada_en).toLocaleString('es-EC', { timeZone: 'America/Guayaquil' }) : 'Fecha no registrada'} · {r.profesional_nombre ?? 'Profesional no registrado'} · {r.origen === 'registro_anterior' ? 'Registro anterior' : 'Evaluación confirmada'}</Button>{r.cita_id ? <Link to={'/citas-medicas?cita=' + r.cita_id}>Consultar cita</Link> : null}</li>)}</ol>}
+        {!history.data.total ? <p>Sin revisiones históricas registradas.</p> : <ol>{history.data.data.map((r) => <li key={r.id}><Button variant="ghost" onClick={() => { void openRevision(r.id) }}>{dentalDateLabel(r.evaluada_en)} · {r.profesional_nombre ?? 'Profesional no registrado'} · {r.origen === 'registro_anterior' ? 'Registro anterior' : 'Evaluación confirmada'}</Button>{r.orden_documentado === false ? <span>Orden anterior no documentado</span> : null}{r.cita_id ? <Link to={'/citas-medicas?cita=' + r.cita_id}>Consultar cita</Link> : null}</li>)}</ol>}
         <div className="dental-controls"><Button variant="secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>Revisiones anteriores de la lista</Button><span>Página {page} de {history.data.last_page}</span><Button variant="secondary" disabled={page >= history.data.last_page} onClick={() => setPage((p) => p + 1)}>Más revisiones</Button></div>
-        <div className="dental-controls">{[['Comparar revisión inicial', compareA, setCompareA], ['Con revisión final', compareB, setCompareB]].map(([label, value, setter]) => <label key={String(label)}>{String(label)}<select className="admin-input" value={String(value)} onChange={(event) => (setter as (v: string) => void)(event.target.value)}><option value="">Seleccionar revisión</option>{revisionOptions.map((r) => <option key={r.id} value={r.id}>{r.evaluada_en ?? 'Anterior'} · {r.profesional_nombre ?? 'Sin autor'}</option>)}</select></label>)}</div>
+        <div className="dental-controls">{[['Comparar revisión inicial', compareA, setCompareA], ['Con revisión final', compareB, setCompareB]].map(([label, value, setter]) => <label key={String(label)}>{String(label)}<select className="admin-input" value={String(value)} onChange={(event) => (setter as (v: string) => void)(event.target.value)}><option value="">Seleccionar revisión</option>{revisionOptions.map((r) => <option key={r.id} value={r.id}>{dentalDateLabel(r.evaluada_en)} · {r.profesional_nombre ?? 'Sin autor'}</option>)}</select></label>)}</div>
       </>}
       {first.isError || second.isError ? <Notice tone="error">No fue posible recuperar las revisiones para comparar.</Notice> : null}
-      {first.data && second.data ? <div className="dental-comparison"><h3>Diferencias documentadas</h3><p>{first.data.evaluada_en} · {first.data.profesional_nombre} → {second.data.evaluada_en} · {second.data.profesional_nombre}</p><p>Dentición · {evaluationOf(first.data.datos).dentition} → {evaluationOf(second.data.datos).dentition}</p><p>Observación inicial · {evaluationOf(first.data.datos).note || 'Sin observación'}</p><p>Observación final · {evaluationOf(second.data.datos).note || 'Sin observación'}</p>{differences(evaluationOf(first.data.datos), evaluationOf(second.data.datos)).map((item) => <article key={item.piece}><h4>Pieza {item.piece}</h4><ul>{findingDifferences(item.before?.findings, item.after?.findings).map((change) => <li key={change.id}><strong>{change.status}</strong> · {[change.previous, change.next].filter((entry): entry is Finding => Boolean(entry)).map((entry) => conditionLabel(entry.condition) + ' · ' + entry.surface + ' · ' + categories[entry.category]).join(' → ')}</li>)}</ul>{item.before?.note !== item.after?.note ? <p>Observación de la pieza modificada.</p> : null}<div className="dental-diff"><div><strong>Antes · registro completo</strong><Findings tooth={item.before}/></div><div><strong>Después · registro completo</strong><Findings tooth={item.after}/></div></div></article>)}</div> : null}
+      {first.data && second.data ? <div className="dental-comparison"><h3>Diferencias documentadas</h3><p>{dentalDateLabel(first.data.evaluada_en)} · {first.data.profesional_nombre} → {dentalDateLabel(second.data.evaluada_en)} · {second.data.profesional_nombre}</p><p>Dentición · {evaluationOf(first.data.datos).dentition} → {evaluationOf(second.data.datos).dentition}</p><p>Observación inicial · {evaluationOf(first.data.datos).note || 'Sin observación'}</p><p>Observación final · {evaluationOf(second.data.datos).note || 'Sin observación'}</p>{differences(evaluationOf(first.data.datos), evaluationOf(second.data.datos)).map((item) => <article key={item.piece}><h4>Pieza {item.piece}</h4><ul>{findingDifferences(item.before?.findings, item.after?.findings).map((change) => <li key={change.id}><strong>{change.status}</strong> · {[change.previous, change.next].filter((entry): entry is Finding => Boolean(entry)).map((entry) => conditionLabel(entry.condition) + ' · ' + entry.surface + ' · ' + categories[entry.category]).join(' → ')}</li>)}</ul>{item.before?.note !== item.after?.note ? <p>Observación de la pieza modificada.</p> : null}<div className="dental-diff"><div><strong>Antes · registro completo</strong><Findings tooth={item.before}/></div><div><strong>Después · registro completo</strong><Findings tooth={item.after}/></div></div></article>)}</div> : null}
     </section>
     {dialog}
   </section>

@@ -1,78 +1,67 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
-import { MemoryRouter, Outlet, Route, Routes } from 'react-router-dom'
+import { fireEvent, screen, waitFor } from '@testing-library/react'
 import { beforeEach, expect, it, vi } from 'vitest'
-import { AuthContext } from '../auth/authContext'
-import { OdontogramPreview } from './OdontogramPreview'
-import { getOdontogram, saveOdontogram, deleteOdontogram } from './odontogramService'
-vi.mock('./odontogramService', async (original) => ({ ...await original<typeof import('./odontogramService')>(), getOdontogram: vi.fn(), saveOdontogram: vi.fn(), deleteOdontogram: vi.fn() }))
-function view(role: 'doctora' | 'asistente') {
- return render(<AuthContext.Provider value={{ status: 'authenticated', user: { id:'u', name:'D', username:'d', role, paciente_id:null, activo:true }, sessionError:null, login:async()=>{}, logout:async()=>{} }}><MemoryRouter><Routes><Route element={<Outlet context={{ id:'patient' }}/>}><Route index element={<OdontogramPreview/>}/></Route></Routes></MemoryRouter></AuthContext.Provider>)
-}
-beforeEach(()=>vi.resetAllMocks())
-it('loads persisted teeth, preserves unknown fields and saves an explicit evaluation', async()=>{
- vi.mocked(getOdontogram).mockResolvedValue({ id:'o', paciente_id:'patient', datos:{ legacy: { retain:true } } })
- vi.mocked(saveOdontogram).mockResolvedValue({ id:'o', paciente_id:'patient', datos:{ legacy:{ retain:true }, frontend_web_v1:{ teeth:{ '11':{ condition:'caries', note:'' } } } } })
- view('doctora')
- expect(await screen.findByText('Sin evaluación registrada')).toBeInTheDocument()
- expect(screen.getByRole('radio', { name:'Sano' })).not.toBeChecked()
- fireEvent.click(screen.getByRole('radio', { name:'Caries' }))
- fireEvent.click(screen.getByRole('button', { name:'Guardar odontograma' }))
- expect(await screen.findByText('Odontograma guardado correctamente.')).toBeInTheDocument()
- expect(saveOdontogram).toHaveBeenCalledWith('patient', { legacy:{ retain:true }, frontend_web_v1:{ teeth:{ '11':{ condition:'caries', note:'' } } } }, 'anterior')
-})
-it('allows assistant reading without any mutation controls', async()=>{
- vi.mocked(getOdontogram).mockResolvedValue(null)
- view('asistente')
- expect(await screen.findByText('Sin evaluación registrada')).toBeInTheDocument()
- expect(screen.queryByRole('button', {name:'Guardar odontograma'})).not.toBeInTheDocument()
- expect(screen.getByRole('radio', { name:'Sano' })).toBeDisabled()
- expect(deleteOdontogram).not.toHaveBeenCalled()
-})
-it('requires confirmation before deleting persisted chart', async()=>{
- vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:'patient',datos:{}})
- vi.mocked(deleteOdontogram).mockResolvedValue('Odontograma eliminado correctamente.')
- view('doctora')
- fireEvent.click(await screen.findByRole('button',{name:'Eliminar odontograma'}))
- expect(deleteOdontogram).not.toHaveBeenCalled()
- fireEvent.click(screen.getByRole('button',{name:'Confirmar eliminación'}))
- expect(await screen.findByText('Odontograma eliminado correctamente.')).toBeInTheDocument()
-})
-
-it('keeps the draft available after a failed save', async()=>{
- vi.mocked(getOdontogram).mockResolvedValue(null)
- vi.mocked(saveOdontogram).mockRejectedValue(new Error('offline'))
- view('doctora')
- await screen.findByText('Sin evaluación registrada')
- fireEvent.click(screen.getByRole('radio',{name:'Caries'}))
- fireEvent.click(screen.getByRole('button',{name:'Guardar odontograma'}))
- expect(await screen.findByRole('alert')).toHaveTextContent('Tus cambios siguen disponibles')
- expect(screen.getByRole('radio',{name:'Caries'})).toBeChecked()
- expect(screen.getByRole('button',{name:'Guardar odontograma'})).toBeEnabled()
-})
-it('does not overwrite a chart changed on the server after loading', async()=>{
- vi.mocked(getOdontogram).mockResolvedValueOnce(null).mockResolvedValueOnce({id:'other',paciente_id:'patient',datos:{foreign:'new'}})
- view('doctora')
- await screen.findByText('Sin evaluación registrada')
- fireEvent.click(screen.getByRole('radio',{name:'Caries'}))
- fireEvent.click(screen.getByRole('button',{name:'Guardar odontograma'}))
- expect(await screen.findByRole('alert')).toHaveTextContent('Tus cambios siguen disponibles')
+import { getOdontogram, deleteOdontogram, saveOdontogram } from './odontogramService'
+import { confirmEvaluation } from './dentalEvaluation'
+import { addDental, dentalDefaults, renderDental, saveDental, startDental } from './dentalTestUtils'
+vi.mock('./odontogramService', async (original) => ({...await original<typeof import('./odontogramService')>(),getOdontogram:vi.fn(),saveOdontogram:vi.fn(),deleteOdontogram:vi.fn()}))
+vi.mock('./dentalEvaluation',async (original)=>({...await original<typeof import('./dentalEvaluation')>(),getDentalHistory:vi.fn(),confirmEvaluation:vi.fn()}))
+vi.mock('./patientAppointments',async (original)=>({...await original<typeof import('./patientAppointments')>(),getPatientClinicalAppointments:vi.fn()}))
+beforeEach(()=>{vi.resetAllMocks(); dentalDefaults()})
+it('loads prior data, preserves unknown fields and saves only after explicit confirmation',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:'patient',datos:{legacy:{retain:true}}})
+ vi.mocked(confirmEvaluation).mockImplementation(async (_id,datos)=>({id:'o',paciente_id:'patient',datos,revision:'r2',updated_at:'2026-12-26T18:00:00Z',actualizado_por:{name:'D'}}))
+ renderDental(); await startDental(); addDental()
+ fireEvent.click(screen.getByRole('button',{name:'Confirmar y guardar evaluación'}))
+ expect(confirmEvaluation).not.toHaveBeenCalled()
+ fireEvent.click(screen.getByRole('button',{name:'Confirmar evaluación'}))
+ expect(await screen.findByText('Evaluación confirmada e incorporada al historial.')).toBeInTheDocument()
+ expect(confirmEvaluation).toHaveBeenCalledWith('patient',expect.objectContaining({legacy:{retain:true},dental_v2:expect.objectContaining({teeth:expect.objectContaining({'11':expect.objectContaining({findings:[expect.objectContaining({condition:'caries'})]})})})}),'anterior',expect.any(String),null)
  expect(saveOdontogram).not.toHaveBeenCalled()
 })
-
-it('does not delete a chart changed on the server after loading', async () => {
- vi.mocked(getOdontogram).mockResolvedValueOnce({ id: 'o', paciente_id: 'patient', datos: {} }).mockResolvedValueOnce({ id: 'o', paciente_id: 'patient', datos: { otherEditor: 'New findings' } })
- view('doctora')
- fireEvent.click(await screen.findByRole('button', { name: 'Eliminar odontograma' }))
- fireEvent.click(screen.getByRole('button', { name: 'Confirmar eliminación' }))
- await waitFor(() => expect(getOdontogram).toHaveBeenCalledTimes(2))
- expect(await screen.findAllByRole('alert')).not.toHaveLength(0)
+it('allows assistant reading without mutation controls',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue(null)
+ renderDental(undefined,'asistente')
+ expect(await screen.findByText('Sin evaluación registrada')).toBeInTheDocument()
+ expect(screen.queryByRole('button',{name:'Nueva evaluación'})).not.toBeInTheDocument()
+ expect(screen.getByLabelText('Observación de la pieza')).toBeDisabled()
  expect(deleteOdontogram).not.toHaveBeenCalled()
 })
-
-it('keeps incompatible persisted tooth values read-only', async () => {
- vi.mocked(getOdontogram).mockResolvedValue({ id: 'o', paciente_id: 'patient', datos: { frontend_web_v1: { teeth: { '11': { condition: 'implante', note: 'Existing finding' } } } } })
- view('doctora')
- expect(await screen.findByRole('radio', { name: 'Caries' })).toBeDisabled()
- expect(screen.getByRole('textbox', { name: 'Observación' })).toBeDisabled()
- expect(screen.getByRole('button', { name: 'Guardar odontograma' })).toBeDisabled()
+it('does not offer deletion for a persisted evaluation',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:'patient',datos:{}})
+ renderDental(); await screen.findByRole('button',{name:'Nueva evaluación'})
+ expect(screen.queryByRole('button',{name:'Eliminar odontograma'})).not.toBeInTheDocument()
+ expect(deleteOdontogram).not.toHaveBeenCalled()
+})
+it('keeps the draft available after a failed save',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue(null)
+ vi.mocked(confirmEvaluation).mockRejectedValue(new Error('offline'))
+ renderDental(); await startDental(); addDental('caries','Borrador ficticio')
+ await saveDental()
+ expect(await screen.findByRole('alert')).toHaveTextContent('El borrador se conserva')
+ expect(screen.getByLabelText('Observación de la pieza')).toHaveValue('Borrador ficticio')
+ expect(screen.getByRole('button',{name:'Confirmar y guardar evaluación'})).toBeEnabled()
+})
+it('does not overwrite a chart changed on the server after loading',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:'patient',datos:{},revision:'r1'})
+ vi.mocked(confirmEvaluation).mockRejectedValue({isAxiosError:true,response:{status:409}})
+ renderDental(); await startDental(); addDental('caries','Conflicto ficticio'); await saveDental()
+ expect(await screen.findByRole('alert')).toHaveTextContent('Conflicto de revisión')
+ expect(screen.getByLabelText('Observación de la pieza')).toHaveValue('Conflicto ficticio')
+ expect(confirmEvaluation).toHaveBeenCalledWith('patient',expect.any(Object),'r1',expect.any(String),null)
+})
+it('cannot delete a chart even after consulting newer server data',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValueOnce({id:'o',paciente_id:'patient',datos:{}}).mockResolvedValue({id:'o',paciente_id:'patient',datos:{foreign:'New findings'}})
+ renderDental()
+ fireEvent.click(await screen.findByRole('button',{name:'Consultar actual e historial'}))
+ await waitFor(()=>expect(getOdontogram).toHaveBeenCalledTimes(2))
+ expect(screen.queryByRole('button',{name:/Eliminar/})).not.toBeInTheDocument()
+ expect(deleteOdontogram).not.toHaveBeenCalled()
+})
+it('keeps incompatible old values inspectable without rewriting the antecedent',async()=>{
+ vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:'patient',datos:{frontend_web_v1:{teeth:{'11':{condition:'implante',note:'Existing finding'}}}}})
+ renderDental()
+ expect(await screen.findByText(/Antecedente del formato anterior/)).toBeInTheDocument()
+ expect(screen.getByText(/Existing finding/)).toBeInTheDocument()
+ expect(screen.getByLabelText('Observación de la pieza')).toBeDisabled()
+ expect(confirmEvaluation).not.toHaveBeenCalled()
 })

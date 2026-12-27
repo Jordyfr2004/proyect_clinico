@@ -12,6 +12,7 @@ import { appointmentStatusLabels } from '../agenda/appointmentStatus'
 import { useAuth } from '../auth/authContext'
 import { getClinicalHistoryByPatient } from '../clinical-history/clinicalHistoryService'
 import { getPatientEvidence } from '../evidence/evidenceService'
+import { dentalDateLabel } from './dentalDates'
 import { evaluationOf, conditionLabel, categories } from './dentalEvaluation'
 import { conditionOf, toothName } from './odontogramDisplay'
 import { chartEditable, getOdontogram, toothDrafts } from './odontogramService'
@@ -143,11 +144,11 @@ export function PatientPrintView() {
 
       {on('odontograma') ? <DocSection query={odontogram} title="Odontograma">{(chart) => {
         if (!chart) return <p className="record-print-missing" data-missing="absent">Odontograma no registrado.</p>
-        if (!chartEditable(chart.datos)) return <p className="record-print-missing" data-missing="absent">Registrado en un formato que esta vista no puede imprimir.</p>
         if (!Array.isArray(chart.datos) && chart.datos.dental_v2) {
           const evaluation = evaluationOf(chart.datos)
-          return <><p>Última evaluación · {chart.updated_at ? formatDate(chart.updated_at.slice(0,10)) : 'Fecha no registrada'} · {chart.actualizado_por?.name ?? 'Profesional no registrado'}</p><p>{evaluation.note}</p><table className="record-print-table"><thead><tr><th>Pieza</th><th>Superficie y condición</th><th>Tipo de registro</th><th>Observación</th></tr></thead><tbody>{Object.entries(evaluation.teeth).map(([piece, tooth]) => <tr key={piece}><td>{piece} · {toothName(Number(piece))}</td><td>{tooth.findings.map((f) => <p key={f.id}>{f.surface} · {conditionLabel(f.condition)}</p>)}</td><td>{tooth.findings.map((f) => <p key={f.id}>{categories[f.category]}</p>)}</td><td>{tooth.note || '—'}</td></tr>)}</tbody></table></>
+          return <><p>Última evaluación · {dentalDateLabel(chart.updated_at)} · {chart.actualizado_por?.name ?? 'Profesional no registrado'}</p><p>{evaluation.note}</p><table className="record-print-table"><thead><tr><th>Pieza</th><th>Superficie y condición</th><th>Tipo de registro</th><th>Observación</th></tr></thead><tbody>{Object.entries(evaluation.teeth).map(([piece, tooth]) => <tr key={piece}><td>{piece} · {toothName(Number(piece))}</td><td>{tooth.findings.map((f) => <p key={f.id}>{f.surface} · {conditionLabel(f.condition)}</p>)}</td><td>{tooth.findings.map((f) => <p key={f.id}>{categories[f.category]}</p>)}</td><td>{tooth.note || '—'}</td></tr>)}</tbody></table></>
         }
+        if (!chartEditable(chart.datos)) return <p className="record-print-missing" data-missing="absent">Registrado en un formato que esta vista no puede imprimir.</p>
         const teeth = Object.entries(toothDrafts(chart.datos)).map(([tooth, draft]) => ({ tooth: Number(tooth), ...draft })).sort((a, b) => a.tooth - b.tooth)
         return teeth.length ? <table className="record-print-table"><thead><tr><th scope="col">Pieza</th><th scope="col">Estado</th><th scope="col">Nota</th></tr></thead><tbody>{teeth.map((tooth) => <tr key={tooth.tooth}><td>{tooth.tooth} · {toothName(tooth.tooth)}</td><td>{conditionOf(tooth.condition)?.label ?? tooth.condition}</td><td>{tooth.note?.trim() || '—'}</td></tr>)}</tbody></table> : <p className="record-print-missing" data-missing="absent">Odontograma registrado sin piezas anotadas.</p>
       }}</DocSection> : null}

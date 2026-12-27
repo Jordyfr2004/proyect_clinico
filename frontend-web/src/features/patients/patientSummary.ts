@@ -1,3 +1,4 @@
+import { dentalTime } from './dentalDates'
 import { clinicDateKey } from '../../utils/displayFormat'
 import { appointmentLink } from '../agenda/appointmentLink'
 import type { ClinicalHistory } from '../clinical-history/clinicalHistoryService'
@@ -32,6 +33,9 @@ export type TimelineEvent = {
   id: string
   date: string | null
   time: string | null
+  occurredAt?: string | null
+  sequence?: number
+  orderDocumented?: boolean
   kind: 'cita' | 'actividad' | 'evidencia' | 'historia' | 'odontograma' | 'diagnostico' | 'tratamiento'
   href?: string
   title: string
@@ -49,7 +53,7 @@ export function buildTimeline(sources: { appointments?: ClinicalAppointment[]; a
   const { history, odontogram, patientPath } = sources
   const events: TimelineEvent[] = [
     ...(history ? [{ id: 'historia-' + history.id, date: clinicDateKey(history.updated_at ?? history.created_at ?? ''), time: null, kind: 'historia' as const, title: 'Historia clínica registrada', detail: null, href: patientPath + '/historial' }] : []),
-    ...(odontogram?.revisiones?.length ? odontogram.revisiones.map((r): TimelineEvent => ({ id: 'odontograma-' + r.id, date: clinicDateKey(r.evaluada_en ?? ''), time: null, kind: 'odontograma', title: r.origen === 'registro_anterior' ? 'Odontograma anterior conservado' : 'Evaluación dental confirmada', detail: r.profesional_nombre, href: patientPath + '/odontograma?revision=' + r.id })) : odontogram ? [{ id: 'odontograma-' + odontogram.id, date: clinicDateKey(odontogram.updated_at ?? ''), time: null, kind: 'odontograma' as const, title: 'Odontograma registrado', detail: odontogram.actualizado_por?.name ?? null, href: patientPath + '/odontograma' }] : []),
+    ...(odontogram?.revisiones?.length ? odontogram.revisiones.map((r): TimelineEvent => ({ id: 'odontograma-' + r.id, date: clinicDateKey(r.evaluada_en ?? ''), time: dentalTime(r.evaluada_en), occurredAt: r.evaluada_en, sequence: r.secuencia, orderDocumented: r.orden_documentado, kind: 'odontograma', title: r.origen === 'registro_anterior' ? 'Odontograma anterior conservado' : 'Evaluación dental confirmada', detail: r.profesional_nombre, href: patientPath + '/odontograma?revision=' + r.id })) : odontogram ? [{ id: 'odontograma-' + odontogram.id, date: clinicDateKey(odontogram.updated_at ?? ''), time: dentalTime(odontogram.updated_at), occurredAt: odontogram.updated_at, kind: 'odontograma' as const, title: 'Odontograma registrado', detail: odontogram.actualizado_por?.name ?? null, href: patientPath + '/odontograma' }] : []),
     ...(sources.appointments ?? []).map((record): TimelineEvent => ({
       id: `cita-${record.id}`, date: clinicDateKey(record.atendida_en ?? record.fecha ?? ''), time: record.atendida_en ? null : record.hora_inicio?.slice(0, 5) ?? null, kind: 'cita', href: appointmentLink(record),
       title: record.estado === 'completada' ? 'Consulta realizada' : record.estado === 'cancelada' ? (record.no_asistio ? 'No asistió' : 'Cita cancelada') : record.estado === 'pendiente' ? 'Solicitud de cita' : 'Cita programada',
@@ -68,7 +72,7 @@ export function buildTimeline(sources: { appointments?: ClinicalAppointment[]; a
     ...(sources.activities ?? []).map((activity): TimelineEvent => ({ id: `actividad-${activity.id}`, date: activity.fecha.slice(0, 10), time: null, kind: 'actividad', title: activity.actividad, detail: null, href: sources.patientCode ? '/actividades?' + new URLSearchParams({ fecha: activity.fecha.slice(0, 10), paciente: sources.patientCode }) : undefined })),
     ...(sources.evidence ?? []).map((record): TimelineEvent => ({ id: `evidencia-${record.id}`, date: record.fecha.slice(0, 10), time: null, kind: 'evidencia', href: patientPath ? patientPath + '/radiografias' : undefined, title: `${evidenceLabels[record.tipo]} registrada`, detail: record.descripcion?.trim() || null })),
   ]
-  return events.sort((a, b) => `${b.date ?? ''} ${b.time ?? ''}`.localeCompare(`${a.date ?? ''} ${a.time ?? ''}`) || a.id.localeCompare(b.id))
+  return events.sort((a, b) => `${b.date ?? ''} ${b.time ?? ''}`.localeCompare(`${a.date ?? ''} ${a.time ?? ''}`) || ((a.occurredAt && b.occurredAt ? Date.parse(b.occurredAt) - Date.parse(a.occurredAt) : 0) || (b.sequence ?? 0) - (a.sequence ?? 0)))
 }
 
 export function evidenceCounts(records: Evidence[]): { tipo: Evidence['tipo']; label: string; count: number }[] {

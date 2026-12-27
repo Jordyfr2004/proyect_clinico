@@ -19,3 +19,5 @@
 .dental-surface-map g[aria-pressed="true"] path { fill:var(--ds-brand-100); stroke:var(--ds-brand-800); stroke-width:3; }
 .dental-surface-map g:focus-visible path { stroke:var(--ds-brand-800); stroke-width:4; }
 @media(max-width:639px) { .dental-teeth { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); } .dental-tooth { min-width:44px; } }
+
+.dental-workspace label{min-width:0;max-width:100%}.dental-controls>label{flex:1 1 240px}.dental-workspace select{width:100%;min-width:0}

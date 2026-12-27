@@ -12,9 +12,12 @@ import { ClinicalHistorySection } from '../clinical-history/ClinicalHistorySecti
 import { createClinicalHistory, getClinicalHistoryByPatient, updateClinicalHistory, type ClinicalHistory } from '../clinical-history/clinicalHistoryService'
 import { PatientEvidenceSection } from '../evidence/PatientEvidenceSection'
 import { createPatientEvidence, getPatientEvidence } from '../evidence/evidenceService'
-import { OdontogramPreview } from './OdontogramPreview'
+import { DentalWorkspace } from './DentalWorkspace'
+import { dentalDefaults, startDental, addDental, saveDental } from './dentalTestUtils'
+import { confirmEvaluation } from './dentalEvaluation'
+import { getPatientClinicalAppointments } from './patientAppointments'
 import { toothName } from './odontogramDisplay'
-import { getOdontogram, saveOdontogram, toothDrafts } from './odontogramService'
+import { getOdontogram, toothDrafts } from './odontogramService'
 import { PatientDiagnosisSection } from './PatientDiagnosisSection'
 
 vi.mock('./odontogramService', async (original) => ({ ...await original<typeof import('./odontogramService')>(), getOdontogram: vi.fn(), saveOdontogram: vi.fn(), deleteOdontogram: vi.fn() }))
@@ -26,7 +29,9 @@ const patient = { id: patientId, codigo_paciente: '001', nombres: 'Paciente fict
 function withRole(node: React.ReactNode, role: 'doctora' | 'asistente' = 'doctora') {
   return render(<AuthContext.Provider value={{ status: 'authenticated', user: { id: 'u', name: 'Personal', username: 'personal', role, paciente_id: null, activo: true }, sessionError: null, login: async () => {}, logout: async () => {} }}><MemoryRouter><Routes><Route element={<Outlet context={patient}/>}><Route element={node} index/></Route></Routes></MemoryRouter></AuthContext.Provider>)
 }
-beforeEach(() => { vi.resetAllMocks(); apiClient.defaults.baseURL = 'http://api.test/api' })
+vi.mock('./dentalEvaluation',async (original)=>({...await original<typeof import('./dentalEvaluation')>(),getDentalHistory:vi.fn(),confirmEvaluation:vi.fn()}))
+vi.mock('./patientAppointments',async (original)=>({...await original<typeof import('./patientAppointments')>(),getPatientClinicalAppointments:vi.fn()}))
+beforeEach(() => { vi.resetAllMocks(); dentalDefaults(); apiClient.defaults.baseURL = 'http://api.test/api' })
 afterEach(() => vi.restoreAllMocks())
 
 describe('Etapa 4.3 · confirmación compartida', () => {
@@ -90,87 +95,74 @@ describe('Etapa 4.3 · confirmación compartida', () => {
   })
 })
 
-describe('Etapa 4.3 · odontograma', () => {
-  it('interpreta las observaciones nulas que devuelve Laravel y mantiene el odontograma editable', async () => {
-    const datos = { frontend_web_v1: { teeth: { '16': { condition: 'caries', note: null }, '26': { condition: 'restauracion', note: 'Resina' } } } }
-    expect(toothDrafts(datos)).toEqual({ '16': { condition: 'caries', note: '' }, '26': { condition: 'restauracion', note: 'Resina' } })
-    vi.mocked(getOdontogram).mockResolvedValue({ id: 'o', paciente_id: patientId, datos })
-    withRole(<OdontogramPreview/>)
-    expect(await screen.findByText('2 piezas marcadas')).toBeInTheDocument()
-    expect(screen.queryByText(/formato anterior/)).not.toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Pieza 16' }))
-    expect(screen.getByRole('radio', { name: 'Caries' })).toBeChecked()
-    expect(screen.getByRole('radio', { name: 'Caries' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Pieza 16' })).toHaveAccessibleDescription('Caries')
+describe('Etapa 4.3 · odontograma, regresiones migradas al editor único profesional', () => {
+  it('interpreta observaciones nulas y conserva el antecedente al iniciar evaluación', async () => {
+    const datos = {frontend_web_v1:{teeth:{'16':{condition:'caries',note:null},'26':{condition:'restauracion',note:'Resina'}}}}
+    expect(toothDrafts(datos)).toEqual({'16':{condition:'caries',note:''},'26':{condition:'restauracion',note:'Resina'}})
+    vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:patientId,datos})
+    withRole(<DentalWorkspace/>)
+    fireEvent.click(await screen.findByRole('button',{name:'Pieza 16'}))
+    expect(screen.getByLabelText('Observación de la pieza')).toHaveValue('')
+    expect(screen.getByRole('complementary')).toHaveTextContent('Caries')
+    await startDental()
+    expect(screen.getByLabelText('Observación de la pieza')).toBeEnabled()
+    expect(screen.getByText(/Antecedente del formato anterior/)).toBeInTheDocument()
   })
-  it('no sobrescribe una pieza guardada por otra persona: avisa del conflicto y conserva los cambios locales', async () => {
-    const loaded = { frontend_web_v1: { teeth: { '16': { condition: 'caries', note: null } } } }
-    const remote = { frontend_web_v1: { teeth: { '16': { condition: 'caries', note: null }, '21': { condition: 'ausente', note: 'Otra profesional' } } } }
-    vi.mocked(getOdontogram).mockResolvedValueOnce({ id: 'o', paciente_id: patientId, datos: loaded }).mockResolvedValueOnce({ id: 'o', paciente_id: patientId, datos: remote })
-    withRole(<OdontogramPreview/>)
-    expect(await screen.findByText('1 pieza marcada')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Pieza 11' }))
-    fireEvent.click(screen.getByRole('radio', { name: 'Restauración' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar odontograma' }))
-    const alert = await screen.findByRole('alert')
-    expect(alert).toHaveTextContent('Otra persona modificó este odontograma')
-    expect(alert).toHaveTextContent('Tus cambios siguen disponibles')
-    expect(saveOdontogram).not.toHaveBeenCalled()
-    expect(screen.getByRole('radio', { name: 'Restauración' })).toBeChecked()
-    expect(screen.getByRole('button', { name: 'Guardar odontograma' })).toBeEnabled()
+  it('avisa del conflicto sin sobrescribir la evaluación ni perder los cambios locales', async () => {
+    vi.mocked(getOdontogram).mockResolvedValue({id:'o',paciente_id:patientId,datos:{frontend_web_v1:{teeth:{'16':{condition:'caries',note:null}}}},revision:'r1'})
+    vi.mocked(confirmEvaluation).mockRejectedValue({isAxiosError:true,response:{status:409}})
+    withRole(<DentalWorkspace/>)
+    await startDental(); addDental('restauracion','Borrador ficticio'); await saveDental()
+    expect(await screen.findByRole('alert')).toHaveTextContent('Conflicto de revisión')
+    expect(screen.getByLabelText('Observación de la pieza')).toHaveValue('Borrador ficticio')
+    expect(screen.getByRole('button',{name:'Confirmar y guardar evaluación'})).toBeEnabled()
   })
-
-  it('nombra la pieza según la numeración FDI y permite recorrerla con el teclado', async () => {
+  it('nombra las piezas FDI y conserva flechas verticales, Home y End en el editor principal', async () => {
     expect(toothName(16)).toBe('Primer molar superior derecho')
     expect(toothName(38)).toBe('Tercer molar inferior izquierdo')
     expect(toothName(41)).toBe('Incisivo central inferior derecho')
     vi.mocked(getOdontogram).mockResolvedValue(null)
-    withRole(<OdontogramPreview/>)
-    const start = await screen.findByRole('button', { name: 'Pieza 11' })
-    expect(start).toHaveAttribute('tabindex', '0')
-    fireEvent.keyDown(start, { key: 'ArrowRight' })
-    expect(screen.getByRole('button', { name: 'Pieza 21' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Pieza 21' })).toHaveFocus()
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Pieza 21' }), { key: 'ArrowDown' })
-    expect(screen.getByRole('button', { name: 'Pieza 31' })).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.keyDown(screen.getByRole('button', { name: 'Pieza 31' }), { key: 'End' })
-    expect(screen.getByRole('complementary', { name: 'Detalle de la pieza 38' })).toHaveTextContent('Tercer molar inferior izquierdo')
-    fireEvent.click(screen.getByRole('button', { name: 'Pieza siguiente, 18' }))
-    expect(screen.getByRole('button', { name: 'Pieza 18' })).toHaveAttribute('aria-pressed', 'true')
+    withRole(<DentalWorkspace/>)
+    const start = await screen.findByRole('button',{name:'Pieza 11'})
+    expect(start).toHaveAttribute('tabindex','0')
+    fireEvent.keyDown(start,{key:'ArrowRight'})
+    expect(screen.getByRole('button',{name:'Pieza 21'})).toHaveFocus()
+    fireEvent.keyDown(screen.getByRole('button',{name:'Pieza 21'}),{key:'ArrowDown'})
+    expect(screen.getByRole('button',{name:'Pieza 31'})).toHaveAttribute('aria-pressed','true')
+    fireEvent.keyDown(screen.getByRole('button',{name:'Pieza 31'}),{key:'End'})
+    expect(screen.getByRole('complementary',{name:'Detalle de la pieza 38'})).toHaveTextContent('Tercer molar inferior izquierdo')
+    fireEvent.keyDown(screen.getByRole('button',{name:'Pieza 38'}),{key:'Home'})
+    expect(screen.getByRole('button',{name:'Pieza 48'})).toHaveAttribute('aria-pressed','true')
   })
-
-  it('descarta cambios solo tras confirmar y cuenta las piezas modificadas', async () => {
-    const nativeConfirm = vi.spyOn(window, 'confirm')
+  it('descarta cambios solo tras confirmar y muestra las piezas modificadas', async () => {
+    const nativeConfirm = vi.spyOn(window,'confirm')
     vi.mocked(getOdontogram).mockResolvedValue(null)
-    withRole(<OdontogramPreview/>)
-    await screen.findByText('Sin evaluación registrada')
-    fireEvent.click(screen.getByRole('radio', { name: 'Caries' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Pieza 12' }))
-    fireEvent.click(screen.getByRole('radio', { name: 'Ausente' }))
-    expect(screen.getByRole('status')).toHaveTextContent('Cambios sin guardar · 2 piezas modificadas')
-    fireEvent.click(screen.getByRole('button', { name: 'Descartar cambios' }))
-    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Seguir editando' }))
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
-    expect(screen.getByText('2 piezas marcadas')).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Descartar cambios' }))
-    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button', { name: 'Descartar cambios' }))
-    expect(await screen.findByText('0 piezas marcadas')).toBeInTheDocument()
-    expect(saveOdontogram).not.toHaveBeenCalled()
+    withRole(<DentalWorkspace/>)
+    await startDental(); addDental()
+    fireEvent.click(screen.getByRole('button',{name:'Pieza 12'})); addDental('ausente')
+    expect(screen.getByText(/Pieza 11 · 0 → 1/)).toBeInTheDocument()
+    expect(screen.getByText(/Pieza 12 · 0 → 1/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:'Descartar y consultar actual'}))
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button',{name:'Seguir editando'}))
+    await waitFor(()=>expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument())
+    expect(screen.getByRole('button',{name:'Pieza 12'})).toHaveAttribute('data-marked','true')
+    fireEvent.click(screen.getByRole('button',{name:'Descartar y consultar actual'}))
+    fireEvent.click(within(await screen.findByRole('alertdialog')).getByRole('button',{name:'Descartar cambios'}))
+    expect(await screen.findByRole('button',{name:'Nueva evaluación'})).toBeInTheDocument()
+    expect(screen.getByRole('button',{name:'Pieza 12'})).toHaveAttribute('data-marked','false')
+    expect(confirmEvaluation).not.toHaveBeenCalled()
     expect(nativeConfirm).not.toHaveBeenCalled()
   })
-
-  it('resalta las piezas guardadas y confirma con un aviso descartable', async () => {
+  it('marca las piezas confirmadas y muestra un aviso descartable', async () => {
     vi.mocked(getOdontogram).mockResolvedValue(null)
-    vi.mocked(saveOdontogram).mockResolvedValue({ id: 'o', paciente_id: patientId, datos: { frontend_web_v1: { teeth: { '11': { condition: 'sano', note: null } } } } } as never)
-    withRole(<OdontogramPreview/>)
-    await screen.findByText('Sin evaluación registrada')
-    fireEvent.click(screen.getByRole('radio', { name: 'Sano' }))
-    fireEvent.click(screen.getByRole('button', { name: 'Guardar odontograma' }))
-    expect(await screen.findByText('Odontograma guardado correctamente.')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Pieza 11' })).toHaveClass('is-saved')
-    expect(screen.getByRole('radio', { name: 'Sano' })).toBeEnabled()
-    fireEvent.click(screen.getByRole('button', { name: 'Cerrar aviso' }))
-    expect(screen.queryByText('Odontograma guardado correctamente.')).not.toBeInTheDocument()
+    vi.mocked(confirmEvaluation).mockImplementation(async (_id,datos)=>({id:'o',paciente_id:patientId,datos,revision:'r2',updated_at:'2026-12-26T18:00:00Z',actualizado_por:{name:'D'}}))
+    withRole(<DentalWorkspace/>)
+    await startDental(); addDental('sano'); await saveDental()
+    expect(await screen.findByText('Evaluación confirmada e incorporada al historial.')).toBeInTheDocument()
+    expect(screen.getByRole('button',{name:'Pieza 11'})).toHaveAttribute('data-marked','true')
+    expect(screen.queryByRole('button',{name:'Agregar hallazgo'})).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button',{name:'Cerrar aviso'}))
+    expect(screen.queryByText('Evaluación confirmada e incorporada al historial.')).not.toBeInTheDocument()
   })
 })
 
@@ -214,6 +206,7 @@ describe('Etapa 4.3 · evaluación clínica', () => {
       { ...base, id: 'a', fecha: '2026-10-01', hora_inicio: '09:00:00', diagnostico: 'Diagnóstico antiguo', observacion: null },
       { ...base, id: 'b', fecha: '2026-11-20', hora_inicio: '10:30:00', diagnostico: 'Diagnóstico reciente', observacion: 'Control en 15 días' },
     ] } })
+    vi.mocked(getPatientClinicalAppointments).mockImplementation((id, signal) => vi.importActual<typeof import('./patientAppointments')>('./patientAppointments').then((actual) => actual.getPatientClinicalAppointments(id, signal)))
     const view = render(<AuthContext.Provider value={{ status: 'authenticated', user: { id: 'u', name: 'D', username: 'd', role: 'doctora', paciente_id: null, activo: true }, sessionError: null, login: async () => {}, logout: async () => {} }}><MemoryRouter initialEntries={['/?apartado=diagnostico']}><Routes><Route element={<Outlet context={patient}/>}><Route element={<PatientDiagnosisSection/>} index/></Route></Routes></MemoryRouter></AuthContext.Provider>)
     const list = await screen.findByRole('list', { name: 'Historial de diagnósticos' })
     const items = within(list).getAllByRole('listitem')

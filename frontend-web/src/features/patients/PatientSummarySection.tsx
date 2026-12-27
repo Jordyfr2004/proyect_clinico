@@ -12,6 +12,7 @@ import { useAuth } from '../auth/authContext'
 import { getClinicalHistoryByPatient } from '../clinical-history/clinicalHistoryService'
 import { HISTORY_FIELD_TOTAL, recordedCount } from '../clinical-history/historyDisplay'
 import { getPatientEvidence } from '../evidence/evidenceService'
+import { dentalDateLabel } from './dentalDates'
 import { evaluationOf } from './dentalEvaluation'
 import { conditionOf } from './odontogramDisplay'
 import { chartEditable, getOdontogram, toothDrafts } from './odontogramService'
@@ -103,7 +104,7 @@ export function PatientSummarySection() {
           <li><Block label="el odontograma" query={odontogram}>{(chart) => {
             const teeth = chart && chartEditable(chart.datos) ? Object.values(toothDrafts(chart.datos)) : []
             const byCondition = [...new Set(teeth.map((tooth) => tooth.condition))].map((condition) => `${teeth.filter((tooth) => tooth.condition === condition).length} ${conditionOf(condition)?.label.toLocaleLowerCase('es') ?? condition}`)
-            return <><StatusIcon ok={Boolean(chart)} partial={false}/><div><p className="summary-status-name">Odontograma</p>{chart?.updated_at ? <p>{formatDate(chart.updated_at.slice(0,10))} · {chart.actualizado_por?.name ?? "Profesional no registrado"}</p> : null}{chart && !Array.isArray(chart.datos) && chart.datos.dental_v2 ? <p>{Object.values(evaluationOf(chart.datos).teeth).filter((t) => t.findings.some((f) => f.condition !== "pendiente")).length} piezas evaluadas</p> : null}<p className="summary-status-text">{!chart ? 'No registrado.' : !Array.isArray(chart.datos) && chart.datos.dental_v2 ? 'Evaluación por superficies registrada.' : !chartEditable(chart.datos) ? 'Registrado en un formato que esta vista no interpreta.' : teeth.length ? `Registrado · ${teeth.length} ${teeth.length === 1 ? 'pieza anotada' : 'piezas anotadas'} (${byCondition.join(', ')}).` : 'Registrado sin piezas anotadas.'}</p></div><Link className="summary-link" to={`${base}/odontograma`}>Abrir odontograma</Link></>
+            return <><StatusIcon ok={Boolean(chart)} partial={false}/><div><p className="summary-status-name">Odontograma</p>{chart?.updated_at ? <p>{dentalDateLabel(chart.updated_at)} · {chart.actualizado_por?.name ?? "Profesional no registrado"}</p> : null}{chart && !Array.isArray(chart.datos) && chart.datos.dental_v2 ? <p>{Object.values(evaluationOf(chart.datos).teeth).filter((t) => t.findings.some((f) => f.condition !== "pendiente")).length} piezas evaluadas</p> : null}<p className="summary-status-text">{!chart ? 'No registrado.' : !Array.isArray(chart.datos) && chart.datos.dental_v2 ? 'Evaluación por superficies registrada.' : !chartEditable(chart.datos) ? 'Registrado en un formato que esta vista no interpreta.' : teeth.length ? `Registrado · ${teeth.length} ${teeth.length === 1 ? 'pieza anotada' : 'piezas anotadas'} (${byCondition.join(', ')}).` : 'Registrado sin piezas anotadas.'}</p></div><Link className="summary-link" to={`${base}/odontograma`}>Abrir odontograma</Link></>
           }}</Block></li>
           <li><Block label="las evidencias" query={evidence}>{(records) => <><StatusIcon ok={records.length > 0} partial={false}/><div><p className="summary-status-name">Evidencias clínicas</p><p className="summary-status-text">{records.length ? `${records.length} ${records.length === 1 ? 'archivo' : 'archivos'}: ${evidenceCounts(records).map((item) => `${item.count} ${item.label.toLocaleLowerCase('es')}`).join(', ')}.` : 'Sin evidencias registradas.'}</p></div><Link className="summary-link" to={`${base}/radiografias`}>Abrir evidencias</Link></>}</Block></li>
         </ul>
@@ -149,7 +150,7 @@ export function PatientSummarySection() {
         {!timelineReady && !timelineErrors.length ? <p className="summary-note" role="status"><span aria-hidden="true" className="admin-spinner"/>Reuniendo los registros…</p>
           : timeline.length ? <>
             <ol aria-label="Registros del paciente en orden cronológico, del más reciente al más antiguo" className="summary-timeline">{timeline.slice(0, visible).map((event) => <li data-kind={event.kind} key={event.id}>
-              <p className="summary-timeline-date">{event.date ? formatDate(event.date) : 'Fecha no registrada'}{event.time ? ` · ${event.time}` : ''}</p>
+              <p className="summary-timeline-date">{event.date ? formatDate(event.date) : 'Fecha no registrada'}{event.kind === 'odontograma' && !event.time ? ' · Hora no registrada' : ''}{event.orderDocumented === false ? ' · Orden anterior no documentado' : ''}{event.time ? ` · ${event.time}` : ''}</p>
               <p className="summary-timeline-title"><span className="summary-timeline-kind">{{ cita: 'Cita', actividad: 'Actividad', evidencia: 'Evidencia', historia: 'Historia clínica', odontograma: 'Odontograma', diagnostico: 'Diagnóstico', tratamiento: 'Tratamiento' }[event.kind]}</span>{event.title}</p>
               {event.detail ? <p className="summary-timeline-detail">{event.detail}</p> : null}
               {event.href ? <Link className="summary-link" to={event.href}>Consultar {event.title.toLocaleLowerCase("es")}</Link> : null}

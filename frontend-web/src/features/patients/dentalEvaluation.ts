@@ -39,7 +39,7 @@ export function quadrants(dentition: Evaluation['dentition']) {
   })
 }
 const revisionSchema = z.object({
-  id: z.string(), paciente_id: z.string(), profesional_nombre: z.string().nullable(), evaluada_en: z.string().nullable(),
+  id: z.string(), secuencia: z.number().nullish(), orden_documentado: z.boolean().optional(), paciente_id: z.string(), profesional_nombre: z.string().nullable(), evaluada_en: z.string().nullable(),
   origen: z.string(), cita_id: z.string().nullish(), datos: z.union([z.record(z.string(), z.json()), z.array(z.json())]),
   cambios: z.array(z.object({ pieza: z.string(), antes: z.json(), despues: z.json() })),
 })

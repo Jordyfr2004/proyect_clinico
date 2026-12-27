@@ -57,13 +57,14 @@ export function PatientDiagnosisSection() {
   const [params, setParams] = useSearchParams()
   const patient = useOutletContext<Patient>()
   const { user } = useAuth()
-  const selected = topics.find(({ id }) => id === params.get('apartado')) ?? topics[0]
+  const selected = topics.find(({ id }) => id === params.get('apartado')) ?? topics[1]
+  if (params.get('apartado') === 'odontograma') return <OdontogramPreview/>
   return <section aria-labelledby="clinical-evaluation-title" className="admin-surface clinical-panel">
     <div className="clinical-panel-head">
       <div><p className="admin-kicker">Expediente clínico</p><h2 className="clinical-panel-title" id="clinical-evaluation-title">Evaluación clínica</h2></div>
       {user?.role === 'doctora' && selected.id !== 'odontograma' ? <Link className={buttonClassName({ variant: 'secondary', size: 'sm' })} to="/citas-medicas"><ClipboardPlus aria-hidden="true" size={15}/>Ir a Citas médicas</Link> : null}
     </div>
-    <div aria-label="Apartados de evaluación clínica" className="clinical-segments" role="group">{topics.map(({ id, label }) => <button aria-pressed={selected.id === id} className="clinical-segment" data-clinical-navigation key={id} onClick={() => setParams(id === 'odontograma' ? {} : { apartado: id })} type="button">{label}</button>)}</div>
+    <div aria-label="Apartados de evaluación clínica" className="clinical-segments" role="group">{topics.map(({ id, label }) => <button aria-pressed={selected.id === id} className="clinical-segment" data-clinical-navigation key={id} onClick={() => setParams({ apartado: id })} type="button">{label}</button>)}</div>
     <div className="clinical-evaluation-body">{selected.id === 'odontograma' ? <OdontogramPreview key={patient.id}/> : <><h3 className="clinical-section-title">{selected.label}</h3><ClinicalAppointments key={`${patient.id}-${selected.id}`} patientId={patient.id} treatment={selected.id === 'tratamientos'}/></>}</div>
   </section>
 }

@@ -79,7 +79,9 @@ async function main() {
     assert.equal((await api('GET', path + '/revisiones/' + first, null, token)).data.data.datos.dental_v2.teeth['11'].findings.length, 2)
     for (const width of [390, 768, 1440]) {
       await page.setViewportSize({ width, height: 1000 })
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
+      const overflow = await page.evaluate(() => [...document.querySelectorAll('.dental-workspace *')].filter((node) => node.getBoundingClientRect().right > window.innerWidth + 1).map((node) => ({ tag: node.tagName, class: node.className, right: node.getBoundingClientRect().right })).slice(0,12))
+      await page.screenshot({ path: outputPath('odontograma-regresion-' + width + '.png') })
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), JSON.stringify({width,overflow}))
       const violations = await runAxe(page)
       assert.deepEqual(violations, [])
       await page.screenshot({ path: outputPath('odontograma-' + width + '.png') })
