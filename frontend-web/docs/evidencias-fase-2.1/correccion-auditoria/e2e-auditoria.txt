@@ -1,0 +1,1 @@
+Auditoria 2.1: F-01/F-02/F-03, antecedente intacto, accesos coherentes, temporal tras recarga, teclado, mixta, orden de tres evaluaciones, comparación, impresión actual/histórica, permisos, Axe y 390/768/1440 px aprobados.

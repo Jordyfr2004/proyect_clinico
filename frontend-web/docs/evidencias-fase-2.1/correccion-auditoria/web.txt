@@ -1,0 +1,13 @@
+> frontend-web@0.0.0 test
+> vitest run
+
+ RUN  v5.0.5 C:/Users/hache/Desktop/gestion/proyect_clinico/frontend-web
+
+ Test Files  86 passed (86)
+      Tests  794 passed (794)
+   Start at  19:11:40
+   Duration  20.38s (tests 39%, environment 39%, setup 14%, import 7%, transform 1%)
+
+Environment  jsdom was created 86 times · 147.16s total, 39% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
